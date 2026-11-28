@@ -8,7 +8,7 @@
   author: "Icey Swan",
   date: datetime.today(),
   version: "beta-0.3.6 | CC BY-NC-SA",
-  logo: image("figure/Logo.png", width: 32mm),
+  //logo: image("figure/Logo.png", width: 32mm),
   cover: rh-cover-art(), // 如需切换为纯 RH & 反散射封面，取消第 3 行注释并改为 rh-ist-cover-art()
 )
 #set text(lang: "zh")

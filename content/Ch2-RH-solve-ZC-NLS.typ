@@ -480,7 +480,7 @@ $ w_j^dagger(z_j) P_-(z_j^*) = 0 $ <ch2-eq-RHP-singular-Hermitian>
   可得 $xi_j = sum_(k=1)^N (M^(-1))_(k j) w_k$. 最后将其带入 @ch2-eq-Gamma-expRession 得到 @ch2-eq-Gamma
 ]
 
-== NLS 方程的 N 孤子解
+== NLS 方程的 $N$ 孤子解
 
 === 矩阵向量解的时空演化
 

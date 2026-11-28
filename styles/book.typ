@@ -1,5 +1,5 @@
 #import "theme.typ": *
-#import "theorems.typ": show-theorems, set-theorion-numbering
+#import "theorems.typ": set-theorion-numbering, show-theorems
 
 // ============================================================
 // Header & Footer Helpers
@@ -59,8 +59,7 @@
   grid(
     columns: (1fr, 1fr),
     align: (left + bottom, right + bottom),
-    left-title,
-    align(right + bottom, right-title),
+    left-title, align(right + bottom, right-title),
   )
   v(-0.4em)
   line(length: 100%, stroke: 0.4pt + stroke-color)
@@ -137,7 +136,7 @@
   logo: none,
   cover: none,
   paper: "a4",
-  margin: (x: 2.2cm, top: 2.6cm, bottom: 2.3cm),
+  margin: (x: 20mm, top: 24mm, bottom: 22mm),
   equation-numbering: "(1.1.1)",
   theorems: true,
   body,
@@ -159,7 +158,7 @@
     font: body-font,
     size: 10.5pt,
     fill: text-color,
-    spacing: 120%,
+    //spacing: 120%,
     lang: "en",
   )
 
@@ -283,10 +282,12 @@
                 columns: (auto, auto),
                 column-gutter: 1.1em,
                 row-gutter: 0.65em,
-                ..meta-rows.map(((k, v)) => (
-                  text(fill: luma(125), weight: "medium", k),
-                  text(fill: text-color, v),
-                )).flatten(),
+                ..meta-rows
+                  .map(((k, v)) => (
+                    text(fill: luma(125), weight: "medium", k),
+                    text(fill: text-color, v),
+                  ))
+                  .flatten(),
               )
             },
             if logo != none { logo },
