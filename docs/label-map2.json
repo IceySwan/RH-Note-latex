@@ -1,0 +1,11 @@
+{
+  "ch5-eq-scatter-s11-s21": "ch5-eq-scattering-s11-s21",
+  "ch5-eq-scatter-s12-s22": "ch5-eq-scattering-s12-s22",
+  "ch5-eq-volterra-minus": "ch5-eq-Volterra-minus",
+  "ch5-eq-volterra-plus": "ch5-eq-Volterra-plus",
+  "ch3-eq-F-G": "ch3-eq-soliton-determinants",
+  "ch3-eq-Lax-pair": "ch3-eq-Lax",
+  "ch3-eq-Lax-QR": "ch3-eq-Lax-coefficients",
+  "ch3-eq-RH-matrix": "ch3-eq-RH-matrix-elements",
+  "ch3-eq-theta": "ch3-eq-soliton-phase"
+}

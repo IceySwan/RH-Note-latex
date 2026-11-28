@@ -1,0 +1,13 @@
+Clear[a,d,bR,bI,p,q,r1,r2];
+a = aR + I aI; d = dR + I dI; b = bR + I bI;
+Q = {{0,0,p},{0,0,q},{-r1,-r2,0}};
+A1 = {{a, Conjugate[b]}, {b, d}};
+M0 = ArrayFlatten[{{A1, ConstantArray[0,{2,1}]}, {ConstantArray[0,{1,2}], {{1}}}}];
+rel = Simplify[ConjugateTranspose[Q] + M0 . Q . Inverse[M0], Assumptions -> {aR \[Element] Reals, aI \[Element] Reals, dR \[Element] Reals, dI \[Element] Reals, bR \[Element] Reals, bI \[Element] Reals}];
+Print["general Q^dag + M0 Q M0^-1 = ", rel];
+Print["with a,d real: ", Simplify[rel /. {aI->0,dI->0}, Assumptions -> {aR \[Element] Reals, dR \[Element] Reals}]];
+Print["with r1=a Conj[p]+b Conj[q], r2=Conj[b] Conj[p]+d Conj[q]: ", Simplify[(rel /. {r1->a Conjugate[p]+b Conjugate[q], r2->Conjugate[b] Conjugate[p]+d Conjugate[q]}) /. {aI->0,dI->0}]];
+A1b = {{a, b}, {Conjugate[b], d}};
+M0b = ArrayFlatten[{{A1b, ConstantArray[0,{2,1}]}, {ConstantArray[0,{1,2}], {{1}}}}];
+relb = Simplify[ConjugateTranspose[Q] + M0b . Q . Inverse[M0b] /. {r1->a Conjugate[p]+b Conjugate[q], r2->Conjugate[b] Conjugate[p]+d Conjugate[q]} /. {aI->0,dI->0}];
+Print["A1=[[a,b],[b*,d]] residual: ", relb];

@@ -1,16 +1,16 @@
 #import "/styles/lib.typ": *
 
-= 三阶AKNS方程组的逆时空约化
+= $3 times 3$ AKNS 方程组的逆时空约化
 
 现在我们将眼光转向 $3 times 3$ 逆时空非局域 AKNS 系统, 读者在学完本章节后会更加体会到如何利用 RH 方法处理反散射数据的对称性求解逆时空问题.
 
-本章接分为四个部分, 首先介绍三阶 AKNS 方程组的约化, 这一部分基本照抄了君言师姐的论文; 第二部分为利用 RH 方法求解耦合 NLS 方程的 $N$ 孤子解, 这部分参考了王灯山的论文 @Wang2010JMP; 第三部分则证明了特征值问题对称性与 RH 问题对称性的等价性, 这一部分用以回答上一章节 @ch3-question-RH-and-eigenvalue-problem: 为何特征值和特征向量的对称性可替换 $N$ 孤子解相关参数? 这部分为笔者的原创内容; 第四部分则介绍利用 RH 方法求解三阶逆时空 NLS 方程组的 N 孤子解, 构成了笔者的第一篇文章.
+本章分为四个部分, 首先介绍 $3 times 3$ AKNS 方程组的约化, 这一部分基本照抄了君言师姐的论文; 第二部分为利用 RH 方法求解耦合 NLS 方程的 $N$ 孤子解, 这部分参考了王灯山的论文 @Wang2010JMP; 第三部分则证明了特征值问题对称性与 RH 问题对称性的等价性, 这一部分用以回答上一章的 @ch3-prob-RH-eigenvalue-consistency: 为何特征值和特征向量的对称性可替换 $N$ 孤子解相关参数? 这部分为笔者的原创内容; 第四部分则介绍利用 RH 方法求解 $3 times 3$ 逆时空 NLS 方程组的 N 孤子解, 构成了笔者的第一篇文章.
 
 == AKNS 方程组的约化
 
 首先考虑 $3 times 3$ AKNS 系统, 它的 Lax 对为
-$ Phi_x = U Phi = (-rm(i) specvar Lambda + Q) Phi, $ <ch4-eq-AKNS-Lax-Pair-x>
-$ Phi_t = V Phi = (2 rm(i) specvar^2 Lambda + R) Phi, $ <ch4-eq-AKNS-Lax-Pair-t>
+$ Phi_x = U Phi = (-rm(i) specvar Lambda + Q) Phi, $ <ch4-eq-AKNS-Lax-x>
+$ Phi_t = V Phi = (2 rm(i) specvar^2 Lambda + R) Phi, $ <ch4-eq-AKNS-Lax-t>
 其中 $R = -2 specvar Q + rm(i)(Q^2 + Q_x) Lambda$, 且
 $
   Q = mat(
@@ -30,17 +30,24 @@ $
   (23): quad rm(i) q_t + q_(x x) + 2 q (p r_1 + q r_2) = 0,\
   (31): quad -rm(i) r_(1 t) + r_(1 x x) + 2 r_1 (p r_1 + q r_2) = 0, \
   (32): quad -rm(i) r_(2 t) + r_(2 x x) + 2 r_2 (p r_1 + q r_2) = 0.
-$<ch4-eq-4-component-AKNS-components>
+$<ch4-eq-AKNS-components>
+
+#remark[
+  将 $R=-2 specvar Q+rm(i)(Q^2+Q_x)Lambda$ 代入 $U_t-V_x+[U,V]=0$. $specvar^2$ 项与 $specvar^1$ 项自动相消, 剩余 $specvar^0$ 项为
+  $ Q_t-rm(i)(Q^2+Q_x)_x Lambda+rm(i)(Q(Q^2+Q_x)Lambda-(Q^2+Q_x)Lambda Q)=0. $
+  逐块计算可知其 $(1,3),(2,3)$ 分量即 (13),(23), $(3,1),(3,2)$ 分量即 (31),(32). 若把 $-2 specvar Q$ 改成 $+2 specvar Q$, $specvar^1$ 项不能相消, 故该符号是必要的.
+]
+
 其中若未声明变量默认为 $(x, t)$, 下同. 考虑相容性条件. 我们有 $p_1$ 只可能为 $p^*(x, t), p^*(-x, t), p(x, -t), p(-x, -t)$, $q_1$ 同理. 则得到如下四种约化
 $ r_1 = a p^*(x, t) + b q^*(x, t), quad r_2 = b^* p^*(x, t) + d q^*(x, t), quad a, d in RR $ <ch4-eq-reduction-local>
 $
   r_1 = a p^*(-x, t) + b q^*(-x, t), quad r_2 = b^* p^*(-x, t) + d q^*(-x, t), quad a, d in RR
 $ <ch4-eq-reduction-reverse-x>
 $ r_1 = a p(x, -t) + b q(x, -t), quad r_2 = b p(x, -t) + d q(x, -t), $ <ch4-eq-reduction-reverse-t>
-$ r_1 = a p(-x, -t) + b q(-x, -t), quad r_2 = b p(-x, -t) + d q(-x, -t), $ <ch4-eq-reduction-reverse-x-t>
+$ r_1 = a p(-x, -t) + b q(-x, -t), quad r_2 = b p(-x, -t) + d q(-x, -t), $ <ch4-eq-reduction-reverse-xt>
 
 #remark[
-  这里的相容性条件指通过 @ch4-eq-4-component-AKNS-components 划分为两份量方程, 考虑利用 (13), (23) 式化为 (31) 式, 要将 $rm(i) p_t$ 变为 $-rm(i) r_(1 t)$, 则要么 $t -> -t$, 要么做共轭. 由于对 $t$ 求导, 故与 $x$ 无关, 只能选择 上述四种情形.
+  这里的相容性条件指通过 @ch4-eq-AKNS-components 划分为两份量方程, 考虑利用 (13), (23) 式化为 (31) 式, 要将 $rm(i) p_t$ 变为 $-rm(i) r_(1 t)$, 则要么 $t -> -t$, 要么做共轭. 由于对 $t$ 求导, 故与 $x$ 无关, 只能选择 上述四种情形.
 ]
 
 若进一步考虑将其约化为单分量方程, 则有如下三种可能
@@ -51,7 +58,7 @@ $ q(x, t) = p^*(-x, -t), quad a = d^*, $ <ch4-eq-reduction-q3>
 
 #heading(level: 3, numbering: none, outlined: false)[情形 1. $p_1 = p^*, q_1 = q^*$]
 
-此时我们有 $r_1 = a p^* + b q^*, r_2 = c p^* + d q^*$, 带入 @ch4-eq-4-component-AKNS-components, 得到
+此时我们有 $r_1 = a p^* + b q^*, r_2 = c p^* + d q^*$, 带入 @ch4-eq-AKNS-components, 得到
 $
   (13): & quad rm(i) p_t + p_(x x) + 2 p Delta = 0 \
   (23): & quad rm(i) q_t + q_(x x) + 2 q Delta = 0 \
@@ -66,13 +73,13 @@ $
 可得 $a, d in RR, c = b^*$. 此时我们有
 $ (31) = a (13)^* + b (23)^* quad (32) = b^* (13)^* + d (23)^* $
 方程约化为
-$ rm(i) p_t + p_(x x) + 2 p (a p p^* + b p q^* + b^* p^* q + d q q^*) = 0 $ <ch4-eq-Coupled-NLS-p>
-$ rm(i) q_t + q_(x x) + 2 q (a p p^* + b p q^* + b^* p^* q + d q q^*) = 0 $ <ch4-eq-Coupled-NLS-q>
+$ rm(i) p_t + p_(x x) + 2 p (a p p^* + b p q^* + b^* p^* q + d q q^*) = 0 $ <ch4-eq-coupled-NLS-p>
+$ rm(i) q_t + q_(x x) + 2 q (a p p^* + b p q^* + b^* p^* q + d q q^*) = 0 $ <ch4-eq-coupled-NLS-q>
 这个方程即为文献 @Wang2010JMP 提出的具有四波混频效应的耦合广义NLS方程. 下面我们进一步约化, 尝试把两个方程约化为一个方程. 这里 $q$ 可取 $p(-x), p^*(-t), p^*(-x, -t)$.
 
 ==== Case 1.1 $q = p(-x)$
 
-带入 @ch4-eq-Coupled-NLS-p - @ch4-eq-Coupled-NLS-q, 得到 $a = d, b in RR$, 此时 $r_1 = a p^* + b p^*(-x), r_2 = b^* p^* + a p^*(-x)$, 方程约化为
+带入 @ch4-eq-coupled-NLS-p - @ch4-eq-coupled-NLS-q, 得到 $a = d, b in RR$, 此时 $r_1 = a p^* + b p^*(-x), r_2 = b^* p^* + a p^*(-x)$, 方程约化为
 $ rm(i) p_t + p_(x x) + 2 p [a p p^* + b p p^*(-x) + b p^* p(-x) + a p(-x) p^*(-x)] = 0 $
 即单分量逆空间非局域 NLS 方程.
 
@@ -89,20 +96,20 @@ $ rm(i) p_t + p_(x x) + 2 p [a p p^* + b p p(-x, -t) + b^* p^* p^*(-x, -t) + a p
 
 #heading(level: 3, numbering: none, outlined: false)[情形 2. $p_1 = p^*(-x), q_1 = q^*(-x)$]
 
-此时 $r_1 = a p^*(-x) + b q^*(-x), r_2 = c p^*(-x) + d q^*(-x)$, 要消去 @ch4-eq-4-component-AKNS-components 中 $(31), (32)$ 式, 只需 $Delta = Delta^*(-x)$, 其中
+此时 $r_1 = a p^*(-x) + b q^*(-x), r_2 = c p^*(-x) + d q^*(-x)$, 要消去 @ch4-eq-AKNS-components 中 $(31), (32)$ 式, 只需 $Delta = Delta^*(-x)$, 其中
 $
         Delta & = a p^*(-x) p + b q^*(-x) p + c p^*(-x) q + d q^*(-x) q \
   Delta^*(-x) & = a^* p p^*(-x) + b^* q p^*(-x) + c^* p q^*(-x) + d^* q q^*(-x)
 $
 则 $a, d in RR, b = c^* in CC$, 此时
 $ (31) = a (13)^*(-x) + b (23)^*(-x), quad (32) = b^* (13)^*(-x) + d (23)^*(-x), $
-方程 @ch4-eq-4-component-AKNS-components 约化为
+方程 @ch4-eq-AKNS-components 约化为
 $
   rm(i) p_t + p_(x x) + 2 p [a p p^*(-x) + b p q^*(-x) + b^* p^*(-x) q + d q^*(-x) q] = 0,
-$ <ch4-eq-reduction-inverse-x-p>
+$ <ch4-eq-reduction-reverse-x-p>
 $
   rm(i) q_t + q_(x x) + 2 q [a p p^*(-x) + b p q^*(-x) + b^* p^*(-x) q + d q^*(-x) q] = 0
-$ <ch4-eq-reduction-inverse-x-q>
+$ <ch4-eq-reduction-reverse-x-q>
 则 q 可取 $p^*(-t), p(-x), p^*(-x, -t)$.
 
 ==== Case 2.1 $q = p(-x)$
@@ -131,8 +138,8 @@ $
 则 $b = c$, 此时有
 $ (31) = a (13)(-t) + b (23)(-t), quad (32) = b (13)(-t) + d (23)(-t), $
 方程约化为
-$ rm(i) p_t + p_(x x) + 2 p [a p p(-t) + b p q(-t) + b p(-t) q + d q q(-t)] = 0, $ <ch4-eq-reduction-inverse-t-p>
-$ rm(i) q_t + q_(x x) + 2 q [a p p(-t) + b p q(-t) + b p(-t) q + d q q(-t)] = 0, $ <ch4-eq-reduction-inverse-t-q>
+$ rm(i) p_t + p_(x x) + 2 p [a p p(-t) + b p q(-t) + b p(-t) q + d q q(-t)] = 0, $ <ch4-eq-reduction-reverse-t-p>
+$ rm(i) q_t + q_(x x) + 2 q [a p p(-t) + b p q(-t) + b p(-t) q + d q q(-t)] = 0, $ <ch4-eq-reduction-reverse-t-q>
 q 取值同上.
 
 ==== Case 3.1 $q = p(-x)$
@@ -164,11 +171,11 @@ $
 $
 方程约化为
 $
-  i p_t + p_(x x) + 2 p [a p p(-x, -t) + b p q(-x, -t) + b p(-x, -t) q + d q q(-x, -t)] = 0,
-$ <ch4-eq-reduction-inverse-xt-p>
+  rm(i) p_t + p_(x x) + 2 p [a p p(-x, -t) + b p q(-x, -t) + b p(-x, -t) q + d q q(-x, -t)] = 0,
+$ <ch4-eq-reduction-reverse-xt-p>
 $
-  i q_t + q_(x x) + 2 q [a p p(-x, -t) + b p q(-x, -t) + b p(-x, -t) q + d q q(-x, -t)] = 0,
-$ <ch4-eq-reduction-inverse-xt-q>
+  rm(i) q_t + q_(x x) + 2 q [a p p(-x, -t) + b p q(-x, -t) + b p(-x, -t) q + d q q(-x, -t)] = 0,
+$ <ch4-eq-reduction-reverse-xt-q>
 
 ==== Case 4.1 继续增加约化条件 $q = p(-x, t)$
 
@@ -189,18 +196,18 @@ $ rm(i) p_t + p_(x x) + 2 p [a p p(-x, -t) + b p p^* + b p(-x, -t) p^*(-x, -t) +
 
 == 利用 RH 方法求解广义耦合 NLS 方程
 
-本部分我们将利用 RH 方法求解零边界的耦合 NLS 方程 @ch4-eq-Coupled-NLS-p, @ch4-eq-Coupled-NLS-q. 故 $x -> pm infinity$ 时, $p, q -> 0$, 则
+本部分我们将利用 RH 方法求解零边界的耦合 NLS 方程 @ch4-eq-coupled-NLS-p, @ch4-eq-coupled-NLS-q. 故 $x -> pm infinity$ 时, $p, q -> 0$, 则
 $ phi ~ E := rm(e)^(theta Lambda), quad theta = -rm(i) specvar x + 2 rm(i) specvar^2 t $
 注意到
 $
   E(x,t,specvar^*)^dagger=E(x,t,specvar)^(-1), quad E(-x,t,-specvar^*)^dagger=E(x,t,specvar)^(-1).
 $
-Jost 渐近解为 $J = phi E^(-1)$, 则有 $J -> I, x -> pm infinity$. 将其带入 Lax 对 @ch4-eq-AKNS-Lax-Pair-x 有
+Jost 渐近解为 $J = phi E^(-1)$, 则有 $J -> I, x -> pm infinity$. 将其带入 Lax 对 @ch4-eq-AKNS-Lax-x 有
 $
   J_x E + J E(-rm(i) specvar Lambda) = (-rm(i) specvar Lambda + Q) J E ==> J_x = -rm(i) specvar [Lambda, J] + Q J
-$ <ch4-eq-Lax-mod-x>
+$ <ch4-eq-Jost-x>
 同理有
-$ J_t = 2 rm(i) specvar^2 [Lambda, J] + R J $ <ch4-eq-Lax-mod-t>
+$ J_t = 2 rm(i) specvar^2 [Lambda, J] + R J $ <ch4-eq-Jost-t>
 则由上式易见
 $ tr(J^(-1) J_x) = -rm(i) specvar (tr(J^(-1) Lambda J) - tr(Lambda)) + tr(J^(-1) Q J) = 0, $
 同理有 $tr(J^(-1) J_t) = 0$, 由 Abel 定理有 $det(J)_x = det(J) tr(J^(-1) J_x) = 0, det(J)_t = det(J) tr(J^(-1) J_t) = 0$, 则 $det(J) = 1$. 对上式变换有
@@ -209,33 +216,33 @@ $
   hat(E)^(-1) J_t - 2 rm(i) specvar^2 hat(E)^(-1) [Lambda, J] & = hat(E)^(-1) R J.
 $
 其中 $hat(E)^(-1) X = E^(-1) X E$, 则易得全微分形式
-$ rm(d)(hat(E)^(-1) J) = hat(E)^(-1) [(Q rm(d) x + R rm(d) t) J]. $ <ch4-eq-reverse-x-volterra>
+$ rm(d)(hat(E)^(-1) J) = hat(E)^(-1) [(Q rm(d) x + R rm(d) t) J]. $ <ch4-eq-Jost-total-differential>
 
 === 解析性
 
-利用全微分形式 @ch4-eq-reverse-x-volterra, 可得 Volterra 积分形式为
+利用全微分形式 @ch4-eq-Jost-total-differential, 可得 Volterra 积分形式为
 $
   J_-(x, t, specvar) & = I + integral_(-infinity)^x rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_-(y, t, specvar) rm(e)^(-rm(i) specvar (y - x) Lambda) med rm(d) y, \
   J_+(x, t, specvar) & = I - integral_x^(+infinity) rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_+(y, t, specvar) rm(e)^(-rm(i) specvar (y - x) Lambda) med rm(d) y.
 $
 
 #proof[
-  这里仅证明 $J_-$, $J_+$ 同理对 @ch4-eq-reverse-x-volterra 沿 $-infinity -> x$ 积分, 可得
+  这里仅证明 $J_-$, $J_+$ 同理对 @ch4-eq-Jost-total-differential 沿 $-infinity -> x$ 积分, 可得
   $
     hat(E)^(-1) J_-(x, t, specvar) |_(-infinity)^x & = integral_(-infinity)^x hat(E)^(-1)(y, t) Q(y, t) J_-(y, t, specvar) rm(d) y \
     ==> J_- & = I + integral_(-infinity)^x E(x, t) E^(-1)(y, t) Q(y, t) J_-(y, t, specvar) E(y, t) E^(-1)(x, t) rm(d) y \
     & = I + integral_(-infinity)^x rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_-(y, t, specvar) rm(e)^(-rm(i) specvar (y - x) Lambda) rm(d) y
-  $ <ch4-eq-volterra-J>
+  $ <ch4-eq-Volterra-J-minus>
   若设 $J_- = ([J_-]_1, [J_-]_2, [J_-]_3)$, 现考虑 $[J_-]_1$, 由上式得
   $
     [J_-]_1(x, t, specvar) & = (1, 0, 0)^T + integral_(-infinity)^x rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_-(y, t, specvar) rm(e)^(rm(i) specvar (y - x)) (1, 0, 0)^T rm(d) y \
     & = (1, 0, 0)^T + integral_(-infinity)^x D_1(x, y, specvar) Q(y, t) J_(-, 1)(y, t, specvar) rm(d) y
   $
-  其中 $D_1(x, y, specvar) = diag(1, 1, rm(e)^(2 rm(i) specvar (y - x)))$.
+  其中 $D_1(x, y, specvar) = diag(1, 1, rm(e)^(2 rm(i) specvar (y - x)))$. 这里第二个指数因子作用在 $(1, 0, 0)^T$ 上给出标量 $rm(e)^(rm(i) specvar (y - x))$, 再与左因子合并, 前两个分量指数相消, 第三个分量得到 $rm(e)^(2 rm(i) specvar (y - x))$.
   定义 Neumann 级数及递推序列
   $
     [J_-]_1(x, t, specvar) = sum_(n=0)^infinity c_n, quad c_0 = (1, 0, 0)^T, quad c_(n+1) = integral_(-infinity)^x D_1(x, y, specvar) Q(y, t) c_n(y, t, specvar) rm(d) y.
-  $ <ch4-eq-J-minus-Neumann-series>
+  $ <ch4-eq-Neumann-series>
   对向量取 $ell^1$ 范数 $norm(v)_1 = sum_(j=1)^3 abs(v_j)$, 对矩阵取诱导范数 $norm(A) = max_(1 <= k <= 3) sum_(j=1)^3 abs(A_(j k))$. 若 $specvar in CC_-$, 有 $norm(D(x, y, specvar)) <= 1$, 则
   $ norm(c_(n+1)) <= integral_(-infinity)^x norm(Q(y, t)) norm(c_n(y, t, specvar)) rm(d) y. $
   记
@@ -246,27 +253,31 @@ $
   $ norm(c_(n+1)) <= integral_(-infinity)^x omega_x omega^n / n! rm(d) y = omega^(n+1) / (n+1)!. $
   故递推序列存在且有界, 又由于
   $ sum_(n=0)^infinity norm(c_n) <= sum_(n=0)^infinity omega^n / n! = rm(e)^omega. $
-  由 Weierstrass 判别法, Neumann 级数 @ch4-eq-J-minus-Neumann-series 在 $CC_-$ 上一致收敛, 故 $J_(-, 1)(x, t, specvar)$ 在 $CC_-$ 中解析且连续到实轴.
+  由 Weierstrass 判别法, Neumann 级数 @ch4-eq-Neumann-series 在 $CC_-$ 上一致收敛, 故 $J_(-, 1)(x, t, specvar)$ 在 $CC_-$ 中解析且连续到实轴.
 
   唯一性: 设 $J'_(-, 1)$ 也为 Volterra 积分的解, 令 $h = J_(-, 1) - J'_(-, 1)$ 则 $h$ 也为 Volterra 积分方程的解, 即
   $
     h(x, t, specvar) = integral_(-infinity)^x D_1(x, y, specvar) Q(y, t) h(y, t, specvar) med rm(d) y,
-  $ <ch4-eq-H-minus-first>
+  $ <ch4-eq-Volterra-uniqueness>
   由 Grönwall 不等式, $h equiv 0$, 唯一性得证.
 
   同理可得 $J_(-, 1), J_(-, 2), J_(+, 3)$ 在 $CC_-$ 中解析且连续到边界., $J_(+, 1), J_(+, 2), J_(-, 3)$ 在 $CC_+$ 解析且连续到边界.
 ]
 
+#remark[
+  这里 $J=phi E^(-1)$ 且 $phi ~ E$, 因此 Volterra 核必须是双边共轭的 $rm(e)^(rm(i)specvar(y-x)Lambda) Q J rm(e)^(-rm(i)specvar(y-x)Lambda)$. 直接对 $x$ 求导, 边界项给出 $Q J$, 两个指数因子的导数给出 $-rm(i)specvar[Lambda,J]$, 正好是 @ch4-eq-Jost-x. 若改用 $tilde(J)=E^(-1)phi$ 的规范, 方程变为 $tilde(J)_x=-rm(i)specvar[Lambda,tilde(J)]+E^(-1) Q E tilde(J)$, 对应的核只含左因子 $rm(e)^(rm(i)specvar(y-x)Lambda)$; 第 2 章的 $J=psi E$ (其 $E$ 的定义与本章互为逆) 也属于单边核的规范. 两种写法相差一个规范变换, 不能把第 2 章的单边核直接搬到本章.
+]
+
 === 对称性
 
-为表示方便, 我们记 $phi_± = J_± E$, 则 $phi_±$ 为 Lax 对 @ch4-eq-AKNS-Lax-Pair-x 的解, 且满足对称关系
+为表示方便, 我们记 $phi_± = J_± E$, 则 $phi_±$ 为 Lax 对 @ch4-eq-AKNS-Lax-x 的解, 且满足对称关系
 $ phi_- = phi_+ S(specvar) ==> J_- E = J_+ E S(specvar), quad specvar in RR, $
 则由于 $det(J_±) = 1$, 则 $det(S(specvar)) = 1$. 若记
-$ P^+ = [[phi_+]_1, [phi_+]_2, [phi_-]_3] E^(-1) = J_+ H_2 + J_- H_1, quad specvar in CC_+ $ <ch4-eq-RHP-P1>
-其中 $H_1 = diag(0, 0, 1), H_2 = diag(1, 1, 0)$, 则 $P^+$ 在 $CC_+$ 解析, 联系 @ch4-eq-RHP-P1 及 Volterra 积分 @ch4-eq-volterra-J, 可得
+$ P^+ = [[phi_+]_1, [phi_+]_2, [phi_-]_3] E^(-1) = J_+ H_2 + J_- H_1, quad specvar in CC_+ $ <ch4-eq-RHP-P-plus>
+其中 $H_1 = diag(0, 0, 1), H_2 = diag(1, 1, 0)$, 则 $P^+$ 在 $CC_+$ 解析, 联系 @ch4-eq-RHP-P-plus 及 Volterra 积分 @ch4-eq-Volterra-J-minus, 可得
 $ P^+(x, specvar) -> I, (specvar in CC_+), $
-我们现在考虑 @ch4-eq-Lax-mod-x 的伴随问题
-$ K_x = -rm(i) specvar [Lambda, K] - K Q, $ <ch4-eq-Lax-adjoint>
+我们现在考虑 @ch4-eq-Jost-x 的伴随问题
+$ K_x = -rm(i) specvar [Lambda, K] - K Q, $ <ch4-eq-Jost-adjoint>
 并设 $J_±^(-1)$ 为伴随问题的 Jost 矩阵, 若记
 $ phi_±^(-1) = ([hat(phi)_±]_1, [hat(phi)_±]_2, [hat(phi)_±]_3)^T, $
 重复上述步骤有
@@ -279,22 +290,24 @@ $ <ch4-eq-RHP-P-minus>
 $ M_0 = diag(A_1, 1), quad M_1 = diag(A_1, -1), quad M_2 = diag(A_2, 1), quad M_3 = diag(A_2, -1) $
 其中
 $ A_1 = mat(a, b^*; b, d), quad A_2 = mat(a, b; b, d). $
-以下涉及 $M_j^(-1)$ 的对称对应假设对应系数块 $A_1$ 或 $A_2$ 可逆. 容易发现 $Q^dagger = -M_0 Q M_0^(-1)$, 则
+以下涉及 $M_j^(-1)$ 的对称对应假设对应系数块 $A_1$ 或 $A_2$ 可逆. 记 $u=(p,q)^T$, $v=(r_1,r_2)^T$, 则 $Q$ 的右上块为 $u$, 左下块为 $-v^T$. 由约化条件 $A_1u=v^*$ 且 $v^T A_1^(-1)=u^dagger$, 逐块相乘得 $M_0 Q M_0^(-1)=-Q^dagger$ (右上块为 $A_1u=v^*$, 左下块为 $-v^T A_1^(-1)=-u^dagger$), 即
+$ M_0 Q M_0^(-1) = -Q^dagger. $ <ch4-eq-Q-symmetry>
+于是有
 
 #proposition[
   耦合 NLS 满足如下对称关系
-  $ J_±^dagger(specvar^*) M_0 = M_0 J_±^(-1)(specvar), quad S^dagger(specvar^*) M_0 = M_0 S^(-1). $ <ch4-eq-J-symmetry>
+  $ J_±^dagger(specvar^*) M_0 = M_0 J_±^(-1)(specvar), quad S^dagger(specvar^*) M_0 = M_0 S^(-1). $ <ch4-eq-Jost-symmetry>
 ]
 
 #proof[
-  对 @ch4-eq-Lax-mod-x 做映射 $specvar -> specvar^*$ 有
+  对 @ch4-eq-Jost-x 做映射 $specvar -> specvar^*$ 有
   $ J_x(specvar^*) = -rm(i) specvar^* [Lambda, J(specvar^*)] + Q J(specvar^*), $
   两边做 Hermitian 转置, 有
   $
     & J_x^dagger(specvar^*) = -rm(i) specvar [Lambda, J^dagger(specvar^*)] + J^dagger(specvar^*) Q^dagger = -rm(i) specvar [Lambda, J^dagger(specvar^*)] - J^dagger(specvar^*) M_0 Q M_0^(-1) \
     & ==> J_x^dagger(specvar^*) M_0 = -rm(i) specvar [Lambda, J^dagger(specvar^*) M_0] - J^dagger(specvar^*) M_0 Q,
   $
-  由 Volterra 积分的唯一性, 与伴随问题 @ch4-eq-Lax-adjoint 对比可得 $J^dagger(specvar^*) M_0 = C J^(-1)(specvar)$, 其中 $C$ 为常数矩阵, 由边界条件可得 $x -> pm infinity$ 时
+  由 Volterra 积分的唯一性, 与伴随问题 @ch4-eq-Jost-adjoint 对比可得 $J^dagger(specvar^*) M_0 = C J^(-1)(specvar)$, 其中 $C$ 为常数矩阵, 由边界条件可得 $x -> pm infinity$ 时
   $ J_±^dagger(specvar^*) M_0 -> M_0, quad C J_±^(-1)(specvar) -> C ==> C = M_0. $
   利用 $J_- E = J_+ E S(specvar)$ 及 $E(specvar^*)^dagger = E^(-1)$ 可得
   $
@@ -312,7 +325,7 @@ $ (P^+(specvar^*))^dagger M_0 = M_0 P^-(specvar), $
   $
 ]
 
-由 @ch4-eq-RHP-P1 及 $J_±$ 定义易见
+由 @ch4-eq-RHP-P-plus 及 $J_±$ 定义易见
 $
   det P^+ = det(J_(+, 1), J_(+, 2), J_(-, 3)) = det J_+ times mat(
     delim: "|",
@@ -320,15 +333,15 @@ $
     0, 1, rm(e)^(-2 theta) s_(2 3);
     0, 0, s_(3 3);
   ) = s_(3 3).
-$ <ch4-eq-det-P-s>
-同理有 $det(P^-) = hat(s)_(3 3)$, 其中 $hat(s)_(3 3) = (S^(-1))_(3 3)$.
+$ <ch4-eq-RHP-determinant>
+同理有 $det(P^-) = hat(s)_(3 3)$, 其中 $hat(s)_(3 3) = (S^(-1))_(3 3)$. 注意 @ch4-eq-RHP-determinant 中的 $rm(e)^(-2theta)$ 只出现在上三角的非对角元, 对角元为 $1,1,s_(3 3)$, 故 $det P^+$ 不含额外的指数因子; $det P^-$ 同理.
 
 === RHP及孤子解
 
 至此我们得到一个 RHP,
 
 #definition[相关 RH 问题][
-  由 $J_±, J_±^(-1)$ 的渐进性, 有
+  由 $J_±, J_±^(-1)$ 的渐近性, 有
   $ P^± -> I, quad specvar -> infinity, quad specvar in CC_± $ <ch4-eq-RHP-normalization>
   在实轴上, 其满足
   $ P^-(x, t, specvar) P^+(x, t, specvar) = G(x, t, specvar), quad specvar in RR $ <ch4-eq-RHP-jump>
@@ -341,7 +354,7 @@ $ <ch4-eq-det-P-s>
   $
     c_1 = integral_(-infinity)^x D_1(x, y, specvar) Q(y, t) c_0 rm(d) y = integral_(-infinity)^x D_1(x, y, specvar) (0, 0, -r_1) rm(d) y = integral_(-infinity)^x (0, 0, -r_1 rm(e)^(2 rm(i) specvar (y - x))) rm(d) y
   $
-  由 Riemann-Lebesuge 引理, $r_1 in L_1(RR)$, 则 $c_1 -> 0, specvar -> infinity$. 同理可得 $c_n -> 0, specvar -> infinity$. 又由 $norm(c_n) <= omega^n / n!$, 故极限和求和可交换
+  由 Riemann–Lebesgue 引理, $r_1 in L_1(RR)$, 则 $c_1 -> 0, specvar -> infinity$. 同理可得 $c_n -> 0, specvar -> infinity$. 又由 $norm(c_n) <= omega^n / n!$, 故极限和求和可交换
   $
     lim_(specvar -> infinity) [J_-]_1 = lim_(specvar -> infinity) sum_(n=0)^infinity c_n = sum_(n=0)^infinity lim_(specvar -> infinity) c_n = (1, 0, 0)^T
   $
@@ -350,8 +363,10 @@ $ <ch4-eq-det-P-s>
     G & = (H_2 J_+^(-1) + H_1 J_-^(-1))(J_+ H_2 + J_- H_1) \
       & = H_2^2 + H_2 J_+^(-1) J_+ E S E^(-1) H_1 + H_1 J_-^(-1) J_- E S^(-1) E^(-1) H_2 + H_1^2 \
       & = H_2 + H_1 E S^(-1) E^(-1) H_2 + H_2 E S E^(-1) H_1 + H_1 \
-      & = E(H_1 + H_2 S)(H_1 + S^(-1) H_2) E^(-1).
-  $
+      & = E(H_1 + H_2 S)(H_1 + S^(-1) H_2) E^(-1) \
+      & = mat(1, 0, rm(e)^(-2 theta) s_(1 3); 0, 1, rm(e)^(-2 theta) s_(2 3); rm(e)^(2 theta) hat(s)_(3 1), rm(e)^(2 theta) hat(s)_(3 2), 1).
+  $ <ch4-eq-RHP-jump-explicit>
+  最后一行也可由 $(H_1+H_2S)(H_1+S^(-1)H_2)=mat(1,0,s_(1 3);0,1,s_(2 3);hat(s)_(3 1),hat(s)_(3 2),1)$ 直接相乘得到. 它与 $P^-P^+$ 的逐块计算一致; $G$ 一般不是单位阵, 非对角块分别含 $rm(e)^(±2theta)$.
 ]
 
 接下来只需寻找满足 @ch4-eq-RHP-normalization 及 @ch4-eq-RHP-jump 的矩阵函数 $P^±(specvar)$.
@@ -376,14 +391,14 @@ $ M_(j k) = (macron(v)_j v_k)/(macron(specvar)_j - specvar_k), quad 1 <= j, k <=
 构造单极点 Gamma 矩阵
 $
   Gamma(specvar) = I + sum_(j, k = 1)^N (v_j (M^(-1))_(j k) macron(v)_k)/(specvar - macron(specvar)_k), quad Gamma^(-1)(specvar) = I - sum_(j, k = 1)^N (v_j (M^(-1))_(j k) macron(v)_k)/(specvar - specvar_j).
-$ <ch4-eq-Gamma-N>
+$ <ch4-eq-Gamma>
 由 @ch4-eq-RHP-kernel 可得 $forall l in 1, 2, dots.h, N$,
 $
   Gamma(specvar_l) v_l = v_l - sum_(j, k)^N v_j (M^(-1))_(j k) M_(k l) = 0, quad macron(v)_l Gamma^(-1)(macron(specvar)_l) = macron(v)_l - sum_(j, k)^N M_(l j) (M^(-1))_(j k) macron(v)_k = 0,
 $ <ch4-eq-Gamma-kernel>
 易见 $Gamma Gamma^(-1)$ 可能的极点仅为 $specvar_l, macron(specvar)_l$, 且均为一阶极点. 由留数条件
 $
-  limits(op("Res"))_(specvar = specvar_l)(Gamma Gamma^(-1)) = -Gamma v_l sum_(k = 1)^N (M^(-1))_(l k) macron(v)_k = 0, quad limits(op("Res"))_(specvar = macron(specvar)_l)(Gamma Gamma^(-1)) = sum_(j = 1)^N v_j (M^(-1))_(j l) macron(v)_l Gamma^(-1)(macron(specvar)_l) = 0,
+  limits(Res)_(specvar = specvar_l)(Gamma Gamma^(-1)) = -Gamma v_l sum_(k = 1)^N (M^(-1))_(l k) macron(v)_k = 0, quad limits(Res)_(specvar = macron(specvar)_l)(Gamma Gamma^(-1)) = sum_(j = 1)^N v_j (M^(-1))_(j l) macron(v)_l Gamma^(-1)(macron(specvar)_l) = 0,
 $
 由 @ch4-eq-Gamma-kernel 可得: $det Gamma$ 在 $specvar_l$ 处有简单零点, 在 $macron(specvar)_l$ 处有简单极点, 若记
 $ h = det Gamma(specvar) product_(l=1)^N (specvar - macron(specvar)_l)/(specvar - specvar_l), $
@@ -391,7 +406,7 @@ $ h = det Gamma(specvar) product_(l=1)^N (specvar - macron(specvar)_l)/(specvar 
 $ det Gamma(specvar) = product_(l=1)^N (specvar - specvar_l)/(specvar - macron(specvar)_l). $
 定义 $hat(P)^+ = P^+ Gamma^(-1), quad hat(P)^- = Gamma P^-$, 易见它们在 $specvar_l, macron(specvar)_l$ 处无奇点, 且满足
 $
-  limits(op("Res"))_(specvar = specvar_l) hat(P)^+ = -P^+(specvar_l) v_l sum_(k = 1)^N (M^(-1))_(l k) macron(v)_k = 0, quad limits(op("Res"))_(specvar = macron(specvar)_l) hat(P)^- = sum_(j = 1)^N v_j (M^(-1))_(j l) macron(v)_l P^-(macron(specvar)_l) = 0.
+  limits(Res)_(specvar = specvar_l) hat(P)^+ = -P^+(specvar_l) v_l sum_(k = 1)^N (M^(-1))_(l k) macron(v)_k = 0, quad limits(Res)_(specvar = macron(specvar)_l) hat(P)^- = sum_(j = 1)^N v_j (M^(-1))_(j l) macron(v)_l P^-(macron(specvar)_l) = 0.
 $
 且
 $
@@ -401,7 +416,7 @@ $
 $
   det hat(P)^+(specvar_l) = s'_(3 3)(specvar_l) (specvar_l - macron(specvar)_l) product_(k != l) (specvar_l - macron(specvar)_k)/(specvar_l - specvar_k) != 0, quad det hat(P)^-(macron(specvar)_l) = hat(s)'_(3 3)(macron(specvar)_l) (macron(specvar)_l - specvar_l) product_(k != l) (macron(specvar)_l - specvar_k)/(macron(specvar)_l - macron(specvar)_k) != 0.
 $
-其中 $s'_(3 3)(specvar_l)$ 表示在 $specvar = specvar_l$ 处的导数. 故 $hat(P)^±$ 在 $CC_±$ 中解析无奇点, 连续到实轴, 且满足
+其中 $s'_(3 3)(specvar_l)$ 表示在 $specvar = specvar_l$ 处的导数. 以上假设 $M$ 可逆且 $s_(3 3)$ 的零点为一阶; 若出现高阶零点或 $M$ 奇异, 需要更高阶的消去矩阵, 本文不讨论. 故 $hat(P)^±$ 在 $CC_±$ 中解析无奇点, 连续到实轴, 且满足
 $
   hat(P)^± -> I, quad specvar -> infinity, quad specvar in CC_±, \
   hat(P)^- hat(P)^+ = Gamma G Gamma^(-1) := hat(G), quad specvar in RR.
@@ -412,14 +427,14 @@ $
 $
 对 $P^+$ 利用 Taylor 展开
 $ P^+(x, t, specvar) = I + 1/specvar P_1^+(x, t) + O(specvar^(-2)), quad specvar -> infinity $
-将其带入 @ch4-eq-Lax-mod-x 比较 $specvar^0$ 的系数可得
+将其带入 @ch4-eq-Jost-x 比较 $specvar^0$ 的系数可得
 $
   Q = rm(i) [Lambda, P_1^+] = -mat(
     0, 0, 2 rm(i) P_(1 3);
     0, 0, 2 rm(i) P_(2 3);
     -2 rm(i) P_(3 1), -2 rm(i) P_(3 2), 0;
   ),
-$ <ch4-eq-Q-from-P1>
+$ <ch4-eq-potential-from-P1>
 其中 $P_1^+ = (P_(i j))$,
 
 === $N$ 孤子解
@@ -427,8 +442,8 @@ $ <ch4-eq-Q-from-P1>
 为找到孤子解, 考虑无反射势情形, 即令 $G = I$, 有 $hat(G) = I$. 此时 $hat(P)^- = I, (specvar in CC_-)$, 和 $hat(P)^+ = I, (specvar in CC_+)$, 则 $P^+ = Gamma$, $P^- = Gamma^(-1)$, 故
 $
   P^+(specvar) = I + sum_(j, k = 1)^N (v_j (M^(-1))_(j k) macron(v)_k)/(specvar - macron(specvar)_k), quad M_(j k) = (macron(v)_j v_k)/(macron(specvar)_j - specvar_k)
-$ <ch4-eq-RHP-nonreflection>
-选取使 $P^+ E$ 的列关系具有常系数的核向量规范. 为找出 $v_k(x, t, specvar)$, 将 $P^+ v_k = 0$ 带入 @ch4-eq-Lax-mod-x - @ch4-eq-Lax-mod-t 得
+$ <ch4-eq-RHP-reflectionless>
+选取使 $P^+ E$ 的列关系具有常系数的核向量规范. 为找出 $v_k(x, t, specvar)$, 将 $P^+ v_k = 0$ 带入 @ch4-eq-Jost-x - @ch4-eq-Jost-t 得
 $
   cases(
     delim: #none,
@@ -452,7 +467,7 @@ $
 $
   p=-2 rm(i)sum_(j,k=1)^N alpha_j rm(e)^(-theta_j+theta_k^*) (M^(-1))_(j k), quad
   q=-2 rm(i)sum_(j,k=1)^N beta_j rm(e)^(-theta_j+theta_k^*) (M^(-1))_(j k).
-$ <ch4-eq-NLS-solution-q>
+$ <ch4-eq-soliton-p-q>
 
 == 逆空间约化情形
 
@@ -462,7 +477,7 @@ $ <ch4-eq-NLS-solution-q>
 
 // 实际上, coupled NLS 和 reverse-space NLS 仅对称性不同, 其余内容完全相同, 故我们仅给出对称性证明, 其余内容可参考上一节.
 由于仅有耦合 NLS 和逆空间 NLS 仅有对称性不同, 故我们仅给出对称性证明
-为表示方便, 我们记 $phi_± = J_± E$, 则 $phi_±$ 为 Lax 对 @ch4-eq-AKNS-Lax-Pair-x 的解, 且满足对称关系
+为表示方便, 我们记 $phi_± = J_± E$, 则 $phi_±$ 为 Lax 对 @ch4-eq-AKNS-Lax-x 的解, 且满足对称关系
 $ phi_- = phi_+ S(specvar) ==> J_- E = J_+ E S(specvar), quad specvar in RR, $
 则由于 $det(J_±) = 1$, 则 $det(S(specvar)) = 1$. 且
 $
@@ -472,7 +487,7 @@ $
 这里不同于耦合 NLS, 我们约定记号 $P_o^±$ 表示为原谱问题的列解组成的矩阵. $P_a^±$ 表示为伴随谱问题的行解组成的矩阵.
 
 接下来我们考虑伴随问题
-$ K_x = -rm(i) specvar [Lambda, K] - K Q. $ <ch4-eq-reverse-x-Lax-adjoint>
+$ K_x = -rm(i) specvar [Lambda, K] - K Q. $
 由原问题及伴随问题关系, 可得 $J^(-1)$ 亦为伴随问题的解, 若设
 $ phi_±^(-1) = E^(-1) J_±^(-1) = (hat(phi)_(±, 1), hat(phi)_(±, 2), hat(phi)_(±, 3))^T, $
 重复上述步骤有
@@ -488,7 +503,7 @@ $
   逆空间 NLS 方程满足如下对称关系
   $
     M_1 J_±^(-1) = J_mp^dagger(-x, t, -specvar^*) M_1, quad S^dagger(-specvar^*) = M_1 S M_1^(-1)
-  $ <ch4-eq-reverse-x-symmetry>
+  $ <ch4-eq-reverse-x-Jost-symmetry>
 ]
 
 我们约定符号 $(f(-x, t))_x = (rm(d) f(-x))/(rm(d) x)$, 其中 $f_x(-x)$ 仅作为符号, 不为求导运算.
@@ -516,7 +531,7 @@ $
 
 #proposition[$P_o^±$ 与 $P_a^±$ 对称关系][
   $ M_1 P_a^±(x, t, specvar) = (P_o^±(-x, t, -specvar^*))^dagger M_1, quad specvar in CC_±. $
-] <ch4-prop:reverse-x-P-symmetry>
+] <ch4-prop-reverse-x-P-symmetry>
 
 #proof[
   $
@@ -529,15 +544,16 @@ $
 
 标准 RH 方法中的 $P^±$ 与本问题中的 $P_o^±$ 和 $P_a^±$ 有如下对应关系:
 $ P^+ = P_o^+, quad P^- = P_a^-, $
-为表示方便, 我们接下来仍以 $P^±$ 表示.
+在实轴上 $P_a^-P_o^+=G$, 其中 $G$ 就是 4.2 节由 $J_+H_2+J_-H_1$ 与 $H_2J_+^(-1)+H_1J_-^(-1)$ 算出的跳跃矩阵. 为表示方便, 我们接下来仍以 $P^±$ 表示.
 
-同样的, 我们仍可得到类似于 @ch4-eq-RHP-kernel 的对称关系, 但请注意其对称性仅限 $P_o^±$ 与 $P_a^±$, 仅限于同半平面,
+同样的, 我们仍可得到离散核的对称关系, 但请注意 $P_o^±$ 与 $P_a^±$ 的对称性只联系同半平面的对象:
 $
-  P_o^+(specvar_k) v_k = 0, quad hat(v)_k P_a^+(hat(specvar)_k) = 0, \
-  P_o^-(hat(macron(specvar))_k) hat(macron(v))_k = 0, quad macron(v)_j P_a^-(macron(specvar)_j) = 0.
+  P_o^+(specvar_k) v_k = 0, quad hat(v)_k P_a^+(hat(specvar)_k) = 0, quad
+  P_o^-(macron(specvar)_k) macron(v)_k = 0, quad macron(v)_j P_a^-(macron(specvar)_j) = 0,
 $
+其中 $hat(specvar)_k = -specvar_k^*$. 标准 RH 问题实际使用的是 $P_o^+$ (列核 $v_k$) 与 $P_a^-$ (行核 $macron(v)_j$); $P_a^+$ 与 $P_o^-$ 的作用是通过对称性把 $hat(v)_k$ 与 $v_k$、$hat(macron(v))_k$ 与 $macron(v)_k$ 联系起来.
 
-利用对称关系 @ch4-eq-reverse-x-symmetry 可得
+利用对称关系 @ch4-eq-reverse-x-Jost-symmetry 可得
 $ (P_o^+(-x, t, -specvar^*))^dagger = M_1 P_a^+(x, t, specvar) M_1^(-1) $
 则两边同左乘 $v_k^dagger(-x, t, -specvar^*)$ 有
 $
@@ -545,41 +561,7 @@ $
 $
 与 $hat(v)_k P_a^+ = 0$ 比较有 $hat(v)_k = v_k^dagger(-x, t, -specvar^*) M_1$. 同理有 $hat(macron(v))_k = M_1^(-1) macron(v)_k^dagger(-x, t, -specvar^*)$.
 
-/*
-    \subsection{RH 问题及 N 孤子解}
-    将 $P^{+}$ 在 $\zeta \to \infty$ 处 Taylor 展开有
-
-    \begin{equation}
-        P^{+} = I + \frac{1}{\zeta} P_{1}^{+}(\zeta) + \mathcal{O}(\zeta^{-2}), \quad \zeta \to \infty
-    \end{equation}
-    将上式与 Lax 对 \eqref{ch4-eq-AKNS-Lax-Pair-x} 比较有
-    \begin{equation}
-        Q = \rmi [\Lambda, P_{1}^{+}] = - \begin{pmatrix}
-            0 & 0 & 2 \rmi P_{13} \\ 0 & 0 & 2 \rmi P_{23} \\ -2 \rmi P_{31} & -2 \rmi P_{32} & 0
-        \end{pmatrix},
-    \end{equation}
-    其中 $P_{1}^{+} = (P_{ij})_{3 \times 3}$, 接下来考虑无反射势情形, 即令 $G = I$, 得到孤子解情形
-    \begin{equation}
-        P^{+}(\zeta) = I + \sum_{j,k = 1}^{N} \frac{v_{j} (M^{-1})_{jk} \bar{v}_{k}}{\zeta - \bar{\zeta}_{k}}
-        \label{ch4-corrected-eq-reflectionless-P-plus}
-    \end{equation}
-    其中 $M$ 为 $N \times N$ 矩阵, 且
-    \begin{equation}
-        M_{jk} = \frac{\bar{v}_{j} v_{k}}{\bar{\zeta}_{j} - \zeta_{k}}.
-    \end{equation}
-    为找到 $v_{k}(x,t)$ 具体形式, 将 $P^{+} v_{k} = 0$ 带入 Lax 对 \eqref{ch4-eq-AKNS-Lax-Pair-x}-\eqref{ch4-eq-AKNS-Lax-Pair-t}, 可得
-    \begin{equation}
-        \begin{aligned}
-            (P^{+}v_{k})_{x} = P_{x}^{+} v_{k} + P^{+} v_{kx} = \rmi \zeta_{k} P^{+} \Lambda v_{k} + P^{+} v_{kx} = 0  \\
-            \implies P^{+}(\rmi \zeta_{k} \Lambda v_{k} + v_{kx}) = 0 \implies v_{kx} = -\rmi \zeta_{k} \Lambda v_{k}. \\
-        \end{aligned}
-    \end{equation}
-    同理有 $v_{kt} = 2 \rmi \zeta_{k}^{2} \Lambda v_{k}$, 则 $v_{k} = E v_{k0}$, 其中 $v_{k0} = (\alpha_{k}, \beta_{k}, \gamma_{k})^{T}$ 为常向量.
-
-    同理 $\bar{v}_{k} = \bar{v}_{k0} E^{-1}(\bar{\zeta}_{k}) = \bar{v}_{k} rm(e)^{\bar{\theta}_{k}\Lambda}$, 其中 $\bar{\theta} = -\rmi \bar{\zeta} x + 2\rmi \bar{\zeta}^{2} t$, $\bar{v}_{k0} = (\bar{\alpha}_{k}, \bar{\beta}_{k}, \bar{\gamma}_{k})$ 为常向量.
-*/
-
-利用 @ch4-prop:reverse-x-P-symmetry 的对称关系有 $hat(v)_k = (v_k(-x, t, -specvar^*))^dagger M_1$, 则
+利用 @ch4-prop-reverse-x-P-symmetry 的对称关系有 $hat(v)_k = (v_k(-x, t, -specvar^*))^dagger M_1$, 则
 $ hat(v)_k = v_(k 0)^dagger E^(-1) M_1 quad hat(macron(v))_k = M_1^(-1) E macron(v)_(k 0)^dagger. $
 
 #remark[
@@ -588,9 +570,9 @@ $ hat(v)_k = v_(k 0)^dagger E^(-1) M_1 quad hat(macron(v))_k = M_1^(-1) E macron
 
 至此, 我们已使用标准 RH 方法求解逆空间 NLS 方程形式上的 $N$ 孤子解, 但是缺少 $v_k, macron(v)_k$ 的具体形式和约束条件, 下面我们考虑这一点.
 
-==== 特征向量约束关系 <ch4-sec-reverse-x-discrete-spectrum-relation>
+==== 特征向量约束关系 <ch4-sec-discrete-spectrum-relation>
 
-现在我们考虑同半平面关系标准无反射公式 @ch4-eq-RHP-nonreflection 中 $P^+$ 的列核 $v_k$ 与 $P^-$ 的行核 $macron(v)_j$ 的关系.
+现在我们考虑同半平面关系标准无反射公式 @ch4-eq-RHP-reflectionless 中 $P^+$ 的列核 $v_k$ 与 $P^-$ 的行核 $macron(v)_j$ 的关系.
 
 由于逆空间约化不联系 $CC_±$, 一般不能将 $macron(v)_j$ 逐项写成 $v_j$ 的某种形式. 离散向量的正确限制应从重构势满足非局域约化这一条件得到, 考虑 $P_1^+$ 的非对角元
 $ P_(1, "off")^+ = mat(0, C_(1 2); C_(2 1), 0) $
@@ -603,12 +585,12 @@ $
 由 $Q = rm(i) [Lambda, P_1^+]$ 可得
 $ (p, q)^T = -2 rm(i) C_(1 2), quad (r_1, r_2) = -2 rm(i) C_(2 1). $
 由 $Q^dagger(-x) = M_1 Q(x) M_1^(-1)$ 可得
-$ C_(2 1)(x, t) = -C_(1 2)^dagger(-x, t) A_1. $ <ch4-eq-reverse-x-discrete-spectrum-relation>
+$ C_(2 1)(x, t) = -C_(1 2)(-x, t)^dagger A_1. $ <ch4-eq-discrete-spectrum-relation>
 因此一般数据须满足整个重构和式的约束. 记 $f^sharp(x, t)=f(-x,t)^*$, 则
 $
   sum_(j,k) gamma_j b_k rm(e)^(theta_j+h_k) K_(j k)
   =-sum_(j,k) macron(gamma)_k^* a_j^dagger A_1 (rm(e)^(-theta_j-h_k)K_(j k))^sharp .
-$ <ch4-eq-reverse-x-discrete-spectrum-relation-1>
+$ <ch4-eq-discrete-spectrum-relation-1>
 这是一条行向量恒等式. 下面在给定谱点和极化的子类中求解它.
 
 ==== 单孤子解
@@ -630,7 +612,7 @@ $
   C_(1 2)(x, t) & = rm(e)^(-(theta_1 + macron(theta)_1)) arrow(a)_1 M_(1 1)^(-1) = (rm(i)(macron(eta)_1 - eta_1))/D_(1 1) arrow(a)_1 rm(e)^(-(theta_1 + macron(theta)_1)), \
   C_(2 1)(x, t) & = rm(e)^(theta_1 + macron(theta)_1) arrow(b)_1 M_(1 1)^(-1) = (rm(i)(macron(eta)_1 - eta_1))/D_(1 1) arrow(b)_1 rm(e)^(theta_1 + macron(theta)_1).
 $
-将上式带入 @ch4-eq-reverse-x-discrete-spectrum-relation 可得
+将上式带入 @ch4-eq-discrete-spectrum-relation 可得
 $
   cases(
     delim: #none,
@@ -656,7 +638,9 @@ $
 $
 则有
 $ arrow(a)_1^dagger A_1 arrow(a)_1 = 1, quad arrow(b)_1 = rho_(1 1) arrow(a)_1^dagger A_1, quad abs(rho_(1 1)) = 1 $
-取 $eta_1=-macron(eta)_1$ 时分母的时间相位固定. 还需 $rho_(1 1)!=-1$ 才可得到处处正则的有界波形: 当 $rho_(1 1)=-1$ 时分母在 $x=0$ 为零.
+于是单孤子解为
+$ p(x,t)=(2 rm(i)alpha_1(u-l))/(rm(e)^(2 theta(u))+rho_(1 1)rm(e)^(2 theta(l))), quad u=rm(i)eta_1, quad l=rm(i)macron(eta)_1. $ <ch4-eq-reverse-x-soliton-one>
+若 $eta_1=-macron(eta)_1$ 且 $rho_(1 1)!=-1$, 分母为 $rm(e)^(2eta_1 x)+rho_(1 1)rm(e)^(-2eta_1 x)$, 对一切实 $x$ 非零, 解为有界静止孤子; 若 $rho_(1 1)=-1$, 分母在 $x=0$ 为零. 若 $eta_1!=-macron(eta)_1$, 写 $rho_(1 1)=rm(e)^(rm(i)omega)$, 则奇点位于 $x=0$ 且 $t=-(omega+pi+2pi k)/(4(eta_1^2-macron(eta)_1^2))$ ($k in ZZ$), 解不是全局正则的.
 
 ==== 多孤子解
 
@@ -664,7 +648,11 @@ $ arrow(a)_1^dagger A_1 arrow(a)_1 = 1, quad arrow(b)_1 = rho_(1 1) arrow(a)_1^d
 $ M_(j k)=(rho rm(e)^(h_j-theta_k)+rm(e)^(theta_k-h_j))/(l_j-u_k). $
 因为 $theta_k(-x,t)^*=-theta_k(x,t)$, $h_j(-x,t)^*=-h_j(x,t)$, 且分母共轭后变号, 故
 $ M(-x,t)^*=-M(x,t)/rho, quad (M^(-1)(-x,t))^*=-rho M^(-1)(x,t). $
-写 $S=sum_(j,k)rm(e)^(theta_j+h_k)(M^(-1))_(j k)$. 上述恒等式给出 $C_(2 1)=S b$, $C_(1 2)^dagger(-x, t)=-rho S a^dagger$. 因此 $b=rho a^dagger A_1$, $a^dagger A_1 a=1$ 给出满足约化的一族数据. 对一般多极化谱数据仍应使用 @ch4-eq-reverse-x-discrete-spectrum-relation.
+写 $S=sum_(j,k)rm(e)^(theta_j+h_k)(M^(-1))_(j k)$. 上述恒等式给出 $C_(2 1)=S b$, $C_(1 2)^dagger(-x, t)=-rho S a^dagger$. 因此 $b=rho a^dagger A_1$, $a^dagger A_1 a=1$ 给出满足约化的一族数据. 对一般多极化谱数据仍应使用 @ch4-eq-discrete-spectrum-relation.
+
+在共极化子类 $v_(k 0)=(arrow(a),1)^T$, $macron(v)_(j 0)=(arrow(b),1)$ 下, 重构公式给出
+$ p(x,t)=-2 rm(i)sum_(j,k=1)^N alpha_j rm(e)^(-theta_j-h_k)(M^(-1))_(j k), quad h_k=theta(macron(specvar)_k), $ <ch4-eq-reverse-x-soliton>
+其中 $alpha_j$ 为 $arrow(a)$ 的第一分量. 该式对满足 $arrow(b)=rho arrow(a)^dagger A_1$, $abs(rho)=1$, $arrow(a)^dagger A_1arrow(a)=1$ 的一族数据成立; 它不覆盖一般多极化数据.
 
 === 特征函数对称性与 RH 方法等价性
 
@@ -677,9 +665,9 @@ $
 $
 的特征向量分别为 $v'_k$ 和 $hat(v)'_k$. 不失一般性, 我们仅固定 $t=0$.
 $
-  P^+(specvar_k) v_k & = ([phi_+]_1, [phi_+]_2, [phi_-]_3) E^(-1) v_k = ([phi_+]_1, [phi_+]_2, [phi_-]_3) E^(-1) E v_(k 0) = 0, \
+  P^+(specvar_k) v_k & = ([phi_+]_1, [phi_+]_2, [phi_-]_3) E^(-1) v_k = ([phi_+]_1, [phi_+]_2, [phi_-]_3) v_(k 0) \
   & = alpha_k [phi_+]_1 + beta_k [phi_+]_2 + gamma_k [phi_-]_3 = 0.
-$ <ch4-eq-reverse-x-phi-linear-combination>
+$ <ch4-eq-kernel-linear-combination>
 其中
 $
   [phi_+]_1 ~ (e^(rm(i) specvar_k x), 0, 0)^T, quad [phi_+]_2 ~ (0, rm(e)^(rm(i) specvar_k x), 0)^T, quad x -> +infinity, quad [phi_-]_3 ~ (0, 0, rm(e)^(-rm(i) specvar_k x))^T, quad x -> -infinity
@@ -694,38 +682,23 @@ $
 可设 $c_+ = (alpha'_k, beta'_k, 0)^T, c_- = (0, 0, -gamma'_k)^T$, 则在 $x in RR$ 上有
 $ Y_k = alpha'_k [phi_+]_1 + beta'_k [phi_+]_2 = -gamma'_k [phi_-]_3 $
 则有
-$ alpha'_k [phi_+]_1 + beta'_k [phi_+]_2 + gamma'_k [phi_-]_3 = 0 $ <ch4-eq-reverse-x-phi-linear-combination-2>
-故 @ch4-eq-reverse-x-phi-linear-combination 与 @ch4-eq-reverse-x-phi-linear-combination-2 等价, 故 $v_(k 0) = c v'_(k 0)$, 不失一般性, 可令 $c = 1$, 则 $alpha_k = alpha'_k, beta_k = beta'_k, gamma_k = gamma'_k$, 也即 RH 方法得到的孤子解与特征函数对称性得到的孤子解等价.
+$ alpha'_k [phi_+]_1 + beta'_k [phi_+]_2 + gamma'_k [phi_-]_3 = 0 $ <ch4-eq-kernel-linear-combination-2>
+故 @ch4-eq-kernel-linear-combination 与 @ch4-eq-kernel-linear-combination-2 等价, 故 $v_(k 0) = c v'_(k 0)$, 不失一般性, 可令 $c = 1$, 则 $alpha_k = alpha'_k, beta_k = beta'_k, gamma_k = gamma'_k$, 也即 RH 方法得到的孤子解与特征函数对称性得到的孤子解等价.
 
-现在我们可以对 @ch3-question-RH-and-eigenvalue-problem 做肯定的回答. 利用特征值问题得到的对称关系和 RH 方法得到的对称关系是相同的, 而且不但可以对原问题求对称性, 也可同时联立原问题和伴随问题求解对称性.
+现在我们可以对 @ch3-prob-RH-eigenvalue-consistency 做肯定的回答. 利用特征值问题得到的对称关系和 RH 方法得到的对称关系是相同的, 而且不但可以对原问题求对称性, 也可同时联立原问题和伴随问题求解对称性.
 
 == 三种约化下的散射数据对称性
 
-本节我们仿照上一章节, 先考虑 @ch4-eq-reduction-reverse-x - @ch4-eq-reduction-reverse-x-t 三种约化下的散射数据对称性. 下一节考虑增加二重约化 @ch4-eq-reduction-q1 - @ch4-eq-reduction-q3 时的散射数据对称性.
+本节我们仿照上一章节, 先考虑 @ch4-eq-reduction-reverse-x - @ch4-eq-reduction-reverse-xt 三种约化下的散射数据对称性. 下一节考虑增加二重约化 @ch4-eq-reduction-q1 - @ch4-eq-reduction-q3 时的散射数据对称性.
 
 === 三种约化对称性
 
-为表示方便, 我们约定符号 $specvar_k in CC_+, macron(specvar)_k in CC_-$ 为离散特征值, $v_(k 0), macron(v)_(k 0)$ 为对应的特征向量. $hat(specvar), hat(macron(specvar))$ 为我们通过对称关系找到的特征值
-
-/*
-    \begin{theorem}[逆空间] %\label{ch4-thm:inverse-space}
-        对于逆空间 NLS 方程 \eqref{ch4-eq-reduction-inverse-x-p}-\eqref{ch4-eq-reduction-inverse-x-q}, 如果 $ \zeta $ 是一个特征值, 则 $ -\zeta^{*} $ 也是一个特征值. 因此, 非纯虚特征值总是以 $ (\zeta, -\zeta^{*}) $ 的形式成对出现, 它们位于复平面的同一半平面. 对称关系如下:
-        \begin{enumerate}
-            \item 若 $ (\zeta_{k}, \hat{\zeta_{k}}) \in \mathbb{C_{+}} $,对应的特征向量为 $ v_{k0}, \hat{v}_{k0}$, 则满足 $\hat{v}_{k0} = {v}_{k0}^{\dagger}M_{1}$.
-            \item
-                  若 $ (\bar{\zeta_{k}}, \hb{\zeta_{k}}) \in \mathbb{C_{-}} $, 对应的特征向量为 $ \bar{v}_{k0}, \hb{v}_{k0}$, 则满足满足 $\hb{v}_{k0} = \bar{v}_{k0}^{*}M_{1}^{T}$.
-        \end{enumerate}
-        更进一步, 若 $\zeta_{k} \in i\mathbb{R}_{\pm}$, 则 $\hat{\zeta}_{k} = -\zeta_{k}^{*} = \zeta_{k}$, 我们设 $ a = d $, 且 $ b \in \mathbb{R} $ 为实数, 则
-        \begin{enumerate}
-            \item 若 $\zeta_{k} \in \mathbb{R}_{+}$ 为纯虚数, 则对应的特征向量为 $v_{k0} = (\alpha_{k}, \alpha_{k}^{*}, 1)^{T}$.
-            \item 若 $\zeta_{k} \in \mathbb{R}_{-}$ 为纯虚数, 则对应的特征向量为 $\bar{v}_{k0} = (\bar{\alpha}_{k}, \bar{\alpha}_{k}^{*}, 1)^{T}$.
-        \end{enumerate}
-    \end{theorem}
-*/
+为表示方便, 我们约定符号 $specvar_k in CC_+, macron(specvar)_k in CC_-$ 为离散特征值, $v_(k 0), macron(v)_(k 0)$ 为对应的特征向量. $hat(specvar), hat(macron(specvar))$ 为我们通过对称关系找到的特征值.
 
 #theorem[逆空间][
-  对于逆空间 NLS 方程 @ch4-eq-reduction-inverse-x-p - @ch4-eq-reduction-inverse-x-q, 如果 $specvar$ 是一个特征值, 则 $-specvar^*$ 也是一个特征值. 因此, 非纯虚特征值总是以 $(specvar, -specvar^*)$ 的形式成对出现, 它们位于复平面的同一半平面. 对称关系如下:
-  $ C_(2 1)(x, t) = -C_(1 2)^dagger(-x, t) A_1. $
+  对于逆空间 NLS 方程 @ch4-eq-reduction-reverse-x-p - @ch4-eq-reduction-reverse-x-q, 如果 $specvar$ 是一个特征值, 则 $-specvar^*$ 也是一个特征值. 因此, 非纯虚特征值总是以 $(specvar, -specvar^*)$ 的形式成对出现, 它们位于复平面的同一半平面. 对称关系如下:
+  $ C_(2 1)(x, t) = -C_(1 2)(-x, t)^dagger A_1. $
+  该约束由 $Q(-x)^dagger=M_1 Q M_1^(-1)$ 与重构公式逐块比较得到, 详细推导见 #link(<ch4-sec-discrete-spectrum-relation>)[特征向量约束关系] 小节.
   特别的, 在上述纯虚谱共极化子类中, 若设
   $
     v_(j 0) = v_0 = (arrow(a), 1)^T, quad macron(v)_(k 0) = macron(v)_0 = (arrow(b), 1), quad forall j, k in 1, 2, dots.h N
@@ -738,13 +711,13 @@ $ alpha'_k [phi_+]_1 + beta'_k [phi_+]_2 + gamma'_k [phi_-]_3 = 0 $ <ch4-eq-reve
   $
   满足
   $ arrow(b)_1 = rho_(1 1) arrow(a)_1^dagger A_1, quad arrow(a)_1^dagger A_1 arrow(a)_1 = 1, quad abs(rho_(1 1)) = 1. $
-] <ch4-thm:inverse-space>
+] <ch4-thm-inverse-space>
 
 在证明开始之前, 我们仿照上一章节, 先建立离散数据之间的关系.
 
-考虑离散数据 ${specvar_k, macron(specvar)_k, alpha_k, beta_k, macron(alpha)_k, macron(beta)_k, gamma_k, macron(gamma)_k, 1 <= k <= N}$ 及原谱问题 $Y_x = M Y$ 和伴随谱问题 $K_x = -K M$
-$ Y_x = -rm(i) specvar Lambda Y + Q Y $ <eq:3-NLS-eigenvalue-problem>
-$ K_x = rm(i) specvar K Lambda - K Q $ <eq:3-NLS-adjoint-eigenvalue-problem>
+考虑离散数据 ${specvar_k, macron(specvar)_k, alpha_k, beta_k, macron(alpha)_k, macron(beta)_k, gamma_k, macron(gamma)_k, 1 <= k <= N}$ 以及原谱问题 @ch4-eq-eigenvalue-problem 和伴随谱问题 @ch4-eq-eigenvalue-adjoint
+$ Y_x = -rm(i) specvar Lambda Y + Q Y $ <ch4-eq-eigenvalue-problem>
+$ K_x = rm(i) specvar K Lambda - K Q $ <ch4-eq-eigenvalue-adjoint>
 考虑驻定情形, 其中
 $
   Q(x) = mat(
@@ -753,19 +726,19 @@ $
     -r_1(x, 0), -r_2(x, 0), 0;
   )
 $
-这里 $p(x, 0), q(x, 0), r_1(x, 0), r_2(x, 0)$ 分别为 $p(x, t), q(x, t), r_1(x, t), r_2(x, t)$ 在 $t = 0$ 时的初值. 离散散射数据与离散特征值及特征向量的关系如下: 若 $specvar_k in CC_+$ 为原谱问题 @eq:3-NLS-eigenvalue-problem 的离散特征值, 则存在非零向量 $v_(k 0) = (alpha_k, beta_k, gamma_k)^T$, 使得对应的离散特征函数 $Y_k(x)$ 满足
+这里 $p(x, 0), q(x, 0), r_1(x, 0), r_2(x, 0)$ 分别为 $p(x, t), q(x, t), r_1(x, t), r_2(x, t)$ 在 $t = 0$ 时的初值. 本节用 $Y_k$ 表示离散特征函数（即 Jost 解在 $specvar_k$ 处的列向量），用 $K_k$ 表示伴随行解；$Y_k$ 不是 §4.2 中的 Jost 矩阵 $J$，保留 $Y$ 只是为了与 $K$ 成对区分. 离散散射数据与离散特征值及特征向量的关系如下: 若 $specvar_k in CC_+$ 为原谱问题 @ch4-eq-eigenvalue-problem 的离散特征值, 则存在非零向量 $v_(k 0) = (alpha_k, beta_k, gamma_k)^T$, 使得对应的离散特征函数 $Y_k(x)$ 满足
 $ Y_k(x) -> (alpha_k rm(e)^(rm(i) specvar_k x), beta_k rm(e)^(rm(i) specvar_k x), 0)^T, quad x -> +infinity, $
 $
   Y_k(x) -> (0, 0, -gamma_k rm(e)^(-rm(i) specvar_k x))^T, quad x -> -infinity
-$ <eq:large-x-asymptotics-of-reverse-x-3d-NLS-eigenfunction>
-同理, 若 $macron(specvar)_k in CC_-$ 为伴随谱问题 @eq:3-NLS-adjoint-eigenvalue-problem 的离散特征值, 则存在非零向量 $macron(v)_(k 0) = (macron(alpha)_k, macron(beta)_k, macron(gamma)_k)$, 使得对应的离散特征函数 $K_k(x)$ 满足
+$ <ch4-eq-eigenfunction-asymptotic>
+同理, 若 $macron(specvar)_k in CC_-$ 为伴随谱问题 @ch4-eq-eigenvalue-adjoint 的离散特征值, 则存在非零向量 $macron(v)_(k 0) = (macron(alpha)_k, macron(beta)_k, macron(gamma)_k)$, 使得对应的离散特征函数 $K_k(x)$ 满足
 $
   K_k(x) -> (macron(alpha)_k rm(e)^(-rm(i) macron(specvar)_k x), macron(beta)_k rm(e)^(-rm(i) macron(specvar)_k x), 0), quad x -> +infinity,
 $
 $
   K_k(x) -> (0, 0, -macron(gamma)_k rm(e)^(rm(i) macron(specvar)_k x)), quad x -> -infinity
-$ <eq:large-x-asymptotics-of-reverse-x-3d-NLS-adjoint-eigenfunction>
-鉴于此联系, 为了推导(离散)散射数据的对称关系, 我们将利用特征值问题中离散特征模的对称关系 @eq:3-NLS-eigenvalue-problem - @eq:3-NLS-adjoint-eigenvalue-problem.
+$ <ch4-eq-eigenfunction-adjoint-asymptotic>
+鉴于此联系, 为了推导(离散)散射数据的对称关系, 我们将利用特征值问题中离散特征模的对称关系 @ch4-eq-eigenvalue-problem - @ch4-eq-eigenvalue-adjoint.
 
 #proof[
   此时 $r_1=a p^*(-x)+b q^*(-x)$, $r_2=b^*p^*(-x)+d q^*(-x)$. 冻结 $t=0$, 令 $Z=Y(-x)^dagger M_1$. 则
@@ -775,19 +748,19 @@ $ <eq:large-x-asymptotics-of-reverse-x-3d-NLS-adjoint-eigenfunction>
   $
 
   故
-  $ hat(Y)_x(x) = hat(Y)(x) (rm(i) hat(specvar) Lambda - Q(x)) $ <ch4-eq-reverse-x-symmetry-relation>
+  $ hat(Y)_x(x) = hat(Y)(x) (rm(i) hat(specvar) Lambda - Q(x)) $ <ch4-eq-eigenvector-symmetry>
   其中
-  $ hat(Y)(x) = Y(-x)^dagger M_1, quad hat(specvar) = -specvar^*, $ <ch4-eq-reverse-x-symmetry-parameters>
-  故 @ch4-eq-reverse-x-symmetry-relation 显示若 $specvar_k in CC_+$ 为散射问题 @eq:3-NLS-eigenvalue-problem 的特征值, 则 $hat(specvar)_k = -specvar_k^* in CC_+$ 亦为特征值. 此外, $specvar_k$ 的列特征函数 $Y_k(x)$ 与 $hat(specvar)_k$ 的伴随行特征函数 $hat(Y)_k(x)$ 之间满足关系式 @ch4-eq-reverse-x-symmetry-parameters. 但是注意到 $(specvar, -specvar^*)$ 属于同半平面, 故未能联系起 $P^±$ 及对应特征向量. 我们需要通过约化关系及 $P^±$ 定义求解, 具体证明过程见 #link(<ch4-sec-reverse-x-discrete-spectrum-relation>)[特征向量约束关系] 小节.
+  $ hat(Y)(x) = Y(-x)^dagger M_1, quad hat(specvar) = -specvar^*, $ <ch4-eq-eigenvector-symmetry-parameters>
+  故 @ch4-eq-eigenvector-symmetry 显示若 $specvar_k in CC_+$ 为散射问题 @ch4-eq-eigenvalue-problem 的特征值, 则 $hat(specvar)_k = -specvar_k^* in CC_+$ 亦为特征值. 此外, $specvar_k$ 的列特征函数 $Y_k(x)$ 与 $hat(specvar)_k$ 的伴随行特征函数 $hat(Y)_k(x)$ 之间满足关系式 @ch4-eq-eigenvector-symmetry-parameters. 但是注意到 $(specvar, -specvar^*)$ 属于同半平面, 故未能联系起 $P^±$ 及对应特征向量. 我们需要通过约化关系及 $P^±$ 定义求解, 具体证明过程见 #link(<ch4-sec-discrete-spectrum-relation>)[特征向量约束关系] 小节; 其中由 $Q(-x)^dagger=M_1 Q M_1^(-1)$ 与重构公式逐块比较得到 $C_(2 1)=-C_(1 2)^dagger(-x)A_1$.
 ]
 
 #theorem[逆时间][
   这种情况下 $b = c$, $p_1 = p(-t), q_1 = q(-t)$
 
-  对于逆时间 NLS 方程 @ch4-eq-reduction-inverse-t-p - @ch4-eq-reduction-inverse-t-q. 若 $specvar$ 是特征值, 则 $-specvar$ 也是特征值. 因此, 离散谱关于原点对称, 特征值总是以 $(specvar, -specvar)$ 的形式成对出现 , 位于复平面的相对半平面中.
+  对于逆时间 NLS 方程 @ch4-eq-reduction-reverse-t-p - @ch4-eq-reduction-reverse-t-q. 若 $specvar_k in CC_+$ 是原谱问题的特征值, 则 $macron(specvar)_k = -specvar_k in CC_-$ 是伴随谱问题的特征值. 因此原问题与伴随问题的离散谱关于原点对称, 成对出现在相对半平面中; 注意 $-specvar$ 一般不是原问题的特征值.
 
   若 $specvar_k in CC_+$ 且 $macron(specvar)_k = -specvar_k in CC_-$, 其对应的特征向量 $v_(k 0)$ 和 $macron(v)_(k 0)$ 满足关系 $macron(v)_(k 0) = v_(k 0)^T M_2$.
-] <ch4-thm:inverse-time>
+] <ch4-thm-inverse-t>
 
 #proof[
   由 $Q(x,-t)^T M_2=-M_2 Q(x,t)$, 令 $Z=Y(x,-t)^T M_2$, 计算得
@@ -806,16 +779,16 @@ $ <eq:large-x-asymptotics-of-reverse-x-3d-NLS-adjoint-eigenfunction>
 #theorem[逆时空][
   这种情形下 $b = c$, $p_1 = p(-x, -t), q_1 = q(-x, -t)$
 
-  对于逆时空方程 @ch4-eq-reduction-inverse-xt-p - @ch4-eq-reduction-inverse-xt-q, $specvar in CC_+$ 可以为任意值, 且 $macron(specvar) in CC_-$ 亦为任意特征值. 因此, 离散谱无对称性限制, 特征值可以位于复平面的任意位置, 然而其对应的特征向量必须满足
-  $ C_(2 1)(x, t) = C_(1 2)^T(-x, -t) A_2 $
-  对任意正整数 $N$, 若 $specvar_k in CC_+, macron(specvar)_k in CC_-$, 若设
+  对于逆时空方程 @ch4-eq-reduction-reverse-xt-p - @ch4-eq-reduction-reverse-xt-q, 原问题的特征值 $specvar in CC_+$ 与伴随问题的特征值 $macron(specvar) in CC_-$ 可以在各自半平面内任意选取, 二者之间没有由对称性强制给出的配对. 因此离散谱无对称性限制, 但对应的特征向量必须满足
+  $ C_(2 1)(x, t) = C_(1 2)^T(-x, -t) A_2. $
+  在共极化子类中, 对任意正整数 $N$, 若
   $
-    v_(j 0) = v_0 = (arrow(a), 1)^T, quad macron(v)_(k 0) = macron(v)_0 = (arrow(b), 1), quad forall j, k in 1, 2, dots.h N
+    v_(j 0) = v_0 = (arrow(a), 1)^T, quad macron(v)_(k 0) = macron(v)_0 = (arrow(b), 1), quad forall j, k in 1, 2, dots.h N,
   $
   则其对应的特征向量满足
-  $ arrow(b) = rho_(j k) arrow(a)^T A_2, $ <eq:3-NLS-reverse-x-t-eigenvector-symmetry>
+  $ arrow(b) = rho_0 arrow(a)^T A_2, $ <ch4-eq-eigenvector-symmetry-xt>
   其中 $rho_0=arrow(b) arrow(a)=pm 1$, $arrow(a)^T A_2 arrow(a)=1$. 这是一个共极化解族.
-] <ch4-thm:inverse-space-time>
+] <ch4-thm-inverse-xt>
 
 #proof[
   取 $Z=Y(-x,-t)^T M_3$, 由 $Q(-x,-t)^T M_3=M_3 Q(x,t)$ 得
@@ -823,7 +796,7 @@ $ <eq:large-x-asymptotics-of-reverse-x-3d-NLS-adjoint-eigenfunction>
     Z_x=-Y(-x,-t)^T U(-x,-t,specvar)^T M_3
     =Z(rm(i)specvar Lambda-Q(x,t)).
   $
-  变换保持谱参数, 交换原问题和伴随问题. 在共极化构造中 $rho=b a$, $rho^2=1$. 置 $h_j=theta(macron(specvar)_j)$, 有
+  另一方面, 由重构公式 $Q=rm(i)[Lambda,P_1^+]$ 及 $Q(-x,-t)^T=M_3 Q M_3^(-1)$, 逐块比较非对角块即得 $C_(2 1)=C_(1 2)^T(-x,-t)A_2$. 变换保持谱参数, 交换原问题和伴随问题. 在共极化构造中 $rho=b a=plus.minus 1$. 置 $h_j=theta(macron(specvar)_j)$, 有
   $ M_(j k)=(rho rm(e)^(h_j-theta_k)+rm(e)^(theta_k-h_j))/(macron(specvar)_j-specvar_k). $
   反射 $(x,t)$ 使所有相位变号, 于是 $M(-x,-t)=rho M(x,t)$, $M^(-1)(-x,-t)=rho M^(-1)(x,t)$. 在 $S=sum_(j,k)rm(e)^(theta_j+h_k)(M^(-1))_(j k)$ 的记号下,
   $ C_(2 1)=S b, quad C_(1 2)^T(-x,-t) A_2=rho S a^T A_2. $
@@ -831,27 +804,49 @@ $ <eq:large-x-asymptotics-of-reverse-x-3d-NLS-adjoint-eigenfunction>
 
 ]
 
-二阶问题中可用交换矩阵交换自由空间的两个一维特征子空间. 三阶的 $Lambda$ 的两个特征子空间维数为 $2$ 和 $1$, 因此这里采用原谱问题与伴随问题之间的行列对应.
+二阶问题中可用交换矩阵交换自由空间的两个一维特征子空间. $3 times 3$ 情形下 $Lambda$ 的两个特征子空间维数为 $2$ 和 $1$, 因此这里采用原谱问题与伴随问题之间的行列对应.
 
 === 三种约化下解的动力学分析
 
-==== 逆时空
+逆空间与逆时间的单孤子可由同一行列式公式把 $h_k$ 换成相应的 $theta(macron(specvar)_k)$ 得到, 但奇点条件不同; 本节以逆时空为例, 因为其参数域最宽, 同时包含移动, 坍缩与周期行为.
 
-考虑逆时空约化的单孤子, 令 $u=specvar_1$, $l=macron(specvar)_1$, $rho=plus.minus 1$, $alpha$ 为列极化的第一分量. 由上面的 $M_(1 1)$ 与 $C_(1 2)$ 得
-$
-  p=(2 rm(i)alpha(u-l))/(rm(e)^(2 theta(u))+rho rm(e)^(2 theta(l)))
-  =(2 rm(i)alpha(u-l)rm(e)^(-2 theta(u)))/(1+rho rm(e)^(2(theta(l)-theta(u)))).
-$
-令 $Delta=l-u$, $D=l^2-u^2$. 分母两项等模要求 $2 Im(Delta)x-4 Im(D)t=0$, 因而该直线速度为 $V=2 Im(D) slash Im(Delta)$. 在此线上,
-$
-  abs(p(V t,t))=(2 abs(alpha)abs(u-l)rm(e)^(omega_1 t))/(abs(1+rho rm(e)^(rm(i)omega_2 t))), omega_1=-2 V Im(u)+4 Im(u^2), quad omega_2=-2 V Re(Delta)+4 Re(D).
-$
-当 $alpha!=0$ 时, 分母为零给出该分量的奇点. 若 $omega_2!=0$, 相邻奇点相隔 $2 pi slash abs(omega_2)$. 若 $omega_2=0$, 则 $rho=1$ 时分母在等模线上取 $2$, $rho=-1$ 时整条线奇异. 分子的包络由 $omega_1$ 决定.
+==== 逆时空单孤子
 
-==== 等模线与奇点
+取 $u=specvar_1 in CC_+$, $l=macron(specvar)_1 in CC_-$, $rho=plus.minus 1$, $alpha$ 为极化向量 $arrow(a)$ 的第一分量. 由 @ch4-eq-RHP-reflectionless 的 $M_(1 1)$ 与 $C_(1 2)$ 得
+$ p=(2 rm(i)alpha(u-l))/(rm(e)^(2 theta(u))+rho rm(e)^(2 theta(l))) =(2 rm(i)alpha(u-l)rm(e)^(-2 theta(u)))/(1+rho rm(e)^(2(theta(l)-theta(u)))). $ <ch4-eq-reverse-xt-one-soliton>
+令 $Delta=l-u$, $D=l^2-u^2$. 由于 $Im(l)<0<Im(u)$, $Im(Delta)!=0$. 分母两项等模等价于
+$ 2 Im(Delta)x-4 Im(D)t=0, $
+即等模线 $x=V t$, $V=2 Im(D) slash Im(Delta)$. 这里两项的指数都是 $+2theta$: 等模条件为 $Re theta(u)=Re theta(l)$, 因 $Im u>0>Im l$ 这是一条非退化直线; 若把某一项的指数符号写反, 等模线会变成另一条直线, 单孤子的速度与奇点位置都会改变. 在此线上
+$ abs(p(V t,t))=(2 abs(alpha)abs(u-l)rm(e)^(omega_1 t))/(abs(1+rho rm(e)^(rm(i)omega_2 t))), quad omega_1=-2 V Im(u)+4 Im(u^2), quad omega_2=-2 V Re(Delta)+4 Re(D). $ <ch4-eq-reverse-xt-modulus>
 
-因为 $Im(l)<0<Im(u)$, 等模直线唯一. 偏离这条线时, 分母两项的模不同, 其和必为非零. 在线上则只需判断相位抵消条件 $rm(e)^(rm(i)omega_2 t)=-rho$.
+参数条件与行为可归纳如下:
+- *无平移*: $Im(D)=0$, 即 $V=0$. 等模线为 $x=0$; 若同时 $omega_1=omega_2=0$ 且 $rho=1$, 则 $abs(p)$ 不随 $t$ 变, 是严格平稳的孤子.
+- *移动*: $Im(D)!=0$. 等模线以速度 $V$ 平移.
+- *指数增长或衰减*: $omega_1!=0$. 在相邻奇点之间, 幅值按 $rm(e)^(omega_1 t)$ 增长或衰减, 解不是全局有界的.
+- *周期坍缩*: $omega_1=0$ 且 $omega_2!=0$. 在等模线上分母零点为 $t_k$ 满足 $rm(e)^(rm(i)omega_2 t_k)=-rho$, 相邻间隔 $2 pi slash abs(omega_2)$; 两次坍缩之间解有界.
+- *无坍缩平移波*: $omega_1=omega_2=0$ 且 $rho=1$. 分母不再有相位抵消, 沿等模线 $abs(p)$ 为常数; 若 $V=0$ 则为静止孤子, 若 $V!=0$ 则为平移孤子.
+- *整线奇异*: $omega_1=omega_2=0$ 且 $rho=-1$. 分母在整条等模线上为零, 解在该线上奇异.
+
+若 $alpha!=0$, 分母零点给出 $p$ 的奇点. 由 @ch4-eq-reverse-xt-modulus, 若 $omega_2!=0$, 实际奇点为 $(x,t)=(V t_k,t_k)$, 其中 $t_k$ 满足上式; 它们都在等模线上, 但一般不是整条线. 若 $omega_2=0$, 则没有可调的相位: $rho=1$ 时分母无零点, $rho=-1$ 时整条等模线奇异; 但若 $omega_1!=0$, 幅值仍会指数增长或衰减.
+
+等模线只是分母两项模相等的轨迹, 一般不是严格的峰值轨迹. 在 $omega_1=omega_2=0$, $rho=1$ 的平移波情形, $abs(p)$ 沿该线为常数; 其它参数下若要把该线解释为波峰轨迹, 还需另作极值分析, 本文不声称.
+
+对 $N=2$, @ch4-eq-RHP-reflectionless 给出的是行列式解, 一般不是两个单孤子的线性叠加. 若要作 $t->pm infinity$ 的渐近分解, 至少需要: (i) 四个谱点互异且 $M$ 在所需区域可逆; (ii) 两条等模线的速度不同; (iii) 相位函数没有持久共振. 这些条件下的渐近展开本文未给出, 因此不把 "N=2 为弹性或非弹性相互作用" 作为定理.
+
+==== 谱数据与波形：$3 times 3$ 情形
+
+本小节只把附录 A 的“谱数据—波形”词典搬到 $3 times 3$ 的单孤子公式 @ch4-eq-reverse-xt-one-soliton 上, 说明哪些结论可以直接沿用, 哪些仍需额外证明.
+
++ *参数对应*: $u=specvar_1 in CC_+$ 与 $l=macron(specvar)_1 in CC_-$ 的实部控制移动与相位, 虚部之差控制振幅尺度; 极化向量 $arrow(a)$ 的第一分量 $alpha$ 控制整体幅度与相位, $rho=plus.minus 1$ 控制分母两项的相对符号.
++ *有界性与正则性*: 若 $alpha!=0$, 分母在 $RR^2$ 上无零点, 则 @ch4-eq-reverse-xt-one-soliton 给出光滑有界解; 分母零点给出奇点, 其位置由 @ch4-eq-reverse-xt-modulus 的等模线与相位抵消条件共同决定. 这与附录 A 的单孤子情形结构相同, 但分母是两项指数之和, 不是单个 $op("sech")$.
++ *束缚态*: 离散谱点 $(specvar_k, macron(specvar)_k)$ 对应 $3 times 3$ 谱问题的束缚态; 在共极化子类 $v_(k 0)=(arrow(a),1)^T$, $macron(v)_(k 0)=(arrow(b),1)$, $arrow(b)=rho arrow(a)^dagger A_1$ 中, 单孤子参数与谱点一一对应. 一般多极化数据的分类尚未完成, 不能把共极化结论外推到所有离散数据.
++ *运动与静止*: 速度由等模线速度 $V=2 Im(D) slash Im(Delta)$ 给出; $Im(D)=0$ 时静止, $Im(D)!=0$ 时移动. 但等模线不是峰值轨迹, 峰值位置一般偏离 $x=V t$, 见前述 remark.
++ *$N=2$*: 行列式解一般不是两个单孤子的线性叠加; 只有四个谱点互异、$M$ 可逆、两条等模线速度不同且无持久共振时, 才可望作 $t->pm infinity$ 的渐近分解. 该渐近展开未在本文完成.
+
+#remark[
+  上述结论中, 只有“单孤子显式公式 + 分母零点分类”是本文直接证明的; “束缚态一一对应”与“$N=2$ 渐近分解”在 $3 times 3$ 情形仍是条件性/待证陈述. 若要把附录 A 的定理完整推广到 $3 times 3$, 需要先证明 $P^pm$ 的核向量与离散谱数据的一一对应在一般极化下成立, 这一步超出本章范围.
+]
 
 == 进一步考虑二重约化情形
 
-本章开头的十二个子情形给出了场方程层面的双重约化. 原稿在此预留了进一步分类双重约化散射数据的小节. 上述谱定理与共极化孤子公式适用于各自明确列出的约化条件.
+4.1 节的 12 个子情形给出了场方程层面的双重约化. 要把它们提升为离散散射数据的分类, 需要对每个子情形重复 4.3 节的核向量约束分析; 本文目前只完成了三种主约化 (4.4 节) 与共极化子类 (4.3 节) 的推导, 二重约化的完整分类留作后续工作.

@@ -1,0 +1,10 @@
+S = {{s11,s12,s13},{s21,s22,s23},{s31,s32,s33}};
+H1 = DiagonalMatrix[{0,0,1}]; H2 = DiagonalMatrix[{1,1,0}];
+E4 = DiagonalMatrix[{e,e,1/e}];
+A5 = H1 + H2 . E4 . Inverse[S] . Inverse[E4];
+A6 = H2 + H1 . E4 . Inverse[S] . Inverse[E4];
+Print["A5=", Simplify[A5]];
+Print["det A5=", Simplify[Det[A5]]];
+Print["A6=", Simplify[A6]];
+Print["det A6=", Simplify[Det[A6]]];
+Print["A5 . A1 - I = ", Simplify[A5 . (H2 + E4 . S . Inverse[E4] . H1) - IdentityMatrix[3]]];

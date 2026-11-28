@@ -128,6 +128,10 @@
       // 原点小点
       circle((0, 0), radius: 0.035, fill: text-color, stroke: none)
 
+      // 支点 z = ±i q_0 (此处 det Y_± = 0)
+      circle((0, r0), radius: 0.045, fill: alert-color.darken(25%), stroke: none)
+      circle((0, -r0), radius: 0.045, fill: alert-color.darken(25%), stroke: none)
+
       // 6. 标注文本
       // 坐标轴与关键刻度
       content((w + 0.5, 0), anchor: "west", $op("Re") z$)
@@ -141,7 +145,13 @@
       content((-3.55, -2.40), text(size: 9.5pt, fill: secondary-color.darken(25%), weight: "bold")[$D^-$])
       content((0.36, 1.28), text(size: 9pt, fill: secondary-color.darken(25%), weight: "bold")[$D^-$])
       content((0.55, -0.88), text(size: 9pt, fill: alert-color.darken(25%), weight: "bold")[$D^+$])
-      content((-1.42, -1.42), anchor: "north-east", text(size: 8pt, fill: alert-color.darken(10%))[$C_0: abs(z) = q_0$])
+      content((-1.42, -1.42), anchor: "north-east", text(size: 8pt, fill: alert-color.darken(10%))[$C_0: abs(z) = q_0$ (连续谱/支割线)])
+
+      // 支点与谱叶标注
+      content((0.22, 1.97), anchor: "south-west", text(size: 7.2pt, fill: alert-color.darken(25%))[$op("i") q_0$])
+      content((0.22, -1.97), anchor: "north-west", text(size: 7.2pt, fill: alert-color.darken(25%))[$-op("i") q_0$])
+      content((-3.92, 1.82), anchor: "west", text(size: 7.2pt, fill: alert-color.darken(20%))[第一张叶 $abs(z)>q_0$])
+      content((0.0, -1.55), anchor: "center", text(size: 7.2pt, fill: alert-color.darken(20%))[第二张叶 $abs(z)<q_0$])
 
       // 离散谱点标注
       content((x-out + 0.1, y-out + 0.06), anchor: "south-west", $z_n$)
@@ -152,7 +162,16 @@
       // 映射关系标签
       content((x-out + 0.12, 0.58), anchor: "west", text(size: 7.5pt, fill: accent.darken(20%))[共轭 $z |-> z^*$])
       content((1.35, 2.46), anchor: "south", text(size: 7.5pt, fill: accent.darken(20%))[换叶 $z |-> -q_0^2 / z$])
-      content((1.18, 0.68), angle: phi, anchor: "north", text(size: 7.2pt, fill: ink.lighten(15%))[$-q_0^2 / z^*$])
+      content((1.18, 0.68), angle: phi, anchor: "north", text(size: 7.2pt, fill: ink.lighten(15%))[复合 $z |-> -q_0^2 / z^*$])
+
+      // 图例与读图说明
+      let legend-sq = 0.06
+      rect((-3.95, -3.12), (-3.95 + 2 * legend-sq, -3.12 + 2 * legend-sq), fill: ink, stroke: 0.6pt + ink)
+      content((-3.77, -3.06), anchor: "west", text(size: 7.0pt)[实心: $s_(1 1)$ 的 $D^+$ 零点 $xi_n$])
+      rect((-3.95, -3.34), (-3.95 + 2 * legend-sq, -3.34 + 2 * legend-sq), fill: white, stroke: 0.6pt + ink)
+      content((-3.77, -3.28), anchor: "west", text(size: 7.0pt)[空心: $s_(2 2)$ 的 $D^-$ 零点 $xi_n^*$])
+      content((-3.95, -3.56), anchor: "north-west", text(size: 7.0pt)[叶 I: $abs(z)>q_0$ ($lambda/k->1$); 叶 II: $abs(z)<q_0$ ($lambda/k->-1$); 沿 $C_0$ 粘合 ($lambda|->-lambda$)])
+      content((-3.95, -3.81), anchor: "north-west", text(size: 7.0pt)[$Sigma=RR union C_0$ 定向使 $D^+$ 恒在左侧; 支点 $z=plus.minus op("i") q_0$ 处 $op("det") Y_±=0$])
     })
   ]
 }

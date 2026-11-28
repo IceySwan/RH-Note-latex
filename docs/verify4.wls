@@ -1,0 +1,13 @@
+S = {{s11,s12,s13},{s21,s22,s23},{s31,s32,s33}};
+H1 = DiagonalMatrix[{0,0,1}]; H2 = DiagonalMatrix[{1,1,0}];
+E4 = DiagonalMatrix[{e,e,1/e}];
+A1 = H2 + E4 . S . Inverse[E4] . H1;
+A2 = H1 + H2 . Inverse[E4] . Inverse[S] . E4;
+A3 = H2 + H1 . Inverse[E4] . Inverse[S] . E4;
+A4 = H1 + E4 . S . Inverse[E4] . H2;
+Print["det A1=", Simplify[Det[A1]]];
+Print["det A2=", Simplify[Det[A2]]];
+Print["det A3=", Simplify[Det[A3]]];
+Print["det A4=", Simplify[Det[A4]]];
+Print["A2=", Simplify[A2]];
+Print["A3=", Simplify[A3]];

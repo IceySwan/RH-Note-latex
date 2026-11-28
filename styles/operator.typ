@@ -74,7 +74,6 @@
 #let SO = math.op("SO")
 #let SU = math.op("SU")
 #let Sp = math.op("Sp")
-#let U = math.op("U")
 #let O = math.op("O")
 #let PSL = math.op("PSL")
 #let PGL = math.op("PGL")
@@ -98,5 +97,6 @@
 #let ket(y) = $lr(bar.v #y chevron.r)$
 #let pairing(x, y) = $lr(chevron.l #x bar.v #y chevron.r)$
 #let Re = math.op("Re")
+#let Res = math.op("Res")
 #let pm = sym.plus.minus
 #let mp = sym.minus.plus

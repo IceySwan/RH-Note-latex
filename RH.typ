@@ -1,4 +1,4 @@
-#import "/styles/lib.typ": frontmatter, mainmatter, math-note
+#import "/styles/lib.typ": appendix, frontmatter, mainmatter, math-note
 #import "/figure/cover.typ": rh-cover-art
 // #import "/figure/cover-rh-ist.typ": rh-ist-cover-art
 
@@ -23,5 +23,8 @@
   #include "content/Ch3-Inverse-space-time-NLS.typ"
   #include "content/Ch4-3d-Inverse-NLS.typ"
   #include "content/Ch5-NZC-NLS.typ"
-  #bibliography("reference.bib", title: [参考文献])
 ]
+#appendix[
+  #include "content/Appendix-A-spectral-waveform.typ"
+]
+#bibliography("reference.bib", title: [参考文献])

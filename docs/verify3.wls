@@ -1,0 +1,13 @@
+Clear[z, q0, s11, s12, s13, s21, s22, s23, s31, s32, s33, e, S4, E4, H1, H2, Pp, Pm, G];
+H1 = DiagonalMatrix[{0,0,1}]; H2 = DiagonalMatrix[{1,1,0}];
+E4 = DiagonalMatrix[{e,e,1/e}];
+S4 = {{s11,s12,s13},{s21,s22,s23},{s31,s32,s33}};
+Pp = H2 + E4 . S4 . Inverse[E4] . H1;
+Pm = H2 + H1 . Inverse[E4] . Inverse[S4] . E4;
+G = Simplify[Pm . Pp];
+Print["P+ = ", Pp];
+Print["G = ", Simplify[G]];
+Print["det P+ = ", Simplify[Det[Pp]]];
+Print["det P- = ", Simplify[Det[Pm]]];
+Print["claimed G = ", Simplify[E4 . (H1 + H2 . S4) . (H1 + Inverse[S4] . H2) . Inverse[E4]]];
+Print["G - claimed = ", Simplify[G - E4 . (H1 + H2 . S4) . (H1 + Inverse[S4] . H2) . Inverse[E4]]];

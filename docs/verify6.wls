@@ -1,0 +1,18 @@
+S = {{s11,s12,s13},{s21,s22,s23},{s31,s32,s33}};
+H1 = DiagonalMatrix[{0,0,1}]; H2 = DiagonalMatrix[{1,1,0}];
+E4 = DiagonalMatrix[{e,e,1/e}];
+Pp = H2 + E4 . S . Inverse[E4] . H1;
+Print["Pp=", Simplify[Pp]];
+Print["Pp det=", Simplify[Det[Pp]]];
+v1 = H2 + H1 . Inverse[E4] . Inverse[S] . E4;
+v2 = H1 + H2 . Inverse[E4] . Inverse[S] . E4;
+v3 = H2 + H2 . Inverse[E4] . Inverse[S] . E4;
+v4 = H1 + H1 . Inverse[E4] . Inverse[S] . E4;
+Print["v1 det=", Simplify[Det[v1]]];
+Print["v2 det=", Simplify[Det[v2]]];
+Print["v3 det=", Simplify[Det[v3]]];
+Print["v4 det=", Simplify[Det[v4]]];
+Print["G1=", Simplify[v1 . Pp]];
+Print["G2=", Simplify[v2 . Pp]];
+Print["G3=", Simplify[v3 . Pp]];
+Print["G4=", Simplify[v4 . Pp]];
