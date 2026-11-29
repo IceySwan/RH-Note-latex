@@ -2,9 +2,11 @@
 
 = $3 times 3$ AKNS 方程组的逆时空约化
 
-现在我们将眼光转向 $3 times 3$ 逆时空非局域 AKNS 系统, 读者在学完本章节后会更加体会到如何利用 RH 方法处理反散射数据的对称性求解逆时空问题.
-
-本章分为四个部分, 首先介绍 $3 times 3$ AKNS 方程组的约化, 这一部分基本照抄了君言师姐的论文; 第二部分为利用 RH 方法求解耦合 NLS 方程的 $N$ 孤子解, 这部分参考了王灯山的论文 @Wang2010JMP; 第三部分则证明了特征值问题对称性与 RH 问题对称性的等价性, 这一部分用以回答上一章的 @ch3-prob-RH-eigenvalue-consistency: 为何特征值和特征向量的对称性可替换 $N$ 孤子解相关参数? 这部分为笔者的原创内容; 第四部分则介绍利用 RH 方法求解 $3 times 3$ 逆时空 NLS 方程组的 N 孤子解, 构成了笔者的第一篇文章.
+现在我们将眼光转向 $3 times 3$ 逆时空非局域 AKNS 系统, 读者在学完本章节后会更加体会到如何利用 RH 方法处理反散射数据的对称性求解逆时空问题. 本章分为四个部分,
+1. 首先介绍 $3 times 3$ AKNS 方程组的约化, 这一部分基本照抄了君言师姐的论文;
+2. 利用 RH 方法求解耦合 NLS 方程的 $N$ 孤子解, 这部分参考了王灯山的论文 @Wang2010JMP;
+3. 证明了特征值问题对称性与 RH 问题对称性的等价性, 这一部分用以回答上一章的 @ch3-prob-RH-eigenvalue-consistency: 为何特征值和特征向量的对称性可替换 $N$ 孤子解相关参数? 这部分为笔者的原创内容;
+4. 介绍利用 RH 方法求解 $3 times 3$ 逆时空 NLS 方程组的 N 孤子解, 构成了笔者的第一篇文章.
 
 == AKNS 方程组的约化
 
@@ -26,19 +28,38 @@ $
 $
 其中 $r_1 = a p_1 + b q_1, r_2 = c p_1 + d q_1$, 这里 $p_1$ 可能为 $p, p(-x), p(-t), p(-x, -t)$ 及其共轭, $q_1$ 同理, 且 $a, b, c, d in CC$ 为任意复数. 此时零曲率方程 $U_t - V_x + [U, V] = 0$ 等价于 $rm(i) Q_t Lambda + Q_(x x) - 2 Q^3 = 0$, 则得到四分量方程
 $
-  (13): quad rm(i) p_t + p_(x x) + 2 p (p r_1 + q r_2) = 0,\
-  (23): quad rm(i) q_t + q_(x x) + 2 q (p r_1 + q r_2) = 0,\
-  (31): quad -rm(i) r_(1 t) + r_(1 x x) + 2 r_1 (p r_1 + q r_2) = 0, \
-  (32): quad -rm(i) r_(2 t) + r_(2 x x) + 2 r_2 (p r_1 + q r_2) = 0.
+  (13): & quad rm(i) p_t + p_(x x) + 2 p (p r_1 + q r_2) = 0, \
+  (23): & quad rm(i) q_t + q_(x x) + 2 q (p r_1 + q r_2) = 0, \
+  (31): & quad -rm(i) r_(1 t) + r_(1 x x) + 2 r_1 (p r_1 + q r_2) = 0, \
+  (32): & quad -rm(i) r_(2 t) + r_(2 x x) + 2 r_2 (p r_1 + q r_2) = 0.
 $<ch4-eq-AKNS-components>
 
 #remark[
-  将 $R=-2 specvar Q+rm(i)(Q^2+Q_x)Lambda$ 代入 $U_t-V_x+[U,V]=0$. $specvar^2$ 项与 $specvar^1$ 项自动相消, 剩余 $specvar^0$ 项为
-  $ Q_t-rm(i)(Q^2+Q_x)_x Lambda+rm(i)(Q(Q^2+Q_x)Lambda-(Q^2+Q_x)Lambda Q)=0. $
-  逐块计算可知其 $(1,3),(2,3)$ 分量即 (13),(23), $(3,1),(3,2)$ 分量即 (31),(32). 若把 $-2 specvar Q$ 改成 $+2 specvar Q$, $specvar^1$ 项不能相消, 故该符号是必要的.
+  令 $S=Q^2+Q_x$, 则 $R=-2 specvar Q+rm(i) S Lambda$. 把
+  $ U=-rm(i) specvar Lambda+Q, quad V=2 rm(i) specvar^2 Lambda+R $
+  代入零曲率 $U_t-V_x+[U,V]=0$, 得
+  $
+    U_t-V_x+[U,V]
+    &= Q_t-R_x-rm(i) specvar[Lambda,R]+2 rm(i) specvar^2[Q,Lambda]+[Q,R] \
+    &= Q_t-rm(i) S_x Lambda+rm(i)[Q,S Lambda]
+       + specvar(2Q_x+[Lambda,S Lambda])
+       + 2 rm(i) specvar^2([Lambda,Q]+[Q,Lambda]).
+  $
+  这里 $S Lambda$ 是矩阵乘积, $[Q,S Lambda]=Q S Lambda-S Lambda Q$. 对
+  $ Lambda=diag(-1,-1,1), quad Q=mat(0,0,p;0,0,q;-r_1,-r_2,0) $
+  逐块计算有恒等式
+  $ [Lambda,S Lambda]+2Q_x=0, quad [Lambda,Q]+[Q,Lambda]=0. $
+  因此 $specvar^1$ 项与 $specvar^2$ 项都为零, 只剩
+  $ Q_t-rm(i) S_x Lambda+rm(i)[Q,S Lambda]=0. $
+  设 $D=p r_1+q r_2$, 则其四个非零分量分别为
+  + $(1,3)$: $rm(i) p_t+p_(x x)+2 p D=0$;
+  + $(2,3)$: $rm(i) q_t+q_(x x)+2 q D=0$;
+  + $(3,1)$: $-rm(i) r_(1 t)+r_(1 x x)+2 r_1 D=0$;
+  + $(3,2)$: $-rm(i) r_(2 t)+r_(2 x x)+2 r_2 D=0$.
+  这正是 (13),(23),(31),(32). 若把 $R$ 中的 $-2 specvar Q$ 改成 $+2 specvar Q$, 则 $specvar^2$ 项变为 $-4 rm(i) specvar^2[Lambda,Q]$, 一般不为零, 故该负号是零曲率条件所必需的.
 ]
 
-其中若未声明变量默认为 $(x, t)$, 下同. 考虑相容性条件. 我们有 $p_1$ 只可能为 $p^*(x, t), p^*(-x, t), p(x, -t), p(-x, -t)$, $q_1$ 同理. 则得到如下四种约化
+考虑相容性条件. 我们有 $p_1$ 只可能为 $p^*(x, t), p^*(-x, t), p(x, -t), p(-x, -t)$, $q_1$ 同理. 则得到如下四种约化
 $ r_1 = a p^*(x, t) + b q^*(x, t), quad r_2 = b^* p^*(x, t) + d q^*(x, t), quad a, d in RR $ <ch4-eq-reduction-local>
 $
   r_1 = a p^*(-x, t) + b q^*(-x, t), quad r_2 = b^* p^*(-x, t) + d q^*(-x, t), quad a, d in RR
@@ -47,7 +68,7 @@ $ r_1 = a p(x, -t) + b q(x, -t), quad r_2 = b p(x, -t) + d q(x, -t), $ <ch4-eq-r
 $ r_1 = a p(-x, -t) + b q(-x, -t), quad r_2 = b p(-x, -t) + d q(-x, -t), $ <ch4-eq-reduction-reverse-xt>
 
 #remark[
-  这里的相容性条件指通过 @ch4-eq-AKNS-components 划分为两份量方程, 考虑利用 (13), (23) 式化为 (31) 式, 要将 $rm(i) p_t$ 变为 $-rm(i) r_(1 t)$, 则要么 $t -> -t$, 要么做共轭. 由于对 $t$ 求导, 故与 $x$ 无关, 只能选择 上述四种情形.
+  这里的相容性条件指通过 @ch4-eq-AKNS-components 划分为两分量方程, 考虑利用 (13), (23) 式化为 (31) 式, 要将 $rm(i) p_t$ 变为 $-rm(i) r_(1 t)$, 则要么 $t -> -t$, 要么做共轭. 由于对 $t$ 求导, 故与 $x$ 无关, 只能选择 上述四种情形.
 ]
 
 若进一步考虑将其约化为单分量方程, 则有如下三种可能
@@ -296,7 +317,9 @@ $ M_0 Q M_0^(-1) = -Q^dagger. $ <ch4-eq-Q-symmetry>
 
 #proposition[
   耦合 NLS 满足如下对称关系
-  $ J_±^dagger(specvar^*) M_0 = M_0 J_±^(-1)(specvar), quad S^dagger(specvar^*) M_0 = M_0 S^(-1). $ <ch4-eq-Jost-symmetry>
+  $
+    J_±^dagger(specvar^*) M_0 = M_0 J_±^(-1)(specvar), quad S^dagger(specvar^*) M_0 = M_0 S^(-1).
+  $ <ch4-eq-Jost-symmetry>
 ]
 
 #proof[
@@ -361,12 +384,12 @@ $ <ch4-eq-RHP-determinant>
   故可得 $J_±$ 的分列渐近, $J_-^(-1)$ 的分行渐近, 故 @ch4-eq-RHP-normalization 成立. 下证跳跃矩阵:
   $
     G & = (H_2 J_+^(-1) + H_1 J_-^(-1))(J_+ H_2 + J_- H_1) \
-      & = H_2^2 + H_2 J_+^(-1) J_+ E S E^(-1) H_1 + H_1 J_-^(-1) J_- E S^(-1) E^(-1) H_2 + H_1^2 \
-      & = H_2 + H_1 E S^(-1) E^(-1) H_2 + H_2 E S E^(-1) H_1 + H_1 \
-      & = E(H_1 + H_2 S)(H_1 + S^(-1) H_2) E^(-1) \
-      & = mat(1, 0, rm(e)^(-2 theta) s_(1 3); 0, 1, rm(e)^(-2 theta) s_(2 3); rm(e)^(2 theta) hat(s)_(3 1), rm(e)^(2 theta) hat(s)_(3 2), 1).
+    & = H_2^2 + H_2 J_+^(-1) J_+ E S E^(-1) H_1 + H_1 J_-^(-1) J_- E S^(-1) E^(-1) H_2 + H_1^2 \
+    & = H_2 + H_1 E S^(-1) E^(-1) H_2 + H_2 E S E^(-1) H_1 + H_1 \
+    & = E(H_1 + H_2 S)(H_1 + S^(-1) H_2) E^(-1) \
+    & = mat(1, 0, rm(e)^(-2 theta) s_(1 3); 0, 1, rm(e)^(-2 theta) s_(2 3); rm(e)^(2 theta) hat(s)_(3 1), rm(e)^(2 theta) hat(s)_(3 2), 1).
   $ <ch4-eq-RHP-jump-explicit>
-  最后一行也可由 $(H_1+H_2S)(H_1+S^(-1)H_2)=mat(1,0,s_(1 3);0,1,s_(2 3);hat(s)_(3 1),hat(s)_(3 2),1)$ 直接相乘得到. 它与 $P^-P^+$ 的逐块计算一致; $G$ 一般不是单位阵, 非对角块分别含 $rm(e)^(±2theta)$.
+  最后一行也可由 $(H_1+H_2S)(H_1+S^(-1)H_2)=mat(1, 0, s_(1 3); 0, 1, s_(2 3); hat(s)_(3 1), hat(s)_(3 2), 1)$ 直接相乘得到. 它与 $P^-P^+$ 的逐块计算一致; $G$ 一般不是单位阵, 非对角块分别含 $rm(e)^(±2theta)$.
 ]
 
 接下来只需寻找满足 @ch4-eq-RHP-normalization 及 @ch4-eq-RHP-jump 的矩阵函数 $P^±(specvar)$.
@@ -639,7 +662,9 @@ $
 则有
 $ arrow(a)_1^dagger A_1 arrow(a)_1 = 1, quad arrow(b)_1 = rho_(1 1) arrow(a)_1^dagger A_1, quad abs(rho_(1 1)) = 1 $
 于是单孤子解为
-$ p(x,t)=(2 rm(i)alpha_1(u-l))/(rm(e)^(2 theta(u))+rho_(1 1)rm(e)^(2 theta(l))), quad u=rm(i)eta_1, quad l=rm(i)macron(eta)_1. $ <ch4-eq-reverse-x-soliton-one>
+$
+  p(x,t)=(2 rm(i)alpha_1(u-l))/(rm(e)^(2 theta(u))+rho_(1 1)rm(e)^(2 theta(l))), quad u=rm(i)eta_1, quad l=rm(i)macron(eta)_1.
+$ <ch4-eq-reverse-x-soliton-one>
 若 $eta_1=-macron(eta)_1$ 且 $rho_(1 1)!=-1$, 分母为 $rm(e)^(2eta_1 x)+rho_(1 1)rm(e)^(-2eta_1 x)$, 对一切实 $x$ 非零, 解为有界静止孤子; 若 $rho_(1 1)=-1$, 分母在 $x=0$ 为零. 若 $eta_1!=-macron(eta)_1$, 写 $rho_(1 1)=rm(e)^(rm(i)omega)$, 则奇点位于 $x=0$ 且 $t=-(omega+pi+2pi k)/(4(eta_1^2-macron(eta)_1^2))$ ($k in ZZ$), 解不是全局正则的.
 
 ==== 多孤子解
@@ -651,7 +676,9 @@ $ M(-x,t)^*=-M(x,t)/rho, quad (M^(-1)(-x,t))^*=-rho M^(-1)(x,t). $
 写 $S=sum_(j,k)rm(e)^(theta_j+h_k)(M^(-1))_(j k)$. 上述恒等式给出 $C_(2 1)=S b$, $C_(1 2)^dagger(-x, t)=-rho S a^dagger$. 因此 $b=rho a^dagger A_1$, $a^dagger A_1 a=1$ 给出满足约化的一族数据. 对一般多极化谱数据仍应使用 @ch4-eq-discrete-spectrum-relation.
 
 在共极化子类 $v_(k 0)=(arrow(a),1)^T$, $macron(v)_(j 0)=(arrow(b),1)$ 下, 重构公式给出
-$ p(x,t)=-2 rm(i)sum_(j,k=1)^N alpha_j rm(e)^(-theta_j-h_k)(M^(-1))_(j k), quad h_k=theta(macron(specvar)_k), $ <ch4-eq-reverse-x-soliton>
+$
+  p(x,t)=-2 rm(i)sum_(j,k=1)^N alpha_j rm(e)^(-theta_j-h_k)(M^(-1))_(j k), quad h_k=theta(macron(specvar)_k),
+$ <ch4-eq-reverse-x-soliton>
 其中 $alpha_j$ 为 $arrow(a)$ 的第一分量. 该式对满足 $arrow(b)=rho arrow(a)^dagger A_1$, $abs(rho)=1$, $arrow(a)^dagger A_1arrow(a)=1$ 的一族数据成立; 它不覆盖一般多极化数据.
 
 === 特征函数对称性与 RH 方法等价性
@@ -666,7 +693,7 @@ $
 的特征向量分别为 $v'_k$ 和 $hat(v)'_k$. 不失一般性, 我们仅固定 $t=0$.
 $
   P^+(specvar_k) v_k & = ([phi_+]_1, [phi_+]_2, [phi_-]_3) E^(-1) v_k = ([phi_+]_1, [phi_+]_2, [phi_-]_3) v_(k 0) \
-  & = alpha_k [phi_+]_1 + beta_k [phi_+]_2 + gamma_k [phi_-]_3 = 0.
+                     & = alpha_k [phi_+]_1 + beta_k [phi_+]_2 + gamma_k [phi_-]_3 = 0.
 $ <ch4-eq-kernel-linear-combination>
 其中
 $
@@ -813,11 +840,15 @@ $ <ch4-eq-eigenfunction-adjoint-asymptotic>
 ==== 逆时空单孤子
 
 取 $u=specvar_1 in CC_+$, $l=macron(specvar)_1 in CC_-$, $rho=plus.minus 1$, $alpha$ 为极化向量 $arrow(a)$ 的第一分量. 由 @ch4-eq-RHP-reflectionless 的 $M_(1 1)$ 与 $C_(1 2)$ 得
-$ p=(2 rm(i)alpha(u-l))/(rm(e)^(2 theta(u))+rho rm(e)^(2 theta(l))) =(2 rm(i)alpha(u-l)rm(e)^(-2 theta(u)))/(1+rho rm(e)^(2(theta(l)-theta(u)))). $ <ch4-eq-reverse-xt-one-soliton>
+$
+  p=(2 rm(i)alpha(u-l))/(rm(e)^(2 theta(u))+rho rm(e)^(2 theta(l))) =(2 rm(i)alpha(u-l)rm(e)^(-2 theta(u)))/(1+rho rm(e)^(2(theta(l)-theta(u)))).
+$ <ch4-eq-reverse-xt-one-soliton>
 令 $Delta=l-u$, $D=l^2-u^2$. 由于 $Im(l)<0<Im(u)$, $Im(Delta)!=0$. 分母两项等模等价于
 $ 2 Im(Delta)x-4 Im(D)t=0, $
 即等模线 $x=V t$, $V=2 Im(D) slash Im(Delta)$. 这里两项的指数都是 $+2theta$: 等模条件为 $Re theta(u)=Re theta(l)$, 因 $Im u>0>Im l$ 这是一条非退化直线; 若把某一项的指数符号写反, 等模线会变成另一条直线, 单孤子的速度与奇点位置都会改变. 在此线上
-$ abs(p(V t,t))=(2 abs(alpha)abs(u-l)rm(e)^(omega_1 t))/(abs(1+rho rm(e)^(rm(i)omega_2 t))), quad omega_1=-2 V Im(u)+4 Im(u^2), quad omega_2=-2 V Re(Delta)+4 Re(D). $ <ch4-eq-reverse-xt-modulus>
+$
+  abs(p(V t,t))=(2 abs(alpha)abs(u-l)rm(e)^(omega_1 t))/(abs(1+rho rm(e)^(rm(i)omega_2 t))), quad omega_1=-2 V Im(u)+4 Im(u^2), quad omega_2=-2 V Re(Delta)+4 Re(D).
+$ <ch4-eq-reverse-xt-modulus>
 
 参数条件与行为可归纳如下:
 - *无平移*: $Im(D)=0$, 即 $V=0$. 等模线为 $x=0$; 若同时 $omega_1=omega_2=0$ 且 $rho=1$, 则 $abs(p)$ 不随 $t$ 变, 是严格平稳的孤子.
