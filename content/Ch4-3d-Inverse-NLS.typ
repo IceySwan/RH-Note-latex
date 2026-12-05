@@ -5,7 +5,7 @@
 现在我们将眼光转向 $3 times 3$ 逆时空非局域 AKNS 系统, 读者在学完本章节后会更加体会到如何利用 RH 方法处理反散射数据的对称性求解逆时空问题. 本章分为四个部分,
 1. 首先介绍 $3 times 3$ AKNS 方程组的约化, 这一部分基本照抄了君言师姐的论文;
 2. 利用 RH 方法求解耦合 NLS 方程的 $N$ 孤子解, 这部分参考了王灯山的论文 @Wang2010JMP;
-3. 证明了特征值问题对称性与 RH 问题对称性的等价性, 这一部分用以回答上一章的 @ch3-prob-RH-eigenvalue-consistency: 为何特征值和特征向量的对称性可替换 $N$ 孤子解相关参数? 这部分为笔者的原创内容;
+3. 特征值问题对称性与 RH 问题对称性的等价性, 这一部分用以回答上一章结尾问题: 对于 $N$ 阶情形, @ch3-prob-RH-eigenvalue-consistency 特征值和特征向量的对称性是否仍可替换 $N$ 孤子解相关参数? 这部分为笔者的原创内容;
 4. 介绍利用 RH 方法求解 $3 times 3$ 逆时空 NLS 方程组的 N 孤子解, 构成了笔者的第一篇文章.
 
 == AKNS 方程组的约化
@@ -26,7 +26,7 @@ $
     0, 0, 1;
   )
 $
-其中 $r_1 = a p_1 + b q_1, r_2 = c p_1 + d q_1$, 这里 $p_1$ 可能为 $p, p(-x), p(-t), p(-x, -t)$ 及其共轭, $q_1$ 同理, 且 $a, b, c, d in CC$ 为任意复数. 此时零曲率方程 $U_t - V_x + [U, V] = 0$ 等价于 $rm(i) Q_t Lambda + Q_(x x) - 2 Q^3 = 0$, 则得到四分量方程
+其中 $r_1 = a p_1 + b q_1, r_2 = c p_1 + d q_1$, 这里 $p_(1), q_(1)$ 分别为 $p, q$ 的耦合, 且 $a, b, c, d in CC$ 为任意复数. 此时零曲率方程 $U_t - V_x + [U, V] = 0$ 等价于 $rm(i) Q_t Lambda + Q_(x x) - 2 Q^3 = 0$, 则得到四分量方程
 $
   (13): & quad rm(i) p_t + p_(x x) + 2 p (p r_1 + q r_2) = 0, \
   (23): & quad rm(i) q_t + q_(x x) + 2 q (p r_1 + q r_2) = 0, \
@@ -34,32 +34,7 @@ $
   (32): & quad -rm(i) r_(2 t) + r_(2 x x) + 2 r_2 (p r_1 + q r_2) = 0.
 $<ch4-eq-AKNS-components>
 
-#remark[
-  令 $S=Q^2+Q_x$, 则 $R=-2 specvar Q+rm(i) S Lambda$. 把
-  $ U=-rm(i) specvar Lambda+Q, quad V=2 rm(i) specvar^2 Lambda+R $
-  代入零曲率 $U_t-V_x+[U,V]=0$, 得
-  $
-    U_t-V_x+[U,V]
-    &= Q_t-R_x-rm(i) specvar[Lambda,R]+2 rm(i) specvar^2[Q,Lambda]+[Q,R] \
-    &= Q_t-rm(i) S_x Lambda+rm(i)[Q,S Lambda]
-       + specvar(2Q_x+[Lambda,S Lambda])
-       + 2 rm(i) specvar^2([Lambda,Q]+[Q,Lambda]).
-  $
-  这里 $S Lambda$ 是矩阵乘积, $[Q,S Lambda]=Q S Lambda-S Lambda Q$. 对
-  $ Lambda=diag(-1,-1,1), quad Q=mat(0,0,p;0,0,q;-r_1,-r_2,0) $
-  逐块计算有恒等式
-  $ [Lambda,S Lambda]+2Q_x=0, quad [Lambda,Q]+[Q,Lambda]=0. $
-  因此 $specvar^1$ 项与 $specvar^2$ 项都为零, 只剩
-  $ Q_t-rm(i) S_x Lambda+rm(i)[Q,S Lambda]=0. $
-  设 $D=p r_1+q r_2$, 则其四个非零分量分别为
-  + $(1,3)$: $rm(i) p_t+p_(x x)+2 p D=0$;
-  + $(2,3)$: $rm(i) q_t+q_(x x)+2 q D=0$;
-  + $(3,1)$: $-rm(i) r_(1 t)+r_(1 x x)+2 r_1 D=0$;
-  + $(3,2)$: $-rm(i) r_(2 t)+r_(2 x x)+2 r_2 D=0$.
-  这正是 (13),(23),(31),(32). 若把 $R$ 中的 $-2 specvar Q$ 改成 $+2 specvar Q$, 则 $specvar^2$ 项变为 $-4 rm(i) specvar^2[Lambda,Q]$, 一般不为零, 故该负号是零曲率条件所必需的.
-]
-
-考虑相容性条件. 我们有 $p_1$ 只可能为 $p^*(x, t), p^*(-x, t), p(x, -t), p(-x, -t)$, $q_1$ 同理. 则得到如下四种约化
+考虑相容性条件. 我们有 $p_1$ 只可能为 $p^*(x, t), p^*(-x, t), p(x, -t)$ 和 $p(-x, -t)$, $q_1$ 同理. 则得到如下四种约化
 $ r_1 = a p^*(x, t) + b q^*(x, t), quad r_2 = b^* p^*(x, t) + d q^*(x, t), quad a, d in RR $ <ch4-eq-reduction-local>
 $
   r_1 = a p^*(-x, t) + b q^*(-x, t), quad r_2 = b^* p^*(-x, t) + d q^*(-x, t), quad a, d in RR
@@ -68,7 +43,7 @@ $ r_1 = a p(x, -t) + b q(x, -t), quad r_2 = b p(x, -t) + d q(x, -t), $ <ch4-eq-r
 $ r_1 = a p(-x, -t) + b q(-x, -t), quad r_2 = b p(-x, -t) + d q(-x, -t), $ <ch4-eq-reduction-reverse-xt>
 
 #remark[
-  这里的相容性条件指通过 @ch4-eq-AKNS-components 划分为两分量方程, 考虑利用 (13), (23) 式化为 (31) 式, 要将 $rm(i) p_t$ 变为 $-rm(i) r_(1 t)$, 则要么 $t -> -t$, 要么做共轭. 由于对 $t$ 求导, 故与 $x$ 无关, 只能选择 上述四种情形.
+  这里的相容性条件指通过将 @ch4-eq-AKNS-components 约化为两分量方程, 考虑利用 (13), (23) 式化为 (31) 式, 要将 $rm(i) p_t$ 变为 $-rm(i) r_(1 t)$, 则要么 $t -> -t$, 要么做共轭. 由于对 $t$ 求导, 故与 $x$ 无关, 只能选择上述四种情形 .
 ]
 
 若进一步考虑将其约化为单分量方程, 则有如下三种可能
@@ -77,7 +52,7 @@ $ q(x, t) = p^*(x, -t), quad a = d^*, $ <ch4-eq-reduction-q2>
 $ q(x, t) = p^*(-x, -t), quad a = d^*, $ <ch4-eq-reduction-q3>
 接下来我们讨论可能的约化情况, 为表示方便, 记 $Delta = p r_1 + q r_2$.
 
-#heading(level: 3, numbering: none, outlined: false)[情形 1. $p_1 = p^*, q_1 = q^*$]
+=== Case1. $p_1 = p^*, q_1 = q^*$
 
 此时我们有 $r_1 = a p^* + b q^*, r_2 = c p^* + d q^*$, 带入 @ch4-eq-AKNS-components, 得到
 $
@@ -115,7 +90,7 @@ $ rm(i) p_t + p_(x x) + 2 p [a p p^* + b p p(-t) + b^* p^* p^*(-t) + a p(-t) p^*
 此时 $a = d$, 则 $r_1 = a p^* + b p(-x, -t), r_2 = b^* p^* + a p(-x, -t)$ 方程约化为
 $ rm(i) p_t + p_(x x) + 2 p [a p p^* + b p p(-x, -t) + b^* p^* p^*(-x, -t) + a p(-x, -t) p^*(-x, -t)] = 0 $
 
-#heading(level: 3, numbering: none, outlined: false)[情形 2. $p_1 = p^*(-x), q_1 = q^*(-x)$]
+=== Case 2. $p_1 = p^*(-x), q_1 = q^*(-x)$
 
 此时 $r_1 = a p^*(-x) + b q^*(-x), r_2 = c p^*(-x) + d q^*(-x)$, 要消去 @ch4-eq-AKNS-components 中 $(31), (32)$ 式, 只需 $Delta = Delta^*(-x)$, 其中
 $
@@ -148,7 +123,7 @@ $ rm(i) p_t + p_(x x) + 2 p [a p p^*(-x) + b p p(-x, -t) + b^* p^*(-x) p^*(-t) +
 此时 $r_1 = a p^*(-x) + b p(-t), r_2 = b^* p^*(-x) + a p(-t)$, 方程约化为
 $ rm(i) p_t + p_(x x) + 2 p [a p p^*(-x) + b p p(-t) + b^* p^*(-x) p^*(-x, -t) + a p(-t) p^*(-x, -t)] = 0 $
 
-#heading(level: 3, numbering: none, outlined: false)[情形 3. $p_1 = p(-t), q_1 = q(-t)$]
+=== Case 3. $p_1 = p(-t), q_1 = q(-t)$
 
 此时 $r_1 = a p(-t) + b q(-t), r_2 = c p(-t) + d q(-t)$
 要约化 (31) (32), 需要 $Delta(-t) = Delta$, 其中
@@ -178,7 +153,7 @@ $ rm(i) p_t + p_(x x) + 2 p [a p p(-t) + b p p^* + b p(-t) p^*(-t) + a^* p^* p^*
 此时 $a^* = d, b in RR$, 方程约化为
 $ rm(i) p_t + p_(x x) + 2 p [a p p(-t) + b p p^*(-x) + b p(-t) p^*(-x, -t) + a^* p^*(-x) p^*(-x, -t)] = 0 $
 
-#heading(level: 3, numbering: none, outlined: false)[情形 4. $p_1 = p(-x, -t), q_1 = q(-x, -t)$]
+=== Case 4. $p_1 = p(-x, -t), q_1 = q(-x, -t)$
 
 此时有 $r_1 = a p(-x, -t) + b q(-x, -t), r_2 = c p(-x, -t) + d q(-x, -t)$, 要约化 (31) (32), 需要 $Delta(-x, -t) = Delta$, 其中
 $
@@ -243,42 +218,42 @@ $ rm(d)(hat(E)^(-1) J) = hat(E)^(-1) [(Q rm(d) x + R rm(d) t) J]. $ <ch4-eq-Jost
 
 利用全微分形式 @ch4-eq-Jost-total-differential, 可得 Volterra 积分形式为
 $
-  J_-(x, t, specvar) & = I + integral_(-infinity)^x rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_-(y, t, specvar) rm(e)^(-rm(i) specvar (y - x) Lambda) med rm(d) y, \
-  J_+(x, t, specvar) & = I - integral_x^(+infinity) rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_+(y, t, specvar) rm(e)^(-rm(i) specvar (y - x) Lambda) med rm(d) y.
+  J_-(x, t, specvar) & = I + int_(-infinity)^x rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_-(y, t, specvar) rm(e)^(-rm(i) specvar (y - x) Lambda) med rm(d) y, \
+  J_+(x, t, specvar) & = I - int_x^(+infinity) rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_+(y, t, specvar) rm(e)^(-rm(i) specvar (y - x) Lambda) med rm(d) y.
 $
 
 #proof[
   这里仅证明 $J_-$, $J_+$ 同理对 @ch4-eq-Jost-total-differential 沿 $-infinity -> x$ 积分, 可得
   $
-    hat(E)^(-1) J_-(x, t, specvar) |_(-infinity)^x & = integral_(-infinity)^x hat(E)^(-1)(y, t) Q(y, t) J_-(y, t, specvar) rm(d) y \
-    ==> J_- & = I + integral_(-infinity)^x E(x, t) E^(-1)(y, t) Q(y, t) J_-(y, t, specvar) E(y, t) E^(-1)(x, t) rm(d) y \
-    & = I + integral_(-infinity)^x rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_-(y, t, specvar) rm(e)^(-rm(i) specvar (y - x) Lambda) rm(d) y
+    hat(E)^(-1) J_-(x, t, specvar) |_(-infinity)^x & = int_(-infinity)^x hat(E)^(-1)(y, t) Q(y, t) J_-(y, t, specvar) rm(d) y \
+    ==> J_- & = I + int_(-infinity)^x E(x, t) E^(-1)(y, t) Q(y, t) J_-(y, t, specvar) E(y, t) E^(-1)(x, t) rm(d) y \
+    & = I + int_(-infinity)^x rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_-(y, t, specvar) rm(e)^(-rm(i) specvar (y - x) Lambda) rm(d) y
   $ <ch4-eq-Volterra-J-minus>
   若设 $J_- = ([J_-]_1, [J_-]_2, [J_-]_3)$, 现考虑 $[J_-]_1$, 由上式得
   $
-    [J_-]_1(x, t, specvar) & = (1, 0, 0)^T + integral_(-infinity)^x rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_-(y, t, specvar) rm(e)^(rm(i) specvar (y - x)) (1, 0, 0)^T rm(d) y \
-    & = (1, 0, 0)^T + integral_(-infinity)^x D_1(x, y, specvar) Q(y, t) J_(-, 1)(y, t, specvar) rm(d) y
+    [J_-]_1(x, t, specvar) & = (1, 0, 0)^T + int_(-infinity)^x rm(e)^(rm(i) specvar (y - x) Lambda) Q(y, t) J_-(y, t, specvar) rm(e)^(rm(i) specvar (y - x)) (1, 0, 0)^T rm(d) y \
+    & = (1, 0, 0)^T + int_(-infinity)^x D_1(x, y, specvar) Q(y, t) J_(-, 1)(y, t, specvar) rm(d) y
   $
   其中 $D_1(x, y, specvar) = diag(1, 1, rm(e)^(2 rm(i) specvar (y - x)))$. 这里第二个指数因子作用在 $(1, 0, 0)^T$ 上给出标量 $rm(e)^(rm(i) specvar (y - x))$, 再与左因子合并, 前两个分量指数相消, 第三个分量得到 $rm(e)^(2 rm(i) specvar (y - x))$.
   定义 Neumann 级数及递推序列
   $
-    [J_-]_1(x, t, specvar) = sum_(n=0)^infinity c_n, quad c_0 = (1, 0, 0)^T, quad c_(n+1) = integral_(-infinity)^x D_1(x, y, specvar) Q(y, t) c_n(y, t, specvar) rm(d) y.
+    [J_-]_1(x, t, specvar) = sum_(n=0)^infinity c_n, quad c_0 = (1, 0, 0)^T, quad c_(n+1) = int_(-infinity)^x D_1(x, y, specvar) Q(y, t) c_n(y, t, specvar) rm(d) y.
   $ <ch4-eq-Neumann-series>
   对向量取 $ell^1$ 范数 $norm(v)_1 = sum_(j=1)^3 abs(v_j)$, 对矩阵取诱导范数 $norm(A) = max_(1 <= k <= 3) sum_(j=1)^3 abs(A_(j k))$. 若 $specvar in CC_-$, 有 $norm(D(x, y, specvar)) <= 1$, 则
-  $ norm(c_(n+1)) <= integral_(-infinity)^x norm(Q(y, t)) norm(c_n(y, t, specvar)) rm(d) y. $
+  $ norm(c_(n+1)) <= int_(-infinity)^x norm(Q(y, t)) norm(c_n(y, t, specvar)) rm(d) y. $
   记
-  $ omega = integral_(-infinity)^x norm(Q(y, t)) rm(d) y, $
+  $ omega = int_(-infinity)^x norm(Q(y, t)) rm(d) y, $
   由 $Q in L^1$, 则任意固定 $x in RR$, 上述积分存在, 且 $omega_x = norm(Q)$.
 
   易见 $norm(c_0) <= omega^0 / 0!, norm(c_1) <= omega^1 / 1!$, 由数学归纳法, 不妨设 $norm(c_n) <= omega^n / n!$, 则
-  $ norm(c_(n+1)) <= integral_(-infinity)^x omega_x omega^n / n! rm(d) y = omega^(n+1) / (n+1)!. $
+  $ norm(c_(n+1)) <= int_(-infinity)^x omega_x omega^n / n! rm(d) y = omega^(n+1) / (n+1)!. $
   故递推序列存在且有界, 又由于
   $ sum_(n=0)^infinity norm(c_n) <= sum_(n=0)^infinity omega^n / n! = rm(e)^omega. $
   由 Weierstrass 判别法, Neumann 级数 @ch4-eq-Neumann-series 在 $CC_-$ 上一致收敛, 故 $J_(-, 1)(x, t, specvar)$ 在 $CC_-$ 中解析且连续到实轴.
 
   唯一性: 设 $J'_(-, 1)$ 也为 Volterra 积分的解, 令 $h = J_(-, 1) - J'_(-, 1)$ 则 $h$ 也为 Volterra 积分方程的解, 即
   $
-    h(x, t, specvar) = integral_(-infinity)^x D_1(x, y, specvar) Q(y, t) h(y, t, specvar) med rm(d) y,
+    h(x, t, specvar) = int_(-infinity)^x D_1(x, y, specvar) Q(y, t) h(y, t, specvar) med rm(d) y,
   $ <ch4-eq-Volterra-uniqueness>
   由 Grönwall 不等式, $h equiv 0$, 唯一性得证.
 
@@ -375,7 +350,7 @@ $ <ch4-eq-RHP-determinant>
 #proof[
   考虑 $[J_-]_1$ 的 Neumann 级数有
   $
-    c_1 = integral_(-infinity)^x D_1(x, y, specvar) Q(y, t) c_0 rm(d) y = integral_(-infinity)^x D_1(x, y, specvar) (0, 0, -r_1) rm(d) y = integral_(-infinity)^x (0, 0, -r_1 rm(e)^(2 rm(i) specvar (y - x))) rm(d) y
+    c_1 = int_(-infinity)^x D_1(x, y, specvar) Q(y, t) c_0 rm(d) y = int_(-infinity)^x D_1(x, y, specvar) (0, 0, -r_1) rm(d) y = int_(-infinity)^x (0, 0, -r_1 rm(e)^(2 rm(i) specvar (y - x))) rm(d) y
   $
   由 Riemann–Lebesgue 引理, $r_1 in L_1(RR)$, 则 $c_1 -> 0, specvar -> infinity$. 同理可得 $c_n -> 0, specvar -> infinity$. 又由 $norm(c_n) <= omega^n / n!$, 故极限和求和可交换
   $
@@ -398,7 +373,7 @@ $ <ch4-eq-RHP-determinant>
 
 若 $forall specvar in CC_±, det(P^±) != 0$, 且在实数轴上无奇点, 则为正则 RH 问题, 则由 Plemelj 公式有
 $
-  (P^+)^(-1) = I + 1/(2 pi rm(i)) integral_RR ((I - G(lambda)) (P^+(lambda))^(-1))/(lambda - specvar) rm(d) lambda, quad specvar in CC_+.
+  (P^+)^(-1) = I + 1/(2 pi rm(i)) int_RR ((I - G(lambda)) (P^+(lambda))^(-1))/(lambda - specvar) rm(d) lambda, quad specvar in CC_+.
 $
 
 ==== 非正则情形
@@ -446,7 +421,7 @@ $
 $
 由上式可得 $I - hat(G) = Gamma (I - G) Gamma^(-1) in L^2(RR) inter L^infinity(RR)$. 对由上述直接散射得到的解, 正则化已给出存在性; 对任意指定的跳跃数据, 存在性另需验证相应奇异积分算子的可解性. 由归一化拼接可得解的唯一性, 同样有 Plemelj 公式
 $
-  (hat(P)^+)^(-1)(specvar) = I + 1/(2 pi rm(i)) integral_RR ((I - hat(G)(lambda)) (hat(P)^+(lambda))^(-1))/(lambda - specvar) rm(d) lambda, quad specvar in CC_+.
+  (hat(P)^+)^(-1)(specvar) = I + 1/(2 pi rm(i)) int_RR ((I - hat(G)(lambda)) (hat(P)^+(lambda))^(-1))/(lambda - specvar) rm(d) lambda, quad specvar in CC_+.
 $
 对 $P^+$ 利用 Taylor 展开
 $ P^+(x, t, specvar) = I + 1/specvar P_1^+(x, t) + O(specvar^(-2)), quad specvar -> infinity $
@@ -529,7 +504,7 @@ $
   $ <ch4-eq-reverse-x-Jost-symmetry>
 ]
 
-我们约定符号 $(f(-x, t))_x = (rm(d) f(-x))/(rm(d) x)$, 其中 $f_x(-x)$ 仅作为符号, 不为求导运算.
+我们约定符号 $(f(-x, t))_x = (rm(d) f(-x))/(rm(d) x)$, 其中 $f_(x)(-x)$ 仅作为符号, 不为求导运算.
 
 #proof[
   取 $L(x)=J_+(-x,t,-specvar^*)^dagger M_1$. 链式法则及 $Q(-x,t)^dagger M_1=M_1 Q(x,t)$ 给出

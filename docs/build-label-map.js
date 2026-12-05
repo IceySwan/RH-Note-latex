@@ -36,7 +36,7 @@ const overrides = {
   "ch2-rem-bordered-det": "ch2-rem-bordered-determinant",
   "ch2-rem-gamma-N1": "ch2-rem-gamma-n1",
   "ch2-rem-N1-check": "ch2-rem-n1-check",
-  "ch2-rem-ordered-integral": "ch2-rem-ordered-integral",
+  "ch2-rem-ordered-int": "ch2-rem-ordered-int",
   "ch2-rem-uniform-expansion": "ch2-rem-uniform-expansion",
   "ch2-tab-analyticity": "ch2-tab-analyticity",
   "ch4-eq-inverse-xt-modulus": "ch4-eq-reverse-xt-modulus",

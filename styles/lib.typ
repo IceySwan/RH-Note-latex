@@ -15,6 +15,7 @@
   heading-font,
   ink,
   link-color,
+  math-font,
   primary-color,
   secondary-color,
   stroke-color,

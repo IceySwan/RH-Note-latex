@@ -58,7 +58,9 @@ $
   cal(M)_(j k) = (macron(v)_j v_k)/(macron(specvar)_j - specvar_k), quad v_k(x, t) = rm(e)^(theta_k Lambda) v_(k 0), quad macron(v)_k(x, t) = macron(v)_(k 0) rm(e)^(macron(theta)_k Lambda)
 $ <ch3-eq-RH-matrix-elements>
 其中 $specvar_k in CC_+$, $macron(specvar)_k in CC_-$ 是特征值, $v_(k 0) = (a_k, b_k)^T, macron(v)_(k 0) = (macron(a)_k, macron(b)_k)$ 是对应的特征向量. 记
-$ theta_k = -rm(i) specvar_k x - 2 rm(i) specvar_k^2 t, quad macron(theta)_k = rm(i) macron(specvar)_k x + 2 rm(i) macron(specvar)_k^2 t, $ <ch3-eq-soliton-phase>
+$
+  theta_k = -rm(i) specvar_k x - 2 rm(i) specvar_k^2 t, quad macron(theta)_k = rm(i) macron(specvar)_k x + 2 rm(i) macron(specvar)_k^2 t,
+$ <ch3-eq-soliton-phase>
 则
 $
   F = mat(
@@ -134,7 +136,9 @@ $ <ch3-eq-eigenfunction-adjoint-asymptotic>
     = [ -rm(i) (-specvar^*) sigma_3 + Q_0 ] (alpha sigma_1 J^*(-x)).
   $
   因此
-  $ hat(J)_x = -rm(i) hat(specvar) sigma_3 hat(J) + Q_0 hat(J), quad hat(specvar) = -specvar^*, quad hat(J) = alpha sigma_1 J^*(-x), quad forall alpha in CC. $ <ch3-eq-symmetry-reverse-x>
+  $
+    hat(J)_x = -rm(i) hat(specvar) sigma_3 hat(J) + Q_0 hat(J), quad hat(specvar) = -specvar^*, quad hat(J) = alpha sigma_1 J^*(-x), quad forall alpha in CC.
+  $ <ch3-eq-symmetry-reverse-x>
   由此可得, 若 $specvar_k in CC_+$ 是特征值问题 @ch3-eq-eigenvalue-problem 的特征值, 则 $hat(specvar)_k = -specvar_k^* in CC_+$ 也是其特征值. 将 $(hat(J)_k, hat(specvar)_k)$ 代入 @ch3-eq-eigenfunction-asymptotic, 当 $x -> -infinity$ 时
   $
     hat(J)_k(x) -> mat(hat(a)_k rm(e)^(-rm(i) hat(specvar)_k x); 0), quad alpha sigma_1 J_k^*(-x) -> mat(-alpha b_k^* rm(e)^(rm(i) specvar_k^* x); 0),
@@ -198,7 +202,9 @@ $ <ch3-eq-eigenfunction-adjoint-asymptotic>
     = [ -rm(i) specvar sigma_3 + Q_0 ] (sigma_1 J(-x)).
   $
   因此
-  $ hat(J)_x = -rm(i) hat(specvar) sigma_3 hat(J) + Q_0 hat(J), quad hat(specvar) = specvar, quad hat(J)(x) = sigma_1 J(-x). $ <ch3-eq-eigenvector-symmetry-xt>
+  $
+    hat(J)_x = -rm(i) hat(specvar) sigma_3 hat(J) + Q_0 hat(J), quad hat(specvar) = specvar, quad hat(J)(x) = sigma_1 J(-x).
+  $ <ch3-eq-eigenvector-symmetry-xt>
   这意味着对于任意特征值 $specvar_k in CC_+$, 若 $J_k(x)$ 是其特征函数, 则 $hat(J)_k(x) = sigma_1 J_k(-x)$ 也是同一特征值的特征函数. 因此 $hat(J)_k$ 与 $J_k$ 线性相关, 即
   $ J_k(x) = omega_k sigma_1 J_k(-x), $ <ch3-eq-omega-relation>
   其中 $omega_k$ 是某个非零常数. 利用 @ch3-eq-eigenfunction-asymptotic: 当 $x -> -infinity$ 时, $J_k(x) -> (a_k rm(e)^(-rm(i) specvar_k x), 0)$, 而 $sigma_1 J_k(-x) -> (-b_k rm(e)^(-rm(i) specvar_k x), 0)$, 故 $a_k = -omega_k b_k$; 当 $x -> +infinity$ 时, $J_k(x) -> (0, -b_k rm(e)^(rm(i) specvar_k x))$, 而 $sigma_1 J_k(-x) -> (0, a_k rm(e)^(rm(i) specvar_k x))$, 故 $-b_k = omega_k a_k$. 两式相乘得 $omega_k^2 = 1$, 即 $omega_k = plus.minus 1$. 令 $a_k = 1$, 则 $b_k = -omega_k$; 记 $tilde(omega)_k = -omega_k = plus.minus 1$, 则 $v_(k 0) = (1, tilde(omega)_k)^T$. 为记号简洁, 下文仍记 $tilde(omega)_k$ 为 $omega_k$. 对 $macron(v)_(k 0)$ 同理.
@@ -262,120 +268,149 @@ $ <ch3-eq-eigenfunction-adjoint-asymptotic>
 
 为此我们在下一章节将视角转向 $3 times 3$ AKNS 系统导出的逆空间 NLS 方程, 分别采用两种方法求解, 仍可得到与本章三个定理类似的结果.
 
-== 动力学分析
+// == 动力学分析
 
-在本节中, 我们将利用前一节中得到的散射数据的对称关系, 分析逆空间, 逆时间和逆时空 NLS 方程的孤子动力学行为. 我们仅考虑 $N = 1$ 和 $N = 2$ 的情形, 重点在于双孤子是否为单孤子的简单 (非线性) 叠加, 或是表现出更复杂的相互作用行为. 为此我们需要先考虑局部 NLS 方程孤子解的动力系统.
+// 在本节中, 我们将利用前一节中得到的散射数据的对称关系, 分析逆空间, 逆时间和逆时空 NLS 方程的孤子动力学行为. 我们仅考虑 $N = 1$ 和 $N = 2$ 的情形, 重点在于双孤子是否为单孤子的简单 (非线性) 叠加, 或是表现出更复杂的相互作用行为. 为此我们需要先考虑局部 NLS 方程孤子解的动力系统.
 
-当 $N = 1$ 时, 局部 NLS 方程 @ch3-eq-NLS-local 的孤子解为
-$ q(x, t) = 2 eta_1 op("sech")(2 eta_1 (x + 4 xi_1 t) + c_1) rm(e)^(-2 rm(i) xi_1 x - 4 rm(i) (xi_1^2 - eta_1^2) t), $ <ch3-eq-local-one-soliton>
-其中 $specvar_1 = xi_1 + rm(i) eta_1$, $eta_1 > 0$, $c_1$ 为实常数.
+// 当 $N = 1$ 时, 局部 NLS 方程 @ch3-eq-NLS-local 的孤子解为
+// $
+//   q(x, t) = 2 eta_1 op("sech")(2 eta_1 (x + 4 xi_1 t) + c_1) rm(e)^(-2 rm(i) xi_1 x - 4 rm(i) (xi_1^2 - eta_1^2) t),
+// $ <ch3-eq-local-one-soliton>
+// 其中 $specvar_1 = xi_1 + rm(i) eta_1$, $eta_1 > 0$, $c_1$ 为实常数.
 
-#remark[
-  原稿把局部 NLS 单孤子写成 $q = -4 rm(i) a_1 b_1^* Im(specvar_1) slash (abs(a_1)^2 rm(e)^(2 rm(i) specvar_1^* x + 4 rm(i) (specvar_1^*)^2 t) + abs(b_1)^2 rm(e)^(2 rm(i) specvar_1 x + 4 rm(i) specvar_1^2 t))$. 该式的指数位置与 @ch3-eq-soliton-determinants 的 $Lambda = sigma_3$ 结构不一致, 且分母不是 $cosh$ 型; 直接代入 @ch3-eq-NLS-local 可验证其不满足方程. 正确的基准是 @ch3-eq-local-one-soliton, 它由 @ch3-eq-NLS-coupled-soliton 在 $N = 1$、$macron(specvar)_1 = specvar_1^*$、$macron(v)_(1 0) = v_(1 0)^(dagger)$ 下化简得到. 下文的非局部单孤子公式均以 @ch3-eq-local-one-soliton 为基准核对.
-]
+// #remark[
+//   原稿把局部 NLS 单孤子写成 $q = -4 rm(i) a_1 b_1^* Im(specvar_1) slash (abs(a_1)^2 rm(e)^(2 rm(i) specvar_1^* x + 4 rm(i) (specvar_1^*)^2 t) + abs(b_1)^2 rm(e)^(2 rm(i) specvar_1 x + 4 rm(i) specvar_1^2 t))$. 该式的指数位置与 @ch3-eq-soliton-determinants 的 $Lambda = sigma_3$ 结构不一致, 且分母不是 $cosh$ 型; 直接代入 @ch3-eq-NLS-local 可验证其不满足方程. 正确的基准是 @ch3-eq-local-one-soliton, 它由 @ch3-eq-NLS-coupled-soliton 在 $N = 1$、$macron(specvar)_1 = specvar_1^*$、$macron(v)_(1 0) = v_(1 0)^(dagger)$ 下化简得到. 下文的非局部单孤子公式均以 @ch3-eq-local-one-soliton 为基准核对.
+// ]
 
-且二 ($N$) 孤子一般不是单孤子的线性叠加, 而是非线性叠加; 其相互作用由所有 $specvar_k$ 与 $v_(k 0)$ 共同决定.
+// 且二 ($N$) 孤子一般不是单孤子的线性叠加, 而是非线性叠加; 其相互作用由所有 $specvar_k$ 与 $v_(k 0)$ 共同决定.
 
-=== 逆空间 NLS 方程的动力学分析
+// === 逆空间 NLS 方程的动力学分析
 
-对于逆空间取 $N = 1$ 时, 由 @ch3-thm-NLS-inverse-x 知 $specvar_1 = -specvar_1^*$, 故 $Re(specvar_1) = 0$. 令 $specvar_1 = rm(i) eta_1 in rm(i) RR_+$, $macron(specvar)_1 = rm(i) macron(eta)_1 in rm(i) RR_-$, 对应的特征向量为 $v_(1 0) = (1, rm(e)^(rm(i) theta_1))^T$, $macron(v)_(1 0) = (1, rm(e)^(rm(i) macron(theta)_1))$.
+// 对于逆空间取 $N = 1$ 时, 由 @ch3-thm-NLS-inverse-x 知 $specvar_1 = -specvar_1^*$, 故 $Re(specvar_1) = 0$. 令 $specvar_1 = rm(i) eta_1 in rm(i) RR_+$, $macron(specvar)_1 = rm(i) macron(eta)_1 in rm(i) RR_-$, 对应的特征向量为 $v_(1 0) = (1, rm(e)^(rm(i) theta_1))^T$, $macron(v)_(1 0) = (1, rm(e)^(rm(i) macron(theta)_1))$.
 
-将上述数据代入 @ch3-eq-NLS-coupled-soliton, 得到的是静止的局域解: 由于 $specvar_1, macron(specvar)_1$ 均为纯虚数, @ch3-eq-soliton-phase 中的 $theta_1, macron(theta)_1$ 的实部分别为 $eta_1 x$ 与 $-macron(eta)_1 x$, 故 $rm(e)^(theta_1 + macron(theta)_1)$ 的实部为 $(eta_1 - macron(eta)_1) x$. 当 $eta_1 > 0 > macron(eta)_1$ 时, 该因子在 $x -> plus.minus infinity$ 时分别由一项主导, 分母在两端增长, 解在两端衰减, 且不含 $x - V t$ 型的平移, 故孤子不移动.
+// 将上述数据代入 @ch3-eq-NLS-coupled-soliton, 得到的是静止的局域解: 由于 $specvar_1, macron(specvar)_1$ 均为纯虚数, @ch3-eq-soliton-phase 中的 $theta_1, macron(theta)_1$ 的实部分别为 $eta_1 x$ 与 $-macron(eta)_1 x$, 故 $rm(e)^(theta_1 + macron(theta)_1)$ 的实部为 $(eta_1 - macron(eta)_1) x$. 当 $eta_1 > 0 > macron(eta)_1$ 时, 该因子在 $x -> plus.minus infinity$ 时分别由一项主导, 分母在两端增长, 解在两端衰减, 且不含 $x - V t$ 型的平移, 故孤子不移动.
 
-#remark[
-  原稿的 $N = 1$ 公式写成 $q = 2 (eta_1 - macron(eta)_1) slash (rm(e)^(Delta_1) + rm(e)^(macron(Delta)_1))$, 其中 $Delta_1 = -(2 rm(i) eta_1 x + 4 rm(i) eta_1^2 t - rm(i) theta_1)$, $macron(Delta)_1 = -(2 macron(eta)_1 x + 4 rm(i) macron(eta)_1^2 t + rm(i) macron(theta)_1)$. 该式有两处问题: (i) 第一项 $2 rm(i) eta_1 x$ 是纯虚数, 而 $Delta_1$ 的其余部分也是纯虚数, 于是 $rm(e)^(Delta_1)$ 是模 $1$ 的相位, 分母 $rm(e)^(Delta_1) + rm(e)^(macron(Delta)_1)$ 振荡并会出现零点, 不能给出局域解; 正确的指数组合应含 $theta_1 + macron(theta)_1$ (实部 $(eta_1 - macron(eta)_1)x$) 与 $theta_1 - macron(theta)_1$; (ii) 第二项中的 $2 macron(eta)_1 x$ 也应与第一项保持同一类型 (即为 $2 rm(i) macron(eta)_1 x$ 或统一为实指数), 不能一项实一项虚. 因此原稿的 $Delta_1, macron(Delta)_1$ 不能作为逆空间单孤子的闭式; 正确的闭式应直接由 @ch3-eq-NLS-coupled-soliton 在纯虚特征值下化简, 其中相位常数 $theta_1, macron(theta)_1$ 由约化 $r = -q^*(-x)$ 固定, 不能任意取. 该闭式的显式化简列入本章“未决问题”.
-]
+// #remark[
+//   原稿的 $N = 1$ 公式写成 $q = 2 (eta_1 - macron(eta)_1) slash (rm(e)^(Delta_1) + rm(e)^(macron(Delta)_1))$, 其中 $Delta_1 = -(2 rm(i) eta_1 x + 4 rm(i) eta_1^2 t - rm(i) theta_1)$, $macron(Delta)_1 = -(2 macron(eta)_1 x + 4 rm(i) macron(eta)_1^2 t + rm(i) macron(theta)_1)$. 该式有两处问题: (i) 第一项 $2 rm(i) eta_1 x$ 是纯虚数, 而 $Delta_1$ 的其余部分也是纯虚数, 于是 $rm(e)^(Delta_1)$ 是模 $1$ 的相位, 分母 $rm(e)^(Delta_1) + rm(e)^(macron(Delta)_1)$ 振荡并会出现零点, 不能给出局域解; 正确的指数组合应含 $theta_1 + macron(theta)_1$ (实部 $(eta_1 - macron(eta)_1)x$) 与 $theta_1 - macron(theta)_1$; (ii) 第二项中的 $2 macron(eta)_1 x$ 也应与第一项保持同一类型 (即为 $2 rm(i) macron(eta)_1 x$ 或统一为实指数), 不能一项实一项虚. 因此原稿的 $Delta_1, macron(Delta)_1$ 不能作为逆空间单孤子的闭式; 正确的闭式应直接由 @ch3-eq-NLS-coupled-soliton 在纯虚特征值下化简, 其中相位常数 $theta_1, macron(theta)_1$ 由约化 $r = -q^*(-x)$ 固定, 不能任意取. 该闭式的显式化简列入本章“未决问题”.
+// ]
 
-尽管如此, 可以确定的是: 逆空间的 $N = 1$ 解是静止的局域孤子, 其中心位置和幅度由 $eta_1, macron(eta)_1$ 以及相位常数决定; 当 $eta_1 = -macron(eta)_1$ 时, 两指数因子的实部相同, 解退化为常数背景上的局域波包, 需单独讨论. 对 $N = 2$, 两个纯虚特征值对应的孤子一般不是单孤子的线性叠加: 由于 @ch3-eq-soliton-determinants 的分母是含 $rm(e)^(plus.minus(theta_j + macron(theta)_k))$ 的行列式, 交叉项 $j != k$ 会改变两个孤子的中心与相位, 其具体相互作用还依赖于 $theta_1, theta_2$ 的相对符号. 仅凭 $Im(specvar_1) != Im(specvar_2)$ 不能断言“完全不同”; 需要的是两个孤子的实指数增长率 $eta_1 - macron(eta)_1$ 与 $eta_2 - macron(eta)_2$ 同号或异号, 以及相位常数是否满足共振条件. 这些条件列入“未决问题”.
+// 尽管如此, 可以确定的是: 逆空间的 $N = 1$ 解是静止的局域孤子, 其中心位置和幅度由 $eta_1, macron(eta)_1$ 以及相位常数决定; 当 $eta_1 = -macron(eta)_1$ 时, 两指数因子的实部相同, 解退化为常数背景上的局域波包, 需单独讨论. 对 $N = 2$, 两个纯虚特征值对应的孤子一般不是单孤子的线性叠加: 由于 @ch3-eq-soliton-determinants 的分母是含 $rm(e)^(plus.minus(theta_j + macron(theta)_k))$ 的行列式, 交叉项 $j != k$ 会改变两个孤子的中心与相位, 其具体相互作用还依赖于 $theta_1, theta_2$ 的相对符号. 仅凭 $Im(specvar_1) != Im(specvar_2)$ 不能断言“完全不同”; 需要的是两个孤子的实指数增长率 $eta_1 - macron(eta)_1$ 与 $eta_2 - macron(eta)_2$ 同号或异号, 以及相位常数是否满足共振条件. 这些条件列入“未决问题”.
 
-=== 逆时间 NLS 方程的动力学分析
+// === 逆时间 NLS 方程的动力学分析
 
-对于逆时间情形, 取 $N = 1$, 由 @ch3-thm-NLS-inverse-t 知 $macron(specvar)_1 = -specvar_1$, 且 $macron(a)_1 = a_1, macron(b)_1 = b_1$. 将 $a_1 = 1, b_1 = b$ 代入 @ch3-eq-NLS-coupled-soliton, 得
-$ q(x, t) = -4 rm(i) specvar_1 b (rm(e)^(-4 rm(i) specvar_1^2 t))/(rm(e)^(-2 rm(i) specvar_1 x) + b^2 rm(e)^(2 rm(i) specvar_1 x)). $ <ch3-eq-soliton-reverse-t>
+// 对于逆时间情形, 取 $N = 1$, 由 @ch3-thm-NLS-inverse-t 知 $macron(specvar)_1 = -specvar_1$, 且 $macron(a)_1 = a_1, macron(b)_1 = b_1$. 将 $a_1 = 1, b_1 = b$ 代入 @ch3-eq-NLS-coupled-soliton, 得
+// $
+//   q(x, t) = -4 rm(i) specvar_1 b (rm(e)^(-4 rm(i) specvar_1^2 t))/(rm(e)^(-2 rm(i) specvar_1 x) + b^2 rm(e)^(2 rm(i) specvar_1 x)).
+// $ <ch3-eq-soliton-reverse-t>
 
-记 $specvar_1 = xi + rm(i) eta$, $eta > 0$, $b = abs(b) rm(e)^(rm(i) phi)$. 分母
-$ D(x) = rm(e)^(-2 rm(i) specvar_1 x) + b^2 rm(e)^(2 rm(i) specvar_1 x) = rm(e)^(-2 rm(i) xi x) (rm(e)^(2 eta x) + abs(b)^2 rm(e)^(2 rm(i) phi) rm(e)^(-2 eta x)) $
-与 $t$ 无关, 故解的“形状”(极点与极值的位置) 不随时间移动, 即孤子是静止的. 但分子的模为 $4 abs(specvar_1) abs(b) rm(e)^(8 xi eta t)$, 因此:
-+ 当 $xi = 0$ (即 $specvar_1$ 为纯虚数) 时, 幅度不随时间变化, 解是真正的静止孤子;
-+ 当 $xi != 0$ 时, 幅度按 $rm(e)^(8 xi eta t)$ 增长或衰减, 解不是稳定的孤立波.
+// 记 $specvar_1 = xi + rm(i) eta$, $eta > 0$, $b = abs(b) rm(e)^(rm(i) phi)$. 分母
+// $
+//   D(x) = rm(e)^(-2 rm(i) specvar_1 x) + b^2 rm(e)^(2 rm(i) specvar_1 x) = rm(e)^(-2 rm(i) xi x) (rm(e)^(2 eta x) + abs(b)^2 rm(e)^(2 rm(i) phi) rm(e)^(-2 eta x))
+// $
+// 与 $t$ 无关, 故解的“形状”(极点与极值的位置) 不随时间移动, 即孤子是静止的. 但分子的模为 $4 abs(specvar_1) abs(b) rm(e)^(8 xi eta t)$, 因此:
+// + 当 $xi = 0$ (即 $specvar_1$ 为纯虚数) 时, 幅度不随时间变化, 解是真正的静止孤子;
+// + 当 $xi != 0$ 时, 幅度按 $rm(e)^(8 xi eta t)$ 增长或衰减, 解不是稳定的孤立波.
 
-分母的零点满足 $rm(e)^(4 eta x) = -abs(b)^2 rm(e)^(2 rm(i) phi)$. 由于左边为正实数, 必须有 $rm(e)^(2 rm(i) phi) = -1$, 即 $b$ 为纯虚数; 此时零点位于 $x_0 = ln abs(b) slash (2 eta)$. 因此:
-+ 若 $b$ 不是纯虚数, 分母无实零点, 解在 $RR$ 上光滑且局域;
-+ 若 $b$ 为纯虚数, 解在 $x = x_0$ 处坍缩 (blow-up), 且该坍缩位置不随时间移动.
+// 分母的零点满足 $rm(e)^(4 eta x) = -abs(b)^2 rm(e)^(2 rm(i) phi)$. 由于左边为正实数, 必须有 $rm(e)^(2 rm(i) phi) = -1$, 即 $b$ 为纯虚数; 此时零点位于 $x_0 = ln abs(b) slash (2 eta)$. 因此:
+// + 若 $b$ 不是纯虚数, 分母无实零点, 解在 $RR$ 上光滑且局域;
+// + 若 $b$ 为纯虚数, 解在 $x = x_0$ 处坍缩 (blow-up), 且该坍缩位置不随时间移动.
 
-#remark[
-  原稿断言“不论 $specvar_1$ 取何值, 孤子解始终是静止的, 且不会坍缩”. 前半句 (形状静止) 正确, 但后半句不成立: $b$ 为纯虚数时 $N = 1$ 解已经坍缩; 此外 $xi != 0$ 时幅度指数增长或衰减, 也不是通常意义下的稳定孤子. 原稿的“静止”应理解为“形状不移动”, 不能理解为“幅度不变”.
-]
+// #remark[
+//   原稿断言“不论 $specvar_1$ 取何值, 孤子解始终是静止的, 且不会坍缩”. 前半句 (形状静止) 正确, 但后半句不成立: $b$ 为纯虚数时 $N = 1$ 解已经坍缩; 此外 $xi != 0$ 时幅度指数增长或衰减, 也不是通常意义下的稳定孤子. 原稿的“静止”应理解为“形状不移动”, 不能理解为“幅度不变”.
+// ]
 
-对 $N = 2$, 解的分母是 $2 times 2$ 行列式, 其零点由 $specvar_1, specvar_2, b_1, b_2$ 共同决定. 仅条件 $Im(specvar_1) != Im(specvar_2)$ 既不是坍缩的充分条件, 也不是必要条件: 坍缩要求分母中两项的模相等且相位相反, 这还依赖于 $b_1, b_2$ 的相位以及 $Re(specvar_j^2)$ 的符号. 一个可证的点是: 当 $Im(specvar_1) != Im(specvar_2)$ 时, 两个孤子的实指数增长率不同, 因而它们一般不能保持固定的相对位置, 双孤子解不是单孤子的简单叠加; 但是否“反复坍缩”需要额外的相位共振条件. 精确的坍缩判据列入“未决问题”.
+// 对 $N = 2$, 解的分母是 $2 times 2$ 行列式, 其零点由 $specvar_1, specvar_2, b_1, b_2$ 共同决定. 仅条件 $Im(specvar_1) != Im(specvar_2)$ 既不是坍缩的充分条件, 也不是必要条件: 坍缩要求分母中两项的模相等且相位相反, 这还依赖于 $b_1, b_2$ 的相位以及 $Re(specvar_j^2)$ 的符号. 一个可证的点是: 当 $Im(specvar_1) != Im(specvar_2)$ 时, 两个孤子的实指数增长率不同, 因而它们一般不能保持固定的相对位置, 双孤子解不是单孤子的简单叠加; 但是否“反复坍缩”需要额外的相位共振条件. 精确的坍缩判据列入“未决问题”.
 
-=== 逆时空 NLS 方程的动力学分析
+// === 逆时空 NLS 方程的动力学分析
 
-对于逆时空情形, 取 $N = 1$, 由 @ch3-thm-NLS-inverse-xt 知 $v_(1 0) = (1, omega_1)^T$, $macron(v)_(1 0) = (1, macron(omega)_1)$, 其中 $omega_1, macron(omega)_1 = plus.minus 1$. 代入 @ch3-eq-NLS-coupled-soliton 得
-$ q(x, t) = 2 rm(i) (macron(specvar)_1 - specvar_1) (macron(omega)_1 rm(e)^(-2 rm(i) macron(specvar)_1 x - 4 rm(i) macron(specvar)_1^2 t))/(1 + omega_1 macron(omega)_1 rm(e)^(-2 rm(i) (macron(specvar)_1 - specvar_1) x - 4 rm(i) (macron(specvar)_1^2 - specvar_1^2) t)). $ <ch3-eq-soliton-reverse-xt>
+// 对于逆时空情形, 取 $N = 1$, 由 @ch3-thm-NLS-inverse-xt 知 $v_(1 0) = (1, omega_1)^T$, $macron(v)_(1 0) = (1, macron(omega)_1)$, 其中 $omega_1, macron(omega)_1 = plus.minus 1$. 代入 @ch3-eq-NLS-coupled-soliton 得
+// $
+//   q(x, t) = 2 rm(i) (macron(specvar)_1 - specvar_1) (macron(omega)_1 rm(e)^(-2 rm(i) macron(specvar)_1 x - 4 rm(i) macron(specvar)_1^2 t))/(1 + omega_1 macron(omega)_1 rm(e)^(-2 rm(i) (macron(specvar)_1 - specvar_1) x - 4 rm(i) (macron(specvar)_1^2 - specvar_1^2) t)).
+// $ <ch3-eq-soliton-reverse-xt>
 
-记 $Delta = -2 rm(i) (macron(specvar)_1 - specvar_1) x - 4 rm(i) (macron(specvar)_1^2 - specvar_1^2) t = A (x - V t)$, 其中 $A = -2 rm(i) (macron(specvar)_1 - specvar_1)$, $V = -2 Im(macron(specvar)_1^2 - specvar_1^2) slash Im(macron(specvar)_1 - specvar_1)$. 这里 $V$ 是 $Re(Delta)$ 的等值线 (即等模线) 的速度, 也是相位 $Im(Delta)$ 的等值线的速度.
+// 记 $Delta = -2 rm(i) (macron(specvar)_1 - specvar_1) x - 4 rm(i) (macron(specvar)_1^2 - specvar_1^2) t = A (x - V t)$, 其中 $A = -2 rm(i) (macron(specvar)_1 - specvar_1)$, $V = -2 Im(macron(specvar)_1^2 - specvar_1^2) slash Im(macron(specvar)_1 - specvar_1)$. 这里 $V$ 是 $Re(Delta)$ 的等值线 (即等模线) 的速度, 也是相位 $Im(Delta)$ 的等值线的速度.
 
-在直线 $x = V t$ 上, $Delta = rm(i) gamma t$, 其中
-$
-  gamma = -2 V Re(macron(specvar)_1 - specvar_1) - 4 Re(macron(specvar)_1^2 - specvar_1^2) = -4 abs(specvar_1 - macron(specvar)_1)^2 (Im(specvar_1 + macron(specvar)_1))/(Im(specvar_1 - macron(specvar)_1)).
-$ <ch3-eq-soliton-phase-gamma>
-在该直线上
-$
-  abs(q(V t, t)) = 2 abs(macron(specvar)_1 - specvar_1) (rm(e)^(beta t))/(abs(1 + omega_1 macron(omega)_1 rm(e)^(rm(i) gamma t))),
-$ <ch3-eq-modulus-on-line>
-其中
-$
-  beta = 2 V Im(macron(specvar)_1) + 4 Im(macron(specvar)_1^2) = -8 (Im(specvar_1) Im(macron(specvar)_1) Re(macron(specvar)_1 - specvar_1))/(Im(macron(specvar)_1 - specvar_1)).
-$ <ch3-eq-soliton-phase-beta>
+// 在直线 $x = V t$ 上, $Delta = rm(i) gamma t$, 其中
+// $
+//   gamma = -2 V Re(macron(specvar)_1 - specvar_1) - 4 Re(macron(specvar)_1^2 - specvar_1^2) = -4 abs(specvar_1 - macron(specvar)_1)^2 (Im(specvar_1 + macron(specvar)_1))/(Im(specvar_1 - macron(specvar)_1)).
+// $ <ch3-eq-soliton-phase-gamma>
+// 在该直线上
+// $
+//   abs(q(V t, t)) = 2 abs(macron(specvar)_1 - specvar_1) (rm(e)^(beta t))/(abs(1 + omega_1 macron(omega)_1 rm(e)^(rm(i) gamma t))),
+// $ <ch3-eq-modulus-on-line>
+// 其中
+// $
+//   beta = 2 V Im(macron(specvar)_1) + 4 Im(macron(specvar)_1^2) = -8 (Im(specvar_1) Im(macron(specvar)_1) Re(macron(specvar)_1 - specvar_1))/(Im(macron(specvar)_1 - specvar_1)).
+// $ <ch3-eq-soliton-phase-beta>
 
-#remark[
-  原稿写“在直线 $x = V t$ 上模取得最大值”. 这一说法需要修正: $x = V t$ 是 $Delta$ 取纯虚值的直线, 即两指数项 $1$ 与 $omega_1 macron(omega)_1 rm(e)^(Delta)$ 的模相等的直线; 它一般不是 $abs(q)$ 的峰值轨迹. 对 $abs(q)$ 关于 $x$ 求极值, 由
-  $ partial_x ln abs(q)^2 = 2 Im(macron(specvar)_1) - 2 Re(omega_1 macron(omega)_1 A rm(e)^(Delta) slash (1 + omega_1 macron(omega)_1 rm(e)^(Delta))) = 0 $
-  给出的峰值位置一般偏离 $x = V t$, 且当 $gamma != 0$ 时峰值随时间振荡. 数值回验 (取 $specvar_1 = 0.3 + 0.8 rm(i)$, $macron(specvar)_1 = 0.5 - 0.6 rm(i)$, $omega_1 = macron(omega)_1 = 1$) 显示峰值与 $V t$ 的偏移约为 $0.11$, 且偏移随 $t$ 缓慢变化. 因此 $V$ 应解释为等模线速度, 而不是峰值速度.
-]
+// #remark[
+//   原稿写“在直线 $x = V t$ 上模取得最大值”. 这一说法需要修正: $x = V t$ 是 $Delta$ 取纯虚值的直线, 即两指数项 $1$ 与 $omega_1 macron(omega)_1 rm(e)^(Delta)$ 的模相等的直线; 它一般不是 $abs(q)$ 的峰值轨迹. 对 $abs(q)$ 关于 $x$ 求极值, 由
+//   $
+//     partial_x ln abs(q)^2 = 2 Im(macron(specvar)_1) - 2 Re(omega_1 macron(omega)_1 A rm(e)^(Delta) slash (1 + omega_1 macron(omega)_1 rm(e)^(Delta))) = 0
+//   $
+//   给出的峰值位置一般偏离 $x = V t$, 且当 $gamma != 0$ 时峰值随时间振荡. 数值回验 (取 $specvar_1 = 0.3 + 0.8 rm(i)$, $macron(specvar)_1 = 0.5 - 0.6 rm(i)$, $omega_1 = macron(omega)_1 = 1$) 显示峰值与 $V t$ 的偏移约为 $0.11$, 且偏移随 $t$ 缓慢变化. 因此 $V$ 应解释为等模线速度, 而不是峰值速度.
+// ]
 
-由 @ch3-eq-modulus-on-line, 动力学行为由 $beta$ 与 $gamma$ 的符号决定:
-+ 若 $Im(specvar_1 + macron(specvar)_1) != 0$, 则 $gamma != 0$. 此时:
-  - 当 $omega_1 macron(omega)_1 = 1$ 时, 分母为 $abs(1 + rm(e)^(rm(i) gamma t)) = 2 abs(cos(gamma t slash 2))$, 解在 $gamma t = (2 k + 1) pi$ 处坍缩, 坍缩周期为 $T = 2 pi slash abs(gamma)$;
-  - 当 $omega_1 macron(omega)_1 = -1$ 时, 分母为 $abs(1 - rm(e)^(rm(i) gamma t)) = 2 abs(sin(gamma t slash 2))$, 解在 $gamma t = 2 k pi$ 处坍缩, 周期仍为 $T = 2 pi slash abs(gamma)$, 但坍缩时刻整体平移半个周期.
-+ 若 $Im(specvar_1 + macron(specvar)_1) = 0$, 则 $gamma = 0$. 此时只有 $omega_1 macron(omega)_1 = 1$ 才能给出非零分母; 若 $omega_1 macron(omega)_1 = -1$, 分母恒为零, 公式退化, 该参数组合不给出孤子解. 在 $omega_1 macron(omega)_1 = 1$ 且 $gamma = 0$ 时, $abs(q)$ 沿 $x = V t$ 为 $2 abs(macron(specvar)_1 - specvar_1) rm(e)^(beta t)$.
-+ 若 $Re(macron(specvar)_1 - specvar_1) != 0$, 则 $beta != 0$, 孤子的幅度按 $rm(e)^(beta t)$ 增长或衰减; 若 $Re(macron(specvar)_1 - specvar_1) = 0$, 则 $beta = 0$, 幅度不随时间变化. 注意 $beta != 0$ 与 $gamma != 0$ 可以同时成立, 此时解在整体增长/衰减的同时反复坍缩.
+// 由 @ch3-eq-modulus-on-line, 动力学行为由 $beta$ 与 $gamma$ 的符号决定:
+// + 若 $Im(specvar_1 + macron(specvar)_1) != 0$, 则 $gamma != 0$. 此时:
+//   - 当 $omega_1 macron(omega)_1 = 1$ 时, 分母为 $abs(1 + rm(e)^(rm(i) gamma t)) = 2 abs(cos(gamma t slash 2))$, 解在 $gamma t = (2 k + 1) pi$ 处坍缩, 坍缩周期为 $T = 2 pi slash abs(gamma)$;
+//   - 当 $omega_1 macron(omega)_1 = -1$ 时, 分母为 $abs(1 - rm(e)^(rm(i) gamma t)) = 2 abs(sin(gamma t slash 2))$, 解在 $gamma t = 2 k pi$ 处坍缩, 周期仍为 $T = 2 pi slash abs(gamma)$, 但坍缩时刻整体平移半个周期.
+// + 若 $Im(specvar_1 + macron(specvar)_1) = 0$, 则 $gamma = 0$. 此时只有 $omega_1 macron(omega)_1 = 1$ 才能给出非零分母; 若 $omega_1 macron(omega)_1 = -1$, 分母恒为零, 公式退化, 该参数组合不给出孤子解. 在 $omega_1 macron(omega)_1 = 1$ 且 $gamma = 0$ 时, $abs(q)$ 沿 $x = V t$ 为 $2 abs(macron(specvar)_1 - specvar_1) rm(e)^(beta t)$.
+// + 若 $Re(macron(specvar)_1 - specvar_1) != 0$, 则 $beta != 0$, 孤子的幅度按 $rm(e)^(beta t)$ 增长或衰减; 若 $Re(macron(specvar)_1 - specvar_1) = 0$, 则 $beta = 0$, 幅度不随时间变化. 注意 $beta != 0$ 与 $gamma != 0$ 可以同时成立, 此时解在整体增长/衰减的同时反复坍缩.
 
-因此, 逆时空单孤子的完整参数条件为: 正则 (不坍缩) 且幅度有界的解要求 $Im(specvar_1 + macron(specvar)_1) = 0$, $Re(macron(specvar)_1 - specvar_1) = 0$, 且 $omega_1 macron(omega)_1 = 1$; 此时 $specvar_1$ 与 $macron(specvar)_1$ 关于实轴对称, 解是匀速移动的稳定孤子.
+// 因此, 逆时空单孤子的完整参数条件为: 正则 (不坍缩) 且幅度有界的解要求 $Im(specvar_1 + macron(specvar)_1) = 0$, $Re(macron(specvar)_1 - specvar_1) = 0$, 且 $omega_1 macron(omega)_1 = 1$; 此时 $specvar_1$ 与 $macron(specvar)_1$ 关于实轴对称, 解是匀速移动的稳定孤子.
 
-最后, 关于多孤子: 由于逆时空情形的 $C_+$ 与 $C_-$ 特征值完全独立, 且每个 $v_(k 0)$ 只有两种选择 ($omega_k = plus.minus 1$), 与局部 NLS 相比确实有更多可能的组合. 但这不意味着“几乎不会发生复杂耦合”. 事实上, 每个孤子的中心、速度和相位都由 $(specvar_k, macron(specvar)_k, omega_k)$ 决定, 当两个孤子的速度 $V_k$ 不同或相近时, 会发生追及或分离; 当 $V_1 = V_2$ 时, 两个孤子保持相对距离, 其叠加由行列式中的交叉项决定, 一般不是简单的线性叠加. 因此本节只保留如下有依据的陈述: $N = 2$ 解一般不是两个 $N = 1$ 解的线性叠加; 其具体相互作用 (追及、分离、共振) 由 $V_1, V_2$ 与相位常数决定, 需要逐参数讨论. 原稿“几乎不会发生复杂耦合”的说法没有证明, 已删除.
+// 最后, 关于多孤子: 由于逆时空情形的 $C_+$ 与 $C_-$ 特征值完全独立, 且每个 $v_(k 0)$ 只有两种选择 ($omega_k = plus.minus 1$), 与局部 NLS 相比确实有更多可能的组合. 但这不意味着“几乎不会发生复杂耦合”. 事实上, 每个孤子的中心、速度和相位都由 $(specvar_k, macron(specvar)_k, omega_k)$ 决定, 当两个孤子的速度 $V_k$ 不同或相近时, 会发生追及或分离; 当 $V_1 = V_2$ 时, 两个孤子保持相对距离, 其叠加由行列式中的交叉项决定, 一般不是简单的线性叠加. 因此本节只保留如下有依据的陈述: $N = 2$ 解一般不是两个 $N = 1$ 解的线性叠加; 其具体相互作用 (追及、分离、共振) 由 $V_1, V_2$ 与相位常数决定, 需要逐参数讨论. 原稿“几乎不会发生复杂耦合”的说法没有证明, 已删除.
 
-#remark[
-  本章的动力学结论均以 $N = 1$ 的显式公式 @ch3-eq-soliton-reverse-t, @ch3-eq-soliton-reverse-xt 为准; 这两个公式已用符号计算直接代入对应的非局部方程回验 (残差为零). 逆空间的 $N = 1$ 闭式因原稿指数错误未能直接回验, 仅保留定性结论并列入“未决问题”.
-]
+// #remark[
+//   本章的动力学结论均以 $N = 1$ 的显式公式 @ch3-eq-soliton-reverse-t, @ch3-eq-soliton-reverse-xt 为准; 这两个公式已用符号计算直接代入对应的非局部方程回验 (残差为零). 逆空间的 $N = 1$ 闭式因原稿指数错误未能直接回验, 仅保留定性结论并列入“未决问题”.
+// ]
 
-=== 谱数据与波形：三种非局部情形的对照
+// === 谱数据与波形：三种非局部情形的对照
 
-#figure(
-  ch3-reduction-pairing(),
-  caption: [四种约化的特征值配对：局部 NLS 为 $(specvar, specvar^*)$; 逆空间为 $(specvar, -specvar^*)$ 且同半平面; 逆时间为 $(specvar, -specvar)$ 且相对半平面; 逆时空的两个半平面谱点独立.],
-) <ch3-fig-reduction-pairing>
+// #figure(
+//   ch3-reduction-pairing(),
+//   caption: [四种约化的特征值配对：局部 NLS 为 $(specvar, specvar^*)$; 逆空间为 $(specvar, -specvar^*)$ 且同半平面; 逆时间为 $(specvar, -specvar)$ 且相对半平面; 逆时空的两个半平面谱点独立.],
+// ) <ch3-fig-reduction-pairing>
 
-三种非局部方程的波形差异可以压缩成一张表. 表中的“波形”均指 $N = 1$ 的无反射解; 更一般的参数条件见前述各小节, 一般词典见附录 A.
+// 三种非局部方程的波形差异可以压缩成一张表. 表中的“波形”均指 $N = 1$ 的无反射解; 更一般的参数条件见前述各小节, 一般词典见附录 A.
 
-#figure(
-  table(
-    columns: (auto, auto, auto, auto, auto),
-    align: (left, center, center, left, left),
-    stroke: 0.5pt,
-    inset: 5pt,
-    [方程], [谱点配对/区域], [特征向量], [$N=1$ 波形], [有界/正则与运动],
-    [局部 NLS], [$(specvar, specvar^*)$ 相对半平面], [$macron(v)=v^dagger$], [sech 亮孤子], [$eta > 0$ 有界; 速度 $-4 xi$],
-    [逆空间], [$(specvar, -specvar^*)$ 同半平面; $N=1$ 纯虚], [$hat(v)=sigma_1 v^*$], [静止局域波], [$eta > 0$ 且分母无零点; 静止],
-    [逆时间], [$(specvar, -specvar)$ 相对半平面], [$macron(v)=v^T$], [形状静止], [$b$ 非纯虚时分母无零点; $xi != 0$ 时幅度指数变化],
-    [逆时空], [两半平面独立], [$v=(1,omega)^T, omega=plus.minus 1$], [移动孤子], [$Im(specvar+macron(specvar))=0$, $Re(macron(specvar)-specvar)=0$ 且 $omega macron(omega)=1$ 时有界; 速度 $V$ 由公式给出],
-  ),
-  caption: [三种非局部 NLS 方程的谱数据—波形对照. 表中只列 $N=1$ 的典型行为; 逆空间的一般闭式与逆时间/逆时空的 $N=2$ 坍缩判据仍是待证问题.],
-  kind: table,
-  supplement: [表],
-) <ch3-tab-nonlocal-waveform>
+// #figure(
+//   table(
+//     columns: (auto, auto, auto, auto, auto),
+//     align: (left, center, center, left, left),
+//     stroke: 0.5pt,
+//     inset: 5pt,
+//     [方程], [谱点配对/区域], [特征向量], [$N=1$ 波形], [有界/正则与运动],
+//     [局部 NLS],
+//     [$(specvar, specvar^*)$ 相对半平面],
+//     [$macron(v)=v^dagger$],
+//     [sech 亮孤子],
+//     [$eta > 0$ 有界; 速度 $-4 xi$],
 
-读表时先看第二列: 谱点配对决定了波形是否可能移动、是否必须静止; 再看第三列: 特征向量约束决定了极化与相位; 最后看第五列: 有界/正则条件必须与谱点区域同时满足. 这张表只汇总已证结论, 不把“逆空间一定静止”“逆时间一定不坍缩”之类原稿断言当作普遍规律.
+//     [逆空间],
+//     [$(specvar, -specvar^*)$ 同半平面; $N=1$ 纯虚],
+//     [$hat(v)=sigma_1 v^*$],
+//     [静止局域波],
+//     [$eta > 0$ 且分母无零点; 静止],
 
-关于“谱点实部控制速度、虚部控制振幅与宽度”的一般陈述, 以及束缚态与简单零点的对应, 见 @app-thm-bound-states 与 @app-thm-motion; 本节的非局部情形只需把谱数据替换为表中的对称数据.
+//     [逆时间],
+//     [$(specvar, -specvar)$ 相对半平面],
+//     [$macron(v)=v^T$],
+//     [形状静止],
+//     [$b$ 非纯虚时分母无零点; $xi != 0$ 时幅度指数变化],
+
+//     [逆时空],
+//     [两半平面独立],
+//     [$v=(1,omega)^T, omega=plus.minus 1$],
+//     [移动孤子],
+//     [$Im(specvar+macron(specvar))=0$, $Re(macron(specvar)-specvar)=0$ 且 $omega macron(omega)=1$ 时有界; 速度 $V$ 由公式给出],
+//   ),
+//   caption: [三种非局部 NLS 方程的谱数据—波形对照. 表中只列 $N=1$ 的典型行为; 逆空间的一般闭式与逆时间/逆时空的 $N=2$ 坍缩判据仍是待证问题.],
+//   kind: table,
+//   supplement: [表],
+// ) <ch3-tab-nonlocal-waveform>
+
+// 读表时先看第二列: 谱点配对决定了波形是否可能移动、是否必须静止; 再看第三列: 特征向量约束决定了极化与相位; 最后看第五列: 有界/正则条件必须与谱点区域同时满足. 这张表只汇总已证结论, 不把“逆空间一定静止”“逆时间一定不坍缩”之类原稿断言当作普遍规律.
+
+// 关于“谱点实部控制速度、虚部控制振幅与宽度”的一般陈述, 以及束缚态与简单零点的对应, 见 @app-thm-bound-states 与 @app-thm-motion; 本节的非局部情形只需把谱数据替换为表中的对称数据.

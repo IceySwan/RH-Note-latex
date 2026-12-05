@@ -214,7 +214,8 @@
     }
   }
 
-  // Chapter.section-based equation numbering (e.g. (1.1.1))
+  // Math font & Chapter.section-based equation numbering (e.g. (1.1.1))
+  show math.equation: set text(font: math-font)
   set math.equation(
     supplement: none,
     numbering: if equation-numbering != none {

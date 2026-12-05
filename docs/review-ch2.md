@@ -28,7 +28,7 @@
 
 | # | 位置（原行号/标签） | 原问题 | 修正内容与理由 | 验证方式 |
 |---|---|---|---|---|
-| 1 | 111, 144–148, 156–161（`ch2-eq-integral-mu`, `ch2-eq-Voltarra-mu-1/-2`） | 积分方程缺右乘 $e^{iz(x-y)\sigma_3}$；分量核写成 $e^{\pm iz(x-y)}$，漏因子 2；remark 矩阵与正文矛盾 | 积分方程改为 $J_\pm=I+\int_{\mp\infty}^x e^{-iz(x-y)\sigma_3}PJ_\pm e^{iz(x-y)\sigma_3}dy$；新增核的显式矩阵 `ch2-eq-conjugated-kernel`；重写四条分量方程 | 解析：由 $(\hat EJ)_x=\hat E(PJ)$ 直接积分；数值：RK4 积分 Jost 方程验证增长方向 |
+| 1 | 111, 144–148, 156–161（`ch2-eq-int-mu`, `ch2-eq-Voltarra-mu-1/-2`） | 积分方程缺右乘 $e^{iz(x-y)\sigma_3}$；分量核写成 $e^{\pm iz(x-y)}$，漏因子 2；remark 矩阵与正文矛盾 | 积分方程改为 $J_\pm=I+\int_{\mp\infty}^x e^{-iz(x-y)\sigma_3}PJ_\pm e^{iz(x-y)\sigma_3}dy$；新增核的显式矩阵 `ch2-eq-conjugated-kernel`；重写四条分量方程 | 解析：由 $(\hat EJ)_x=\hat E(PJ)$ 直接积分；数值：RK4 积分 Jost 方程验证增长方向 |
 | 2 | 127–131（`ch2-eq-eig-mu-relationship`） | $J_-=J_+\hat E S$ 使 $S$ 依赖 $x,t$ | 改为 $J_-=J_+E^{-1}SE$，并说明 $E$ 必须夹在 $S$ 两侧 | 解析：由 $\psi_-=\psi_+S$ 推出；数值：$S=EJ_+^{-1}J_-E^{-1}$ 在 $x=0$ 与 $x=5$ 处数值相同 |
 | 3 | 301, 308–319（`ch2-eq-RHP-2`, `ch2-eq-jump-G`） | $G=\hat E^{-1}[[1,-s_{12}],[s_{21},1]]$ 的推导把 $\hat E$ 与 $H_j$ 当可交换 | 逐元素重推：$G=\begin{pmatrix}1&-e^{-2i\theta}s_{12}\\e^{2i\theta}s_{21}&1\end{pmatrix}$ | 解析：分块乘法；数值：与 $P_-P_+$ 在 $x=5$ 逐元素吻合（见 §3.4） |
 | 4 | 68–95（`ch2-eq-mu-Taylor`, `ch2-eq-mu-Taylor-t-z`） | 系数比较写错：$x$ 部分 $z^0$ 写成 $J^{(0)}+2iz[\sigma_3,J^{(1)}]$；$t$ 部分 $z^1$ 写成 $i[\sigma_3,J^{(1)}]=PJ^{(0)}$；极限交换无依据 | 改为 $J_x^{(0)}+i[\sigma_3,J^{(1)}]=PJ^{(0)}$、$J_t^{(0)}+2i[\sigma_3,J^{(1)}]=2PJ^{(0)}$、$J_t^{(1)}+2i[\sigma_3,J^{(2)}]=Q_0J^{(0)}+2PJ^{(1)}$；用"对角部分"论证 $J_x^{(0)}=0$；用一致展开论证极限交换；新增 `ch2-rem-uniform-expansion` | 解析：逐项比较；独立复算 $q=2i(J^{(1)})_{12}$ |
@@ -72,7 +72,7 @@ $y<x$ 时 $|e^{2iz(x-y)}|\le1\iff \operatorname{Im}z\ge0$，故 $J_-^{(1)}\in C_
 
 Neumann 级数：$c_0=(1,0)^T$，$c_{n+1}^{(1)}=\int qc_n^{(2)}$，$c_{n+1}^{(2)}=\int p e^{2iz(x-y)}c_n^{(1)}$（$p=-q^*$）。估计
 $$|c_{2n}^{(1)}|\le\frac{u^nv^n}{(n!)^2},\qquad |c_{2n+1}^{(2)}|\le\frac{u^{n+1}v^n}{(n+1)!\,n!},\qquad u=v=\int_{-\infty}^x|q|.$$
-$1/n!$ 的来源：有序区域 $\{y_1<\cdots<y_n<x\}$ 上的 $n$ 重积分等于全立方体积分的 $1/n!$（新增 `ch2-rem-ordered-integral`）。原证中 $c_1^{(2)}\le v(x)$ 应为 $\le u(x)$，且归纳步中的等号应为 $\le$（已改）。唯一性用 max 范数：$\|h\|\le\int|q|\|h\|$，Grönwall 即可；常数 4 够用但非必要。
+$1/n!$ 的来源：有序区域 $\{y_1<\cdots<y_n<x\}$ 上的 $n$ 重积分等于全立方体积分的 $1/n!$（新增 `ch2-rem-ordered-int`）。原证中 $c_1^{(2)}\le v(x)$ 应为 $\le u(x)$，且归纳步中的等号应为 $\le$（已改）。唯一性用 max 范数：$\|h\|\le\int|q|\|h\|$，Grönwall 即可；常数 4 够用但非必要。
 
 ### 3.3 完整推导链：散射矩阵、跳跃矩阵、零点
 
@@ -149,7 +149,7 @@ $(1,1)$ 元**没有**指数因子，$(2,1)$ 元带 $e^{+2i\zeta(x-y)}$。所以�
 3. **逆矩阵。** 原稿 $J_\pm^{-1}=\begin{pmatrix}J^{(22)}&-J^{(21)}\\-J^{(12)}&J^{(11)}\end{pmatrix}$ 元素错位，已改为 $\begin{pmatrix}J^{(22)}&-J^{(12)}\\-J^{(21)}&J^{(11)}\end{pmatrix}$，并加一句提醒。
 4. **"$P_\pm\to I,|x|\to\infty$"删除。** 固定 $z$ 时 $P_+$ 在 $x\to+\infty$ 的极限是 $E^{-1}SE$ 的相应列，不是 $I$；RH 问题的归一化只在 $z\to\infty$ 处成立。这一条原稿写错，且会影响读者对 RH 问题归一化的理解。
 5. **Grönwall 常数。** 原稿用 4，改为 max 范数下的 1，并说明 Euclid 范数下为 $\sqrt2$，常数大小不影响结论。
-6. **$1/n!$ 的解释。** 新增有序积分体积的说明（`ch2-rem-ordered-integral`），把原稿中"凑出来"的阶乘解释清楚。
+6. **$1/n!$ 的解释。** 新增有序积分体积的说明（`ch2-rem-ordered-int`），把原稿中"凑出来"的阶乘解释清楚。
 7. **$N=1\to N=2$ 的新增内容。** 新增 remark 说明 $v_j=\Gamma_1(z_j)w_j$ 的必要性，指出 $N\ge2$ 时两个秩一因子不可交换，这是原稿指标混乱的根源。
 8. **$J_+$ 的积分号。** 明确"定向积分"约定，两个积分号前都是正号；并指出写成 $I-\int_{+\infty}^x$ 会得到反向传播子。
 9. **展开的严格性。** 新增 `ch2-rem-uniform-expansion`，说明 $J-I=O(1/|z|)$ 对 $x$ 一致，极限交换合法；同时把"$J$ 的展开"改为"逐列在各自半平面内展开"。
@@ -159,8 +159,8 @@ $(1,1)$ 元**没有**指数因子，$(2,1)$ 元带 $e^{+2i\zeta(x-y)}$。所以�
 
 ## 5. 标签与交叉引用问题
 
-1. **保留全部原标签**，未重命名：`ch2-ZC-NLS`、`ch2-eq-Focus-NLS`、`ch2-eq-Focus-NLS-Lax-x/-t`、`ch2-eq-mu-asymptomatic`、`ch2-eq-Focus-NLS-Lax-x-Asymptotic`、`ch2-eq-Focus-NLS-Lax-t-Asymptotic`、`ch2-eq-diffision-mu`、`ch2-eq-mu-Taylor`、`ch2-eq-mu-Taylor-t-z`、`ch2-sec-analytic-symmetry`、`ch2-eq-integral-mu`、`ch2-eq-mu-1-matrix`、`ch2-eq-Voltarra-mu-1/-2`、`ch2-eq-Neumann-series-mu-1-plus`、`ch2-eq-Neumann-series-coefficient`、`ch2-eq-Neumann-series-coefficient-identity`、`ch2-eq-Recurrence-relation`、`ch2-eq-mu-det`、`ch2-eq-mu-1-2-inverse-matrix`、`ch2-eq-eig-mu-relationship`、`ch2-eq-mu-diff-x`、`ch2-eq-mu-Hermitian-asymptotic`、`ch2-eq-S-symmetry`、`ch2-eq-P-symmetry`、`ch2-eq-RHP-1/-2/-3`、`ch2-eq-RHP-regular`、`ch2-eq-RHP-singular`、`ch2-eq-RHP-singular-Hermitian`、`ch2-eq-RHP-decomposition`、`ch2-eq-Gamma`、`ch2-eq-Gamma-j`、`ch2-eq-Gamma-composition`、`ch2-eq-Gamma-expRession`、`ch2-eq-Focus-NLS-Lax-x-t-Asymptotic`、`ch2-eq-P-x`、`ch2-eq-P-t`、`ch2-eq-Gamma-Asymptotic`、`ch2-eq-P-plus-1`、`ch2-eq-NLS-N-soliton`、`ch2-eq-q`。
-2. **新增标签**（按 `<ch2-eq-kebab>` 约定）：`ch2-eq-q-from-J1`、`ch2-eq-q-reconstruct-J`、`ch2-eq-conjugated-kernel`、`ch2-eq-Voltarra-mu-plus`、`ch2-eq-Neumann-series`、`ch2-eq-J-symmetry`、`ch2-eq-P-def`、`ch2-eq-jump-G`、`ch2-eq-Plemelj`、`ch2-eq-Gamma-det`、`ch2-eq-simple-zero-limit`、`ch2-eq-det-R-j`、`ch2-eq-w-evolution`、`ch2-eq-wbar-evolution`、`ch2-eq-M-soliton`、`ch2-eq-det-R`、`ch2-eq-N-soliton-final`；remark 标签 `ch2-rem-uniform-expansion`、`ch2-rem-ordered-integral`、`ch2-rem-gamma-N1`、`ch2-rem-bordered-det`、`ch2-rem-N1-check`；表标签 `ch2-tab-analyticity`。
+1. **保留全部原标签**，未重命名：`ch2-ZC-NLS`、`ch2-eq-Focus-NLS`、`ch2-eq-Focus-NLS-Lax-x/-t`、`ch2-eq-mu-asymptomatic`、`ch2-eq-Focus-NLS-Lax-x-Asymptotic`、`ch2-eq-Focus-NLS-Lax-t-Asymptotic`、`ch2-eq-diffision-mu`、`ch2-eq-mu-Taylor`、`ch2-eq-mu-Taylor-t-z`、`ch2-sec-analytic-symmetry`、`ch2-eq-int-mu`、`ch2-eq-mu-1-matrix`、`ch2-eq-Voltarra-mu-1/-2`、`ch2-eq-Neumann-series-mu-1-plus`、`ch2-eq-Neumann-series-coefficient`、`ch2-eq-Neumann-series-coefficient-identity`、`ch2-eq-Recurrence-relation`、`ch2-eq-mu-det`、`ch2-eq-mu-1-2-inverse-matrix`、`ch2-eq-eig-mu-relationship`、`ch2-eq-mu-diff-x`、`ch2-eq-mu-Hermitian-asymptotic`、`ch2-eq-S-symmetry`、`ch2-eq-P-symmetry`、`ch2-eq-RHP-1/-2/-3`、`ch2-eq-RHP-regular`、`ch2-eq-RHP-singular`、`ch2-eq-RHP-singular-Hermitian`、`ch2-eq-RHP-decomposition`、`ch2-eq-Gamma`、`ch2-eq-Gamma-j`、`ch2-eq-Gamma-composition`、`ch2-eq-Gamma-expRession`、`ch2-eq-Focus-NLS-Lax-x-t-Asymptotic`、`ch2-eq-P-x`、`ch2-eq-P-t`、`ch2-eq-Gamma-Asymptotic`、`ch2-eq-P-plus-1`、`ch2-eq-NLS-N-soliton`、`ch2-eq-q`。
+2. **新增标签**（按 `<ch2-eq-kebab>` 约定）：`ch2-eq-q-from-J1`、`ch2-eq-q-reconstruct-J`、`ch2-eq-conjugated-kernel`、`ch2-eq-Voltarra-mu-plus`、`ch2-eq-Neumann-series`、`ch2-eq-J-symmetry`、`ch2-eq-P-def`、`ch2-eq-jump-G`、`ch2-eq-Plemelj`、`ch2-eq-Gamma-det`、`ch2-eq-simple-zero-limit`、`ch2-eq-det-R-j`、`ch2-eq-w-evolution`、`ch2-eq-wbar-evolution`、`ch2-eq-M-soliton`、`ch2-eq-det-R`、`ch2-eq-N-soliton-final`；remark 标签 `ch2-rem-uniform-expansion`、`ch2-rem-ordered-int`、`ch2-rem-gamma-N1`、`ch2-rem-bordered-det`、`ch2-rem-N1-check`；表标签 `ch2-tab-analyticity`。
 3. **误导性标签（暂不改名，记录于此）**：`ch2-eq-Focus-NLS-Lax-x-t-Asymptotic` 实际标在 $P_{+,x}w_j+P_+w_{j,x}=0$ 上，与 Lax 对的渐近形式无关，建议改名为 `ch2-eq-w-j-differentiation`；`ch2-eq-mu-1-2-inverse-matrix` 名称含混，建议 `ch2-eq-J-inverse`；`ch2-eq-q` 实际是"$\sum c_ke^{\lambda_k-\lambda_j^*}(M^{-1})_{kj}=-\det R/\det M$"，建议 `ch2-eq-soliton-sum`。改名需统一执行，调用点仅在章内。
 4. **下游一致性**：
    - 第 3 章第 199–200 行取 $P^+=(\phi_{-,1},\phi_{+,2})e^{i\zeta x\sigma_3}$，与本章 $P_+=(J_-^{(1)},J_+^{(2)})$、$J=\psi e^{i\theta\sigma_3}$ 一致，**不受影响**。
@@ -173,7 +173,7 @@ $(1,1)$ 元**没有**指数因子，$(2,1)$ 元带 $e^{+2i\zeta(x-y)}$。所以�
 ## 6. 新增解释/图
 
 1. **表 `ch2-tab-analyticity`（§2.1 解析性讨论之后）**：列出 $J_-^{(1)},J_-^{(2)},J_+^{(1)},J_+^{(2)}$ 的指数因子、有界条件与解析区域。解决的阅读障碍：原稿只用一句话说"$J_-^\pm$ 分别在 $C_\pm$ 解析"，读者无法复算下一步；有了表，任何一列的解析性都可以直接读出。读图说明：只看该列出现的指数因子，它在积分区域（$y<x$ 或 $y>x$）上模长 $\le1$ 的半平面即解析区域；两列的因子互为倒数，故区域互补；$J_-$ 与 $J_+$ 积分方向相反，故同一因子的条件相反。
-2. **有序积分 remark（`ch2-rem-ordered-integral`）**：解释 Neumann 估计中 $1/n!$ 的来源（有序区域占全立方体的 $1/n!$）。解决"阶乘像凑出来的"这一阅读障碍。
+2. **有序积分 remark（`ch2-rem-ordered-int`）**：解释 Neumann 估计中 $1/n!$ 的来源（有序区域占全立方体的 $1/n!$）。解决"阶乘像凑出来的"这一阅读障碍。
 3. **秩一投影 remark（`ch2-rem-gamma-N1`）**：用 $P_1=w_1\hat w_1/(\hat w_1w_1)$ 解释 $\Gamma_1$ 的去零点因子，并说明 $\det\Gamma_1=1+$标量系数。解决原稿"标量除矩阵"的量纲错误。
 4. **$N=1\to N=2$ remark**：说明中间零向量 $v_j$ 与最终 $w_j$ 的关系，解决 $N\ge2$ 的指标混乱。
 5. **分块行列式 remark（`ch2-rem-bordered-det`）**：给出 $\det\begin{pmatrix}0&a^T\\b&M\end{pmatrix}=-\det M\,a^TM^{-1}b$ 及其指标顺序，替代原稿无法修正的逐项展开。

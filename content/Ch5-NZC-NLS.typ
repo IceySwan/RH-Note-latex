@@ -93,7 +93,7 @@ $ <ch5-eq-Lax>
     & rm(i)u_t rm(e)^(2 rm(i) alpha t) - 2 alpha u rm(e)^(2 rm(i) alpha t) + u_(x x) rm(e)^(2 rm(i) alpha t) + 2 u rm(e)^(2 rm(i) alpha t) abs(u rm(e)^(2 rm(i) alpha t))^2 = 0, \
     & ==> rm(i) u_t + u_(x x) + 2 u (abs(u)^2 - alpha) = 0.
   $ <ch5-eq-NLS-scaled>
-  取 $alpha = q_0^2$ 即得 @ch5-eq-NLS-gauged. 再看 Lax 对. 记 $hat(Q)=mat(0,u;-u^*,0)$,
+  取 $alpha = q_0^2$ 即得 @ch5-eq-NLS-gauged. 再看 Lax 对. 记 $hat(Q)=mat(0, u; -u^*, 0)$,
   $ X=rm(i)k sigma_3+hat(Q), quad T=-2k X+rm(i)sigma_3(hat(Q)_x-hat(Q)^2-q_0^2 I). $
   直接计算相容性 $X_t-T_x+[X,T]=0$, 其 $(1,2)$ 元为
   $ -rm(i)[rm(i)u_t+u_(x x)+2u(abs(u)^2-q_0^2)], $
@@ -225,7 +225,9 @@ $ z in cal(S)_1 : k -> infinity ==> z -> infinity, quad z in cal(S)_2 : k -> inf
 以下假定两端扰动光滑速降, 需要 $Q_x$ 的极限时也采用导数衰减条件. 连续谱 $Sigma=RR union C_0$ 定向使 $D^+$ 总在左侧: 实轴上 $abs(x)>q_0$ 向右、$abs(x)<q_0$ 向左; 圆 $C_0$ 上半顺时针、下半逆时针 (见 @ch5-fig-discrete-spectrum). 逆问题假定零点简单, 连续谱无谱奇点, 并采用背景分支点处由 Jost 解给出的可积边界行为. 分支点 $z=pm rm(i) q_0$ 处 $det Y_±=0$, 对角化与含 $Y_±^(-1)$ 的公式仅在其余点使用.
 
 矩阵 $X_±$ 具有两个特征值 $pm rm(i) lambda$, $T_±$ 具有两个特征值 $mp 2 rm(i) k lambda$, 且 $X_±, T_±$ 可利用同一矩阵对角化使得
-$ X_± = Y_± (rm(i) lambda sigma_3) Y_±^(-1), quad T_± = Y_± (-2 rm(i) k lambda sigma_3) Y_±^(-1), $ <ch5-eq-Lax-diagonalization>
+$
+  X_± = Y_± (rm(i) lambda sigma_3) Y_±^(-1), quad T_± = Y_± (-2 rm(i) k lambda sigma_3) Y_±^(-1),
+$ <ch5-eq-Lax-diagonalization>
 其中
 $
   Y_± = mat(
@@ -296,17 +298,17 @@ $
 $ <ch5-eq-Jost-total-differential>
 对全微分形式 @ch5-eq-Jost-total-differential 沿特殊路径 $(-infinity, t) -> (x, t)$ 和 $(infinity, t) -> (x, t)$ 分别积分, 可得 Jost 函数的 Volterra 积分方程
 $
-  J_-(x, t, z) = Y_- + integral_(-infinity)^x Y_- rm(e)^(rm(i) lambda (x - y) hat(sigma)_3) Y_-^(-1) Delta Q_-(y, t) J_-(y, t, z) rm(d) y,
+  J_-(x, t, z) = Y_- + int_(-infinity)^x Y_- rm(e)^(rm(i) lambda (x - y) hat(sigma)_3) Y_-^(-1) Delta Q_-(y, t) J_-(y, t, z) rm(d) y,
 $ <ch5-eq-Volterra-minus>
 $
-  J_+(x, t, z) = Y_+ - integral_x^infinity Y_+ rm(e)^(rm(i) lambda (x - y) hat(sigma)_3) Y_+^(-1) Delta Q_+(y, t) J_+(y, t, z) rm(d) y.
+  J_+(x, t, z) = Y_+ - int_x^infinity Y_+ rm(e)^(rm(i) lambda (x - y) hat(sigma)_3) Y_+^(-1) Delta Q_+(y, t) J_+(y, t, z) rm(d) y.
 $ <ch5-eq-Volterra-plus>
 
 #proof[Volterra 积分的推导][
   令 $W=Y_-^(-1)J_-$, 则 @ch5-eq-Jost-Lax-x 给出
   $ W_x + rm(i) lambda [W, sigma_3] = Y_-^(-1) Delta Q_- J_- = (Y_-^(-1) Delta Q_- Y_-) W. $
   记 $M=Y_-^(-1) Delta Q_- Y_-$. 满足 $W -> I$ ($x -> -infinity$) 的解为
-  $ W(x) = I + integral_(-infinity)^x rm(e)^(rm(i) lambda (x-y) hat(sigma)_3) M(y) W(y) rm(d) y, $
+  $ W(x) = I + int_(-infinity)^x rm(e)^(rm(i) lambda (x-y) hat(sigma)_3) M(y) W(y) rm(d) y, $
   其中 $rm(e)^(rm(i) phi hat(sigma)_3) A = rm(e)^(rm(i) phi sigma_3) A rm(e)^(-rm(i) phi sigma_3)$. 左乘 $Y_-$ 并利用 $Y_- W = J_-$, 即得 @ch5-eq-Volterra-minus. 对 $J_+$ 的推导相同, 只是积分方向改为从 $+infinity$ 到 $x$, 故出现负号.
 
 ]
@@ -328,17 +330,17 @@ $ J_+(x, t, z) = J_-(x, t, z) hat(E) S(z). $ <ch5-eq-scattering-Jost>
 #proof[
   仅证明 $J_(-, 1)$, 对 Volterra 积分 @ch5-eq-Volterra-minus 左右两边同时乘以 $Y_-^(-1)$ 可得
   $
-    Y_-^(-1) J_-(x, t, z) & = I + integral_(-infinity)^x rm(e)^(rm(i) lambda(x - y)sigma_3) (Y_-^(-1) Delta Q_-(y, t) Y_-) (Y_-^(-1) J_-(y, t, z)) rm(e)^(-rm(i) lambda(x - y)sigma_3) rm(d) y. \
-    & = I + integral_(-infinity)^x rm(e)^(rm(i) lambda(x - y)sigma_3) (Y_-^(-1) Delta Q_-(y, t) Y_-) (Y_-^(-1) J_-(y, t, z)) rm(e)^(-rm(i) lambda(x - y)sigma_3) rm(d) y.
+    Y_-^(-1) J_-(x, t, z) & = I + int_(-infinity)^x rm(e)^(rm(i) lambda(x - y)sigma_3) (Y_-^(-1) Delta Q_-(y, t) Y_-) (Y_-^(-1) J_-(y, t, z)) rm(e)^(-rm(i) lambda(x - y)sigma_3) rm(d) y. \
+    & = I + int_(-infinity)^x rm(e)^(rm(i) lambda(x - y)sigma_3) (Y_-^(-1) Delta Q_-(y, t) Y_-) (Y_-^(-1) J_-(y, t, z)) rm(e)^(-rm(i) lambda(x - y)sigma_3) rm(d) y.
   $ <ch5-eq-Volterra-minus-scaled>
   不妨记 $J_± = (J_(±, 1), J_(±, 2))$, 令 $w(x, t, z) = Y_-^(-1) J_(-, 1)$, 可将 @ch5-eq-Volterra-minus-scaled 中 $J_(-, 1)$ 的积分方程写为
-  $ w(x, t, z) = mat(1; 0) + integral_(-infinity)^x F w(y, t, z) rm(d) y. $
+  $ w(x, t, z) = mat(1; 0) + int_(-infinity)^x F w(y, t, z) rm(d) y. $
   其中
   $ F = F(x - y, z) = diag(1, rm(e)^(-2 rm(i) lambda (x - y))) Y_-^(-1) Delta Q_-(y, t) Y_-. $ <ch5-eq-Volterra-kernel>
   记 $D_-^epsilon = (D^- without {0}) without (B_epsilon(rm(i) q_0) union B_epsilon(-rm(i) q_0))$, 其中 $B_epsilon(pm rm(i) q_0) = {z in CC : abs(z mp rm(i) q_0) < epsilon}$, 且 $0 < epsilon < 1$. 定义递推序列
   $
           w^0 & = (1, 0)^T, \
-    w^((n+1)) & = integral_(-infinity)^x F w^((n))(y, t, z) rm(d) y, quad n = 0, 1, 2, dots.c.
+    w^((n+1)) & = int_(-infinity)^x F w^((n))(y, t, z) rm(d) y, quad n = 0, 1, 2, dots.c.
   $ <ch5-eq-Neumann-iteration>
   由此构建 Neumann 级数
   $ w(x, t, z) = sum_(n=0)^infinity w^((n))(x, t, z). $ <ch5-eq-Neumann-series>
@@ -347,7 +349,7 @@ $ J_+(x, t, z) = J_-(x, t, z) hat(E) S(z). $ <ch5-eq-scattering-Jost>
   Step 1. $w(x, t, z)$的存在性
 
   定义向量的 $L^1$ 范数为 $norm(w) = abs(w_1) + abs(w_2)$, 则
-  $ norm(w^((n+1))) <= integral_(-infinity)^x norm(F) norm(w^((n))) rm(d) y, $ <ch5-eq-Volterra-estimate>
+  $ norm(w^((n+1))) <= int_(-infinity)^x norm(F) norm(w^((n))) rm(d) y, $ <ch5-eq-Volterra-estimate>
   直接计算可得如下估计
   $
     norm(F) <= norm(diag(1, rm(e)^(-2 rm(i) lambda (x - y)))) dot norm(Y_-^(-1)) dot norm(Delta Q_-(y, t)) dot norm(Y_-),
@@ -361,45 +363,45 @@ $ J_+(x, t, z) = J_-(x, t, z) hat(E) S(z). $ <ch5-eq-scattering-Jost>
   $ norm(Delta Q_-) <= 2 abs(q(x) - q_-) $ <ch5-eq-estimate-potential>
   将上述估计带入 @ch5-eq-Volterra-estimate, 可得
   $
-    norm(w^((n+1))(x, t, z)) <= 4 c_epsilon integral_(-infinity)^x abs(q - q_-) dot norm(w^((n))(y, t, z)) rm(d) y.
+    norm(w^((n+1))(x, t, z)) <= 4 c_epsilon int_(-infinity)^x abs(q - q_-) dot norm(w^((n))(y, t, z)) rm(d) y.
   $ <ch5-eq-estimate-induction>
   不妨记
-  $ rho(x, t) = 4 c_epsilon integral_(-infinity)^x abs(q - q_-) rm(d) y, $
+  $ rho(x, t) = 4 c_epsilon int_(-infinity)^x abs(q - q_-) rm(d) y, $
   则易得当 $q(x) - q_- in L^1(RR_-)$ 时, 对于任意固定 $x$, $rho(x, t) < infinity$, 积分存在, 且
   $ rho_x(x, t) = 4 c_epsilon abs(q - q_-), quad norm(w^((1))) <= rho(x, t), $
   由数学归纳法, 假设 $norm(w^((n))) <= rho^n / n!$, 则由 @ch5-eq-estimate-induction 可得
   $
-    norm(w^((n+1))) & <= 4 c_epsilon integral_(-infinity)^x abs(q - q_-) (rho^n(y, t))/n! rm(d) y \
-                    & = integral_(-infinity)^x rho_x(y, t) (rho^n(y, t))/n! rm(d) y = rho^(n+1)/(n+1)!.
+    norm(w^((n+1))) & <= 4 c_epsilon int_(-infinity)^x abs(q - q_-) (rho^n(y, t))/n! rm(d) y \
+                    & = int_(-infinity)^x rho_x(y, t) (rho^n(y, t))/n! rm(d) y = rho^(n+1)/(n+1)!.
   $
   由此可得 @ch5-eq-Volterra-minus 的级数解积分收敛且有界, 另外由于 $w^((0)), F$ 对于 $z$ 的解析性, 递推可得 $w^((n)), n >= 1$ 时解析.
 
   由于 $q(x) - q_- in L^1(RR_-)$, 则对 $x <= a in RR$ 及 $z in D_-^epsilon$, 有
-  $ rho(x, t) <= 4 c_epsilon integral_(-infinity)^a abs(q - q_-) rm(d) y = sigma < infinity, $
+  $ rho(x, t) <= 4 c_epsilon int_(-infinity)^a abs(q - q_-) rm(d) y = sigma < infinity, $
   其中 $sigma$ 为与 $x$ 无关的常数, 故
   $ norm(w^((n))) <= sigma^n / n!, $
   故 @ch5-eq-Neumann-series 定义的 Neumann 级数在 $x in (-infinity, a)$ 上绝对一致收敛, 且在 $z in D_-^epsilon$ 内解析.
   利用 @ch5-eq-Neumann-iteration - @ch5-eq-Neumann-series, 有
   $
     w(x, t, z) & = w^((0)) + sum_(n=1)^infinity w^((n)) \
-    & = w^((0)) + sum_(n=1)^infinity integral_(-infinity)^x F w^((n))(y, t, z) rm(d) y = w^((0)) + integral_(-infinity)^x F sum_0^(+infinity) w^((n))(y, t, z) rm(d) y \
-    & = w^((0)) + integral_(-infinity)^x F w(y, t, z) rm(d) y,
+    & = w^((0)) + sum_(n=1)^infinity int_(-infinity)^x F w^((n))(y, t, z) rm(d) y = w^((0)) + int_(-infinity)^x F sum_0^(+infinity) w^((n))(y, t, z) rm(d) y \
+    & = w^((0)) + int_(-infinity)^x F w(y, t, z) rm(d) y,
   $
   故 @ch5-eq-Neumann-series 定义的 $w(x, t, z)$ 是方程 @ch5-eq-Volterra-minus 的解.
 
   Step 2. $w(x, t, z)$的唯一性:
 
   为证明唯一性, 不妨设 $tilde(w)(x, t, z)$ 也是方程 @ch5-eq-Volterra-minus 的解, 令 $h = tilde(w)(x, t, z) - w(x, t, z)$, 则
-  $ norm(h(x, t, z)) <= integral_(-infinity)^x norm(F) dot norm(h(y, t, z)) rm(d) y. $
+  $ norm(h(x, t, z)) <= int_(-infinity)^x norm(F) dot norm(h(y, t, z)) rm(d) y. $
   利用 @ch5-eq-estimate-kernel - @ch5-eq-estimate-potential 估计得
   $
-    norm(h(x, t, z)) <= 4 c_epsilon integral_(-infinity)^x abs(q - q_-) dot norm(h(y, t, z)) rm(d) y = integral_(-infinity)^x rho_x(y, t) norm(h(y, t, z)) rm(d) y.
+    norm(h(x, t, z)) <= 4 c_epsilon int_(-infinity)^x abs(q - q_-) dot norm(h(y, t, z)) rm(d) y = int_(-infinity)^x rho_x(y, t) norm(h(y, t, z)) rm(d) y.
   $
   由 Gronwall 不等式可得 $h(x, t, z) = 0$, 从而证明了 $w(x, t, z)$ 的唯一性.
   // 因此, 级数 \eqref{ch5-eq-volterra-minus} 在 $D_-^epsilon$ 上收敛, 从而证明了 $w(x, t, z)$ 的存在性.
 ]
 
-由 @ch5-eq-Volterra-kernel 可得 $J_(-, 1)$ 在 $D_-$ 上解析: 第一列的核为 $diag(1, rm(e)^(-2 rm(i) lambda(x-y)))Y_-^(-1)Delta Q_-Y_-$, 当 $x-y>0$ 时要求 $Im lambda <= 0$. 对第二列, 相应的核为 $diag(rm(e)^(2 rm(i) lambda(x-y)),1)Y_-^(-1)Delta Q_-Y_-$, 收敛要求 $Im lambda >= 0$, 故 $J_(-, 2)$ 在 $D_+$ 上解析. 对 $J_+$ 的积分方向相反, 两列的解析域互换, 即 $J_(+, 2)$ 在 $D_-$ 上解析, $J_(+, 1)$ 在 $D_+$ 上解析. 即
+由 @ch5-eq-Volterra-kernel 可得 $J_(-, 1)$ 在 $D_-$ 上解析: 第一列的核为 $diag(1, rm(e)^(-2 rm(i) lambda(x-y)))Y_-^(-1)Delta Q_-Y_-$, 当 $x-y>0$ 时要求 $Im lambda <= 0$. 对第二列, 相应的核为 $diag(rm(e)^(2 rm(i) lambda(x-y)), 1)Y_-^(-1)Delta Q_-Y_-$, 收敛要求 $Im lambda >= 0$, 故 $J_(-, 2)$ 在 $D_+$ 上解析. 对 $J_+$ 的积分方向相反, 两列的解析域互换, 即 $J_(+, 2)$ 在 $D_-$ 上解析, $J_(+, 1)$ 在 $D_+$ 上解析. 即
 $
   J_+ = mat(
     J_+^((1 1)), J_+^((1 2));
@@ -431,8 +433,12 @@ $
 
 #remark[
   这里也可以用另一种方法证明 $S(z)$ 的解析性, 将 @ch5-eq-scattering-Jost 展开得
-  $ J_(+, 1)(z) = s_(1 1)(z) J_(-, 1)(z) + s_(2 1)(z) rm(e)^(-2 rm(i) theta(z)) J_(-, 2)(z), $ <ch5-eq-scattering-column-1>
-  $ J_(+, 2)(z) = s_(1 2)(z) rm(e)^(2 rm(i) theta(z)) J_(-, 1)(z) + s_(2 2)(z) J_(-, 2)(z), $ <ch5-eq-scattering-column-2>
+  $
+    J_(+, 1)(z) = s_(1 1)(z) J_(-, 1)(z) + s_(2 1)(z) rm(e)^(-2 rm(i) theta(z)) J_(-, 2)(z),
+  $ <ch5-eq-scattering-column-1>
+  $
+    J_(+, 2)(z) = s_(1 2)(z) rm(e)^(2 rm(i) theta(z)) J_(-, 1)(z) + s_(2 2)(z) J_(-, 2)(z),
+  $ <ch5-eq-scattering-column-2>
   则
   $
     s_(1 1)(z) = 1/gamma det(J_(+, 1), J_(-, 2)), quad s_(2 1)(z) = 1/gamma rm(e)^(2 rm(i) theta(z)) det(J_(-, 1), J_(+, 1)),
@@ -466,8 +472,12 @@ $ J_(±, 2)(x, t, z) = -sigma J_(±, 1)^*(x, t, z^*) $ <ch5-eq-symmetry-Jost-2>
 $ J_(±, 1)(x, t, z) = (rm(i) q_±^*)/z J_(±, 2)(x, t, -q_0^2/z) $ <ch5-eq-symmetry-Jost-3>
 $ J_(±, 2)(x, t, z) = (rm(i) q_±)/z J_(±, 1)(x, t, -q_0^2/z) $ <ch5-eq-symmetry-Jost-4>
 $ s_(1 1)(z) = s_(2 2)^*(z^*), quad s_(1 2)(z) = -s_(2 1)^*(z^*), $ <ch5-eq-symmetry-scattering-1>
-$ s_(1 1)(z) = q_-/q_+ s_(2 2)(-q_0^2/z), quad s_(1 2)(z) = q_+/q_-^* s_(2 1)(-q_0^2/z), $ <ch5-eq-symmetry-scattering-2>
-$ s_(2 1)(z) = q_+^* / q_- s_(1 2)(-q_0^2/z), quad s_(2 2)(z) = q_+/q_- s_(1 1)(-q_0^2/z). $ <ch5-eq-symmetry-scattering-3>
+$
+  s_(1 1)(z) = q_-/q_+ s_(2 2)(-q_0^2/z), quad s_(1 2)(z) = q_+/q_-^* s_(2 1)(-q_0^2/z),
+$ <ch5-eq-symmetry-scattering-2>
+$
+  s_(2 1)(z) = q_+^* / q_- s_(1 2)(-q_0^2/z), quad s_(2 2)(z) = q_+/q_- s_(1 1)(-q_0^2/z).
+$ <ch5-eq-symmetry-scattering-3>
 其中后两式由 $S(z)=B_-^(-1)S(-q_0^2/z)B_+$, $B_±=sigma_3 Q_±$ 逐元素展开得到; 因 $abs(q_±)=q_0$, 有 $q_±^*=q_0^2/q_±$, 故这些系数也可写成 $q_-q_+^* / q_0^2$ 等形式.
 
 #proof[
@@ -604,7 +614,9 @@ $ xi_n = z_n, quad xi_(n+N) = -q_0^2/z_n^*, quad n=1,dots.c,N, $
 ) <ch5-fig-discrete-spectrum>
 
 接下来我们考虑留数关系. 首先, 对 $z = xi_n$, 由 $s_(1 1)(xi_n) = 0$, 以及散射关系 @ch5-eq-scattering-s11-s21 推知 $J_(+, 1)(xi_n)$ 与 $J_(-, 2)(xi_n)$ 线性相关, 提取出震荡因子后记为:
-$ J_(+, 1)(xi_n) = b_n rm(e)^(-2 rm(i) theta(xi_n)) J_(-, 2)(xi_n), quad n = 1, 2, dots.c, 2 N, $ <ch5-eq-residue-kernel-pair>
+$
+  J_(+, 1)(xi_n) = b_n rm(e)^(-2 rm(i) theta(xi_n)) J_(-, 2)(xi_n), quad n = 1, 2, dots.c, 2 N,
+$ <ch5-eq-residue-kernel-pair>
 其中 $b_n$ 为与 $x, t$ 无关的常数. 由此可计算 $J_(+, 1) / s_(1 1)$ 在此简单极点处的留数:
 $
   limits(Res)_(z = xi_n) (J_(+, 1)(z))/(s_(1 1)(z)) = (J_(+, 1)(xi_n))/(s'_(1 1)(xi_n)) = C_n rm(e)^(-2 rm(i) theta(xi_n)) J_(-, 2)(xi_n), quad C_n = b_n / (s'_(1 1)(xi_n)).
@@ -638,13 +650,13 @@ $ C_(n+N) = -(w^2 C_n^*)/q_-^2. $
 联立 @ch5-eq-residue-plus 和 @ch5-eq-residue-minus 及 $D_n = -C_n^*$, 可得分片解析矩阵 $M^±$ 的留数条件 (注意留数应为 $2 times 2$ 矩阵, 只有相应的一列非零):
 $
     limits(Res)_(z = xi_n) M^+ & = mat(
-      C_n rm(e)^(-2 rm(i) theta(xi_n)) (J_(-, 2)(xi_n))_1, 0;
-      C_n rm(e)^(-2 rm(i) theta(xi_n)) (J_(-, 2)(xi_n))_2, 0;
-    ), \
+                                   C_n rm(e)^(-2 rm(i) theta(xi_n)) (J_(-, 2)(xi_n))_1, 0;
+                                   C_n rm(e)^(-2 rm(i) theta(xi_n)) (J_(-, 2)(xi_n))_2, 0;
+                                 ), \
   limits(Res)_(z = xi_n^*) M^- & = mat(
-    0, -C_n^* rm(e)^(2 rm(i) theta(xi_n^*)) (J_(-, 1)(xi_n^*))_1;
-    0, -C_n^* rm(e)^(2 rm(i) theta(xi_n^*)) (J_(-, 1)(xi_n^*))_2;
-  ).
+                                   0, -C_n^* rm(e)^(2 rm(i) theta(xi_n^*)) (J_(-, 1)(xi_n^*))_1;
+                                   0, -C_n^* rm(e)^(2 rm(i) theta(xi_n^*)) (J_(-, 1)(xi_n^*))_2;
+                                 ).
 $
 
 == RH 问题的可解性
@@ -658,7 +670,7 @@ $
 $ <ch5-eq-Plemelj-regularization>
 上述方程左边前四项在 $D^-$ 上解析, 且第五项极点为 $z = xi in D^+$, 因此在 $D^-$ 上解析. 于是 @ch5-eq-Plemelj-regularization 左边在 $D^-$ 上解析且渐近于 $O(1/z), (z -> infinity)$. 同理 @ch5-eq-Plemelj-regularization 右边的正则化部分 $D^+$ 上解析, 且 $O(1/z), (z -> infinity)$. 于是由 Plemelj 公式可得
 $
-  M(x, t, z) = I + rm(i)/z sigma_3 Q_- + sum_(n=1)^(2 N) (limits(Res)_(z = xi_n^*) M^-)/(z - xi_n^*) + sum_(n=1)^(2 N) (limits(Res)_(z = xi_n) M^+)/(z - xi_n) + 1/(2 pi rm(i)) integral_Sigma (M^+(s) G(x, t, s))/(s - z) rm(d) s. quad z in CC without Sigma
+  M(x, t, z) = I + rm(i)/z sigma_3 Q_- + sum_(n=1)^(2 N) (limits(Res)_(z = xi_n^*) M^-)/(z - xi_n^*) + sum_(n=1)^(2 N) (limits(Res)_(z = xi_n) M^+)/(z - xi_n) + 1/(2 pi rm(i)) int_Sigma (M^+(s) G(x, t, s))/(s - z) rm(d) s. quad z in CC without Sigma
 $ <ch5-eq-Plemelj-solution>
 
 #remark[
@@ -671,22 +683,24 @@ $ <ch5-eq-Plemelj-solution>
 
 函数在点 $z = xi_n in D^+$ 上, 考虑 $M^+$ 的第二列 $J_(-, 2)$ (其第一分量即 $12$ 元), 有
 $
-  J_(-, 2)(xi_n) = mat((rm(i) q_-)/xi_n; 1) - sum_(k=1)^(2 N) (C_k^* rm(e)^(2 rm(i) theta(xi_k^*)) J_(-, 1)(xi_k^*))/(xi_n - xi_k^*) + 1/(2 pi rm(i)) integral_Sigma ((M^+ G)_2)/(s - xi_n) rm(d) s, quad n = 1, 2, dots.c, 2 N.
+  J_(-, 2)(xi_n) = mat((rm(i) q_-)/xi_n; 1) - sum_(k=1)^(2 N) (C_k^* rm(e)^(2 rm(i) theta(xi_k^*)) J_(-, 1)(xi_k^*))/(xi_n - xi_k^*) + 1/(2 pi rm(i)) int_Sigma ((M^+ G)_2)/(s - xi_n) rm(d) s, quad n = 1, 2, dots.c, 2 N.
 $ <ch5-eq-singular-equation-12>
 函数在点 $z = xi_n^* in D^-$ 上, 考虑 $M^-$ 的第一列 $J_(-, 1)$ (其第二分量即 $21$ 元), 有
 $
-  J_(-, 1)(xi_n^*) = mat(1; (rm(i) q_-^*)/xi_n^*) + sum_(k=1)^(2 N) (C_k rm(e)^(-2 rm(i) theta(xi_k)) J_(-, 2)(xi_k))/(xi_n^* - xi_k) + 1/(2 pi rm(i)) integral_Sigma ((M^+ G)_1)/(s - xi_n^*) rm(d) s, quad n = 1, 2, dots.c, 2 N.
+  J_(-, 1)(xi_n^*) = mat(1; (rm(i) q_-^*)/xi_n^*) + sum_(k=1)^(2 N) (C_k rm(e)^(-2 rm(i) theta(xi_k)) J_(-, 2)(xi_k))/(xi_n^* - xi_k) + 1/(2 pi rm(i)) int_Sigma ((M^+ G)_1)/(s - xi_n^*) rm(d) s, quad n = 1, 2, dots.c, 2 N.
 $ <ch5-eq-singular-equation-21>
 故 $z -> infinity$ 时, @ch5-eq-Plemelj-solution 的渐近展开为
 $
-  M(x, t, z) = I + 1/z { rm(i) sigma_3 Q_- + sum_(n=1)^(2 N) (limits(Res)_(xi_n) M^+ + limits(Res)_(xi_n^*) M^-) - 1/(2 pi rm(i)) integral_Sigma M^+(s) G(s) rm(d) s } + O(z^(-2)).
+  M(x, t, z) = I + 1/z { rm(i) sigma_3 Q_- + sum_(n=1)^(2 N) (limits(Res)_(xi_n) M^+ + limits(Res)_(xi_n^*) M^-) - 1/(2 pi rm(i)) int_Sigma M^+(s) G(s) rm(d) s } + O(z^(-2)).
 $ <ch5-eq-Plemelj-asymptotic>
 取 $M = M^+$, 比较矩阵 @ch5-eq-Plemelj-asymptotic 和 @ch5-eq-Jost-z-infinity 的 12 位置元素, 可得 NLS 方程位势函数和 RH 问题解相联系的重构公式
 $
-  q(x, t) = -rm(i) lim_(z -> infinity) z (M^+)_(1 2) = q_- + rm(i) sum_(n=1)^(2 N) C_n^* rm(e)^(2 rm(i) theta(xi_n^*)) (J_(-,1)(xi_n^*))_1 + 1/(2 pi) integral_Sigma (M^+(s) G(s))_(1 2) rm(d) s.
+  q(x, t) = -rm(i) lim_(z -> infinity) z (M^+)_(1 2) = q_- + rm(i) sum_(n=1)^(2 N) C_n^* rm(e)^(2 rm(i) theta(xi_n^*)) (J_(-,1)(xi_n^*))_1 + 1/(2 pi) int_Sigma (M^+(s) G(s))_(1 2) rm(d) s.
 $
 这里把符号来源写全: 由 @ch5-eq-Plemelj-asymptotic 与 @ch5-eq-Jost-z-infinity,
-$ z(M^+)_(1 2) -> rm(i) q_- + sum_(n=1)^(2 N) limits(Res)_(z=xi_n^*) (M^-)_(1 2) - 1/(2 pi rm(i)) integral_Sigma (M^+ G)_(1 2) rm(d) s, $
+$
+  z(M^+)_(1 2) -> rm(i) q_- + sum_(n=1)^(2 N) limits(Res)_(z=xi_n^*) (M^-)_(1 2) - 1/(2 pi rm(i)) int_Sigma (M^+ G)_(1 2) rm(d) s,
+$
 而由 @ch5-eq-residue-minus 的矩阵形式, $limits(Res)_(z=xi_n^*)(M^-)_(1 2) = -C_n^* rm(e)^(2 rm(i) theta(xi_n^*)) (J_(-,1)(xi_n^*))_1$; 左乘 $-rm(i)$ 后两个负号相消, 故留数项系数为 $+rm(i)$. 这与 $z -> infinity$ 时 $J_± = I + (i sigma_3 Q + D_±)/z + O(z^(-2))$、$(J_1)_(1 2)=rm(i)q$ 的约定一致.
 
 === 迹公式和相位差条件
@@ -705,14 +719,14 @@ $
 $ <ch5-eq-beta-jump>
 由 Plemelj 公式可得
 $
-  ln beta^±(z) = mp 1/(2 pi rm(i)) integral_Sigma (ln(1 + rho(s) rho^*(s^*)))/(s - z) rm(d) s, quad z in D^±.
+  ln beta^±(z) = mp 1/(2 pi rm(i)) int_Sigma (ln(1 + rho(s) rho^*(s^*)))/(s - z) rm(d) s, quad z in D^±.
 $ <ch5-eq-beta-Plemelj>
 将上式带入 @ch5-eq-beta-function 可得迹公式
 $
-  s_(1 1)(z) = exp[-1/(2 pi rm(i)) integral_Sigma (ln(1 + rho(s) rho^*(s^*)))/(s - z) rm(d) s] product_(j=1)^(2 N) (z - xi_j)/(z - xi_j^*), quad z in D^+,
+  s_(1 1)(z) = exp[-1/(2 pi rm(i)) int_Sigma (ln(1 + rho(s) rho^*(s^*)))/(s - z) rm(d) s] product_(j=1)^(2 N) (z - xi_j)/(z - xi_j^*), quad z in D^+,
 $ <ch5-eq-trace-formula-s11>
 $
-  s_(2 2)(z) = exp[1/(2 pi rm(i)) integral_Sigma (ln(1 + rho(s) rho^*(s^*)))/(s - z) rm(d) s] product_(j=1)^(2 N) (z - xi_j^*)/(z - xi_j), quad z in D^-.
+  s_(2 2)(z) = exp[1/(2 pi rm(i)) int_Sigma (ln(1 + rho(s) rho^*(s^*)))/(s - z) rm(d) s] product_(j=1)^(2 N) (z - xi_j^*)/(z - xi_j), quad z in D^-.
 $ <ch5-eq-trace-formula-s22>
 特别的, 无反射情形下, $s_(1 2) = s_(2 1) = 0$, 则上述迹公式可简化为
 $
@@ -720,14 +734,14 @@ $
 $
 令 $z -> 0$ (沿 $D^+$ 内路径) 则 @ch5-eq-trace-formula-s11 化为 (此时 $s_(1 1) = q_- / q_+$, 见 @ch5-eq-scattering-asymptotic)
 $
-  q_- / q_+ = exp[rm(i)/(2 pi) integral_Sigma (ln(1 + rho(s) rho^*(s^*)))/s rm(d) s] product_(j=1)^(2N) (xi_j)/(xi_j^*).
+  q_- / q_+ = exp[rm(i)/(2 pi) int_Sigma (ln(1 + rho(s) rho^*(s^*)))/s rm(d) s] product_(j=1)^(2N) (xi_j)/(xi_j^*).
 $
 对第 $n$ 个四元组, 两个 $D^+$ 零点为 $xi_n=z_n$ 与 $xi_(n+N)=-q_0^2/z_n^*$, 它们的共轭分别为 $z_n^*$ 与 $-q_0^2/z_n$, 于是
 $
   (xi_n)/(xi_n^*) dot (xi_(n+N))/(xi_(n+N)^*) = (z_n)/(z_n^*) dot (-q_0^2/z_n^*)/(-q_0^2/z_n) = rm(e)^(2 rm(i) arg z_n) rm(e)^(2 rm(i) arg z_n) = rm(e)^(4 rm(i) arg z_n).
 $
 注意因子 $4$ 来自每个四元组的两个 $D^+$ 零点 (而不是四个点各算一次): 每个 $D^+$ 零点贡献 $rm(e)^(2 rm(i) arg z_n)$. 故乘积为 $exp[4 rm(i) sum_(j=1)^N arg(z_j)]$, 其中取 $arg z_j in (0,pi)$. 取连续对数支, 以下相位等式均按模 $2pi$ 理解. 因此可得相位差条件
-$ arg(q_- / q_+) = 1/(2 pi) integral_Sigma (ln(1 + rho(s) rho^*(s^*)))/s rm(d) s + 4 sum_(j=1)^N arg(z_j). $
+$ arg(q_- / q_+) = 1/(2 pi) int_Sigma (ln(1 + rho(s) rho^*(s^*)))/s rm(d) s + 4 sum_(j=1)^N arg(z_j). $
 特别的, 在无反射情形下, 相位差条件化为
 $ arg(q_- / q_+) = 4 sum_(j=1)^N arg(z_j). $
 

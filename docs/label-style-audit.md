@@ -199,8 +199,8 @@ typst compile RH.typ book.html --format html --features html
 | 11 | `ch1-eq-RH-Matrix-asymptotic-condition` | Ch1:165 | 1 | 必须改名 | `ch1-eq-RH-asymptotic` | 同上 |
 | 12 | `ch1-eq-Cauchy-projection` | Ch1:176 | 1 | 保持 | — | 已符合规范且被引用 |
 | 13 | `ch1-eq-Cauchy-projection-operator` | Ch1:178 | 1 | 建议改名 | `ch1-eq-Cauchy-operator` | 内容定义 C_w，name 中 projection-operator 易与 C_± 混淆 |
-| 14 | `ch1-eq-RH-singular-integral` | Ch1:183 | 3 | 保持 | — | 已符合规范且被引用（3 处） |
-| 15 | `ch1-eq-RH-singular-integral-matrix` | Ch1:187 | 1 | 建议改名 | `ch1-eq-RH-solution-matrix` | 内容为 M(z) 重构公式，原名易被误读为"奇异积分矩阵" |
+| 14 | `ch1-eq-RH-singular-int` | Ch1:183 | 3 | 保持 | — | 已符合规范且被引用（3 处） |
+| 15 | `ch1-eq-RH-singular-int-matrix` | Ch1:187 | 1 | 建议改名 | `ch1-eq-RH-solution-matrix` | 内容为 M(z) 重构公式，原名易被误读为"奇异积分矩阵" |
 | 16 | `ch1-eq-RH-solution` | Ch1:218 | 1 | 保持 | — | 已符合规范且被引用 |
 | 17 | `ch1-lem-commuting-matrices` | Ch1:246 | 0 | 保持 | — | 已符合规范；未被引用 |
 | 18 | `ch1-ch1-eq-A-linear-system` | Ch1:262 | 1 | 必须改名 | `ch1-eq-linear-system` | 重复章前缀 ch1-ch1；A 大写 |
@@ -221,7 +221,7 @@ typst compile RH.typ book.html --format html --features html
 | 28 | `ch2-eq-mu-Taylor` | Ch2:68 | 2 | 建议改名 | `ch2-eq-Jost-taylor` | mu→Jost |
 | 29 | `ch2-eq-mu-Taylor-t-z` | Ch2:91 | 1 | 建议改名 | `ch2-eq-Jost-leading-order` | 名称 t-z 不描述内容（逐阶比较得 J_x^(0)=0） |
 | 30 | `ch2-sec-analytic-symmetry` | Ch2:105 | 1 | 保持 | — | 已符合规范且被引用 |
-| 31 | `ch2-eq-integral-mu` | Ch2:112 | 1 | 建议改名 | `ch2-eq-Jost-volterra` | 内容为 J± 的 Volterra 积分方程 |
+| 31 | `ch2-eq-int-mu` | Ch2:112 | 1 | 建议改名 | `ch2-eq-Jost-volterra` | 内容为 J± 的 Volterra 积分方程 |
 | 32 | `ch2-eq-eig-mu-relationship` | Ch2:129 | 4 | 建议改名 | `ch2-eq-Jost-scattering-relation` | eig 语义不明；实为 J_- = J_+ Ê S |
 | 33 | `ch2-eq-mu-det` | Ch2:135 | 1 | 建议改名 | `ch2-eq-Jost-determinant` | mu→Jost |
 | 34 | `ch2-eq-mu-1-matrix` | Ch2:141 | 1 | 建议改名 | `ch2-eq-Jost-columns` | 原名不可读；内容为 J_- 的列分解 |

@@ -27,6 +27,12 @@
   "Consolas",
 )
 
+#let math-font = (
+  "STIX Two Math",
+  "New Computer Modern Math",
+  ..body-font,
+)
+
 // 2. Brand & Semantic Colors (Academic Navy Palette)
 #let primary-color = rgb("#1b365d")   // Deep Academic Navy
 #let secondary-color = rgb("#2b6cb0") // Steel Blue
